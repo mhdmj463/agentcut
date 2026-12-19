@@ -47,6 +47,7 @@
 | onnxruntime | 1.32.0 | MIT |
 | opencv-contrib-python | 4.10.0.84 | Apache-2.0 |
 | opencv-python | 5.1.0.95 | Apache-2.0 |
+| scenedetect（PySceneDetect） | 0.7.3 | BSD-3-Clause |
 | numpy | 2.3.5 | BSD-3-Clause |
 | attrs | 26.1.0 | MIT |
 | click | 8.5.1 | BSD-3-Clause |
