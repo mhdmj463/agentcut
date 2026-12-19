@@ -50,6 +50,12 @@ jobs:
       - name: 公开评测集
         run: python scripts/test_p5_public_eval.py
 
+      - name: 检索过滤
+        run: python scripts/test_search_filters.py
+
+      - name: 导出分段
+        run: python scripts/test_export_segments.py
+
       - name: IR v2 合同
         run: python scripts/test_ir_v2.py
 
