@@ -20,6 +20,7 @@ export function ExportView() {
   const [name, setName] = useState("");
   const [savePath, setSavePath] = useState(planPath);
   const [outputPath, setOutputPath] = useState("");
+  const [segmented, setSegmented] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [buildUrl, setBuildUrl] = useState<string | null>(null);
   const [exportUrl, setExportUrl] = useState<string | null>(null);
@@ -133,6 +134,8 @@ export function ExportView() {
       const snap = await api.exportProject({
         folder: selected.folder,
         output: outputPath.trim() || undefined,
+        segmentSec: segmented ? undefined : 0,
+        resume: true,
       });
       exportJob.start(snap);
     } catch (e) {
@@ -352,6 +355,14 @@ export function ExportView() {
                   spellCheck={false}
                 />
               </Field>
+              <label className="check compact">
+                <input
+                  type="checkbox"
+                  checked={segmented}
+                  onChange={(e) => setSegmented(e.target.checked)}
+                />
+                大工程分段导出（&gt;10 分钟自动分 5 分钟一段，失败可续）
+              </label>
               <div className="actions">
                 <button className="btn primary" onClick={exportProject} disabled={exportJob.busy}>
                   导出成片

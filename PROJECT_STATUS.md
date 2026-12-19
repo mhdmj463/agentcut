@@ -537,3 +537,20 @@ P2 遗留可并行、不阻塞 P3：人工标注 0/47、真实评测集（用
 
 P3 待确认问题见 `docs/p3-00-readiness.md` §10：Electron 版本兼容、Python
 分发方式（项目包、最近项目、吸附粒度已在 P3-2/P3-3 确定）。
+
+## 0.2 前两批（2026-12-20）
+
+1. ✅ **检索结构化过滤**：`shots` 新增 `face_ratio`（老库自动 ALTER 补齐），
+   `Filters` 统一在关键词/文本/视觉/融合四条路上做 AND 过滤，新增
+   `/api/library/facets` 与 `facets()` 服务，前端素材库加景别 chips、
+   人物开关、场景（素材）下拉，CLI 加 `--shot-size/--media/--faces`；
+   见 `docs/feature-search-filters.md`；
+2. ✅ **导出分段与断点续传**：`agentcut/export_segments.py` 负责切段计划、
+   IR 切片、缓存清单与流拷贝拼接；`timeline.export` 支持
+   `segment_sec`（None=自动 >10 分钟分 5 分钟一段，0=不分段）与
+   `resume`；构建时把 `project.ir.json` 落到工程目录，老工程回退到
+   `concat.json` 换算；见 `docs/feature-export-segments.md`。
+
+两批都有独立回归：`scripts/test_search_filters.py`、
+`scripts/test_export_segments.py`（后者设 `AGENTCUT_E2E=1` 会跑真实
+Concat 全链路，已验证分段导出 + 重跑全命中缓存）。

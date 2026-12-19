@@ -8,17 +8,24 @@ from __future__ import annotations
 import copy
 import datetime
 import json
+import shutil
 from pathlib import Path
 from typing import Any
 
 from .. import diff as diff_mod
+from .. import export_segments
 from .. import lock as lock_mod
 from .. import rank, regen as regen_mod
+from ..adapter import ConcatError
 from ..executor import (BuildResult, build as executor_build, verify,
                         unique_project_name)
 from ..ir import Plan, PlanError
 from ..ir_v2 import V2Plan, version_major
 from .config import Settings, emit
+
+# 超过 10 分钟的工程默认分段导出；显式传 segment_sec 时以调用方为准
+AUTO_SEGMENT_AFTER = 600.0
+DEFAULT_SEGMENT_SEC = 300.0
 
 
 def _load_plan(src: str | Path | dict[str, Any]) -> Plan:
@@ -152,8 +159,15 @@ def inspect(settings: Settings, folder: str,
 
 def export(settings: Settings, folder: str, output: str | None = None,
            width: int | None = None, height: int | None = None,
-           fps: int | None = None, log=print) -> dict:
-    """加载已有工程并导出。画幅/帧率缺省时读工程自身设置。"""
+           fps: int | None = None,
+           segment_sec: float | None = None,
+           resume: bool = True, keep_parts: bool = False,
+           log=print) -> dict:
+    """加载已有工程并导出。画幅/帧率缺省时读工程自身设置。
+
+    segment_sec：None=自动（>10 分钟按 5 分钟一段），0=不分段，>0=指定段长。
+    resume：复用上次未完成的分段产物；keep_parts：成功后保留分段缓存。
+    """
     with settings.adapter() as a:
         summary = a.read(folder)
         project = summary.get("project") or {}
@@ -162,6 +176,17 @@ def export(settings: Settings, folder: str, output: str | None = None,
         f = int(fps or project.get("fps") or 30)
         out = output or str(Path(folder) / "out.mp4")
         Path(out).parent.mkdir(parents=True, exist_ok=True)
+
+        plan = _export_plan(a, folder)
+        limit = _segment_limit(plan, segment_sec)
+        if plan is not None and limit > 0 and plan.duration > limit + 1e-6:
+            ok, why = export_segments.can_segment(plan)
+            if ok:
+                return _export_segmented(
+                    a, folder, plan, out, w, h, f, limit,
+                    resume=resume, keep_parts=keep_parts, log=log)
+            emit(log, why)
+
         emit(log, f"导出 {folder} → {out}（{w}x{h}@{f}）", progress=0.0)
 
         def on_progress(st: dict) -> None:
@@ -176,7 +201,130 @@ def export(settings: Settings, folder: str, output: str | None = None,
                         progress=on_progress)
     emit(log, f"导出完成 {file}", progress=1.0)
     return {"folder": folder, "output": file,
-            "width": w, "height": h, "fps": f}
+            "width": w, "height": h, "fps": f,
+            "segments": 1, "resumed": 0}
+
+
+def _export_plan(a, folder: str) -> V2Plan | None:
+    """给分段导出取一份可信的 IR；取不到就返回 None（整段导出）。
+
+    优先级：
+      1. `project.ir.json` 比 `concat.json` 新（或不比它旧）→ 用它；
+      2. 否则用 `concat.json` 现场换算，只映射视频/音频片段；
+      3. 都不行 → 不分段。
+    """
+    base = Path(folder)
+    ir_path = base / "project.ir.json"
+    concat_path = base / "concat.json"
+
+    if not ir_path.is_file():
+        try:
+            a.save(folder)
+        except Exception:
+            pass
+
+    fresh_ir = ir_path.is_file() and (
+        not concat_path.is_file()
+        or ir_path.stat().st_mtime >= concat_path.stat().st_mtime - 1.0)
+    if fresh_ir:
+        try:
+            plan = _load_plan(ir_path)
+            if isinstance(plan, V2Plan):
+                return plan
+        except (PlanError, ValueError, OSError, KeyError):
+            pass
+
+    if concat_path.is_file():
+        try:
+            doc = json.loads(concat_path.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            return None
+        return export_segments.plan_from_concat(doc)
+    return None
+
+
+def _segment_limit(plan: V2Plan | None, segment_sec: float | None) -> float:
+    if plan is None or plan.duration <= 0:
+        return 0.0
+    if segment_sec is not None:
+        return max(0.0, float(segment_sec))
+    return DEFAULT_SEGMENT_SEC if plan.duration > AUTO_SEGMENT_AFTER else 0.0
+
+
+def _export_segmented(a, folder: str, plan: V2Plan, out: str,
+                      w: int, h: int, f: int, limit: float,
+                      resume: bool, keep_parts: bool, log=print) -> dict:
+    segments = export_segments.plan_segments(plan, limit)
+    if len(segments) <= 1:
+        # 切完只剩一段，退回整段导出，别多建一次工程
+        emit(log, "分段后只剩一段，改为整段导出", progress=0.0)
+        file = a.export(folder, out, width=w, height=h, fps=f)
+        emit(log, f"导出完成 {file}", progress=1.0)
+        return {"folder": folder, "output": file, "width": w, "height": h,
+                "fps": f, "segments": 1, "resumed": 0}
+
+    encode = {"width": w, "height": h, "fps": f, "codec": "h264"}
+    key = export_segments.cache_key(plan, segments, encode)
+    cache = export_segments.PartCache(folder, key)
+    if not resume:
+        cache.clear()
+        cache = export_segments.PartCache(folder, key)
+
+    total = len(segments)
+    resumed = 0
+    emit(log, f"分段导出：{total} 段（每段 ≤ {limit:.0f}s，工程 "
+              f"{plan.duration:.0f}s）", progress=0.0)
+
+    for seg in segments:
+        i = seg.index
+        part = cache.part_path(i, segments)
+        if cache.is_done(i, segments):
+            resumed += 1
+            emit(log, f"[{i + 1}/{total}] 复用已完成分段", progress=(i + 1) / total * 0.96)
+            continue
+
+        build_dir = cache.build_dir(i)
+        shutil.rmtree(build_dir, ignore_errors=True)
+        build_dir.mkdir(parents=True, exist_ok=True)
+        emit(log, f"[{i + 1}/{total}] {seg.start:.1f}–{seg.end:.1f}s 建工程",
+             progress=i / total * 0.96)
+        try:
+            sub = export_segments.slice_plan(plan, seg)
+            built = executor_build(a, sub, location=str(build_dir),
+                                   name="segment", export=False)
+            if not built.ok:
+                raise ConcatError(
+                    f"第 {i + 1} 段建工程校验未过：{built.issues[:3]}")
+
+            def on_part_progress(st: dict, i: int = i) -> None:
+                frac = st.get("fraction")
+                if isinstance(frac, (int, float)):
+                    emit(log, f"[{i + 1}/{total}] 渲染 {frac:.0%}",
+                         progress=(i + float(frac)) / total * 0.96)
+
+            a.export(built.folder, str(part), width=w, height=h, fps=f,
+                     progress=on_part_progress)
+        except Exception as exc:
+            cache.mark_failed(i, str(exc))
+            raise
+        cache.mark_done(i, part, segments)
+        emit(log, f"[{i + 1}/{total}] 分段完成", progress=(i + 1) / total * 0.96)
+
+    parts = [cache.part_path(s.index, segments) for s in segments]
+    missed = [p.name for p in parts if not p.is_file()]
+    if missed:
+        raise ConcatError(f"分段产物缺失：{missed[:3]}")
+    emit(log, "拼接分段（流拷贝，不重编码）…", progress=0.97)
+    try:
+        file = export_segments.concat_parts(parts, out, log=log)
+    except Exception as exc:
+        raise ConcatError(f"分段拼接失败：{exc}") from exc
+
+    if not keep_parts:
+        cache.clear()
+    emit(log, f"导出完成 {file}", progress=1.0)
+    return {"folder": folder, "output": file, "width": w, "height": h,
+            "fps": f, "segments": total, "resumed": resumed}
 
 
 def diff(a: str | Path | dict, b: str | Path | dict,

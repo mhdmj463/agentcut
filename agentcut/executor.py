@@ -18,11 +18,13 @@
 from __future__ import annotations
 
 import datetime
+import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
 from .adapter import Adapter
 from .ir import Clip, Plan
+from .ir_v2 import V2Plan
 
 
 @dataclass
@@ -96,6 +98,16 @@ def build(adapter: Adapter, plan: Plan, location: str,
         ], style=plan.caption_style, offset_y=plan.caption_offset_y)
 
     issues = verify(adapter, folder, plan)
+
+    # 把 IR 落到工程目录：分段导出、工程导入、事后核对都靠它；
+    # Concat 自己的 concat.json 是执行态快照，不当作时间线合同。
+    if isinstance(plan, V2Plan):
+        ir_path = Path(folder) / "project.ir.json"
+        tmp = ir_path.with_suffix(".tmp")
+        tmp.write_text(
+            json.dumps(plan.to_dict(), ensure_ascii=False, indent=2),
+            encoding="utf-8")
+        tmp.replace(ir_path)
 
     output = None
     if export:
