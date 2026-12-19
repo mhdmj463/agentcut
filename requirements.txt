@@ -4,7 +4,7 @@
 # 服务与数据模型
 fastapi>=0.110
 uvicorn>=0.27
-pydantic>=2.6
+pydantic>=2.14.4
 
 # 媒体处理（PyAV 自带 FFmpeg，版本与 agentcut/media 解码路径一致）
 av==12.*
