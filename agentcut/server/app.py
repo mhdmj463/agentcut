@@ -118,6 +118,10 @@ class ExportRequest(CamelModel):
     width: int | None = None
     height: int | None = None
     fps: int | None = None
+    # None=自动分段（>10 分钟按 5 分钟一段），0=不分段，>0=指定段长
+    segment_sec: float | None = None
+    resume: bool = True
+    keep_parts: bool = False
 
 
 class DiffRequest(CamelModel):
@@ -403,7 +407,9 @@ def create_app(settings: Settings | None = None,
             def target(job: Job) -> dict:
                 return timeline_service.export(
                     s, req.folder, output=req.output, width=req.width,
-                    height=req.height, fps=req.fps, log=job_log(job))
+                    height=req.height, fps=req.fps,
+                    segment_sec=req.segment_sec, resume=req.resume,
+                    keep_parts=req.keep_parts, log=job_log(job))
             return target
 
         def project_proxy(p: dict):
@@ -532,9 +538,19 @@ def create_app(settings: Settings | None = None,
         q: str = "", n: int = 10,
         semantic: bool = True,
         mode: str = "auto",
+        shot_sizes: str = "",
+        media_ids: str = "",
+        has_face: bool | None = None,
     ) -> dict:
+        sizes = [s.strip() for s in shot_sizes.split(",") if s.strip()]
+        medias = [int(m) for m in media_ids.split(",") if m.strip().isdigit()]
         return library_service.search_hits(
-            q, app.state.settings, n=n, semantic=semantic, mode=mode)
+            q, app.state.settings, n=n, semantic=semantic, mode=mode,
+            shot_sizes=sizes, media_ids=medias, has_face=has_face)
+
+    @app.get("/api/library/facets")
+    def library_facets() -> dict:
+        return library_service.facets(app.state.settings)
 
     @app.get("/api/library/visual")
     def library_visual() -> dict:

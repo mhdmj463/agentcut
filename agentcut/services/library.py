@@ -70,18 +70,60 @@ def index(source: str, settings: Settings, threshold: float = 27.0,
 
 
 def search_hits(query: str, settings: Settings, n: int = 10,
-                semantic: bool = True, mode: str = "auto") -> dict:
-    """多路检索。mode=auto 时：视觉索引存在则融合，否则文本+关键词。"""
+                semantic: bool = True, mode: str = "auto",
+                shot_sizes: list[str] | None = None,
+                media_ids: list[int] | None = None,
+                has_face: bool | None = None) -> dict:
+    """多路检索。mode=auto 时：视觉索引存在则融合，否则文本+关键词。
+
+    shot_sizes / media_ids / has_face 是结构化过滤，在三路检索里都生效，
+    只收窄候选集，不改变排序打分。
+    """
     home = settings.library_home()
     if not semantic and mode == "auto":
         mode = "keyword"
-    result = retrieval.retrieve(query or "", home, n=n, mode=mode)
+    filters = search.Filters.build(shot_sizes, media_ids, has_face)
+    result = retrieval.retrieve(query or "", home, n=n, mode=mode,
+                                filters=filters)
     return {
         "query": query,
         "mode": result.mode,
         "routes": result.routes,
         "degraded": result.degraded,
+        "filters": {
+            "shotSizes": list(filters.shot_sizes) if filters else [],
+            "mediaIds": list(filters.media_ids) if filters else [],
+            "hasFace": filters.has_face if filters else None,
+        },
         "hits": [_hit(h) for h in result.hits],
+    }
+
+
+def facets(settings: Settings) -> dict:
+    """检索过滤器的可选项：景别分布、素材（场景）列表、有人脸的镜头数。"""
+    home = settings.library_home()
+    conn = libdb.connect(home)
+    try:
+        sizes = conn.execute(
+            "SELECT COALESCE(shot_size,'未算') s, COUNT(*) n FROM shots "
+            "GROUP BY s ORDER BY n DESC"
+        ).fetchall()
+        media = conn.execute(
+            "SELECT id, basename, shot_count FROM media ORDER BY basename"
+        ).fetchall()
+        faces = conn.execute(
+            "SELECT COUNT(*) n FROM shots WHERE COALESCE(face_ratio,0) >= ?",
+            (search.FACE_EPS,),
+        ).fetchone()["n"]
+        total = conn.execute("SELECT COUNT(*) n FROM shots").fetchone()["n"]
+    finally:
+        conn.close()
+    return {
+        "total": total,
+        "shotSizes": [{"shotSize": r["s"], "count": r["n"]} for r in sizes],
+        "media": [{"mediaId": r["id"], "basename": r["basename"],
+                   "shotCount": r["shot_count"]} for r in media],
+        "faces": faces,
     }
 
 
@@ -114,6 +156,8 @@ def _hit(h: search.ShotHit) -> dict:
         "transcript": h.transcript,
         "score": round(h.score, 4),
         "scores": h.scores or {},
+        "shotSize": h.shot_size or None,
+        "faceRatio": h.face_ratio,
     }
 
 

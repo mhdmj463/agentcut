@@ -144,10 +144,25 @@ def cmd_index(args) -> int:
 
 
 def cmd_search(args) -> int:
+    sizes = [s.strip() for s in (args.shot_size or "").replace("，", ",").split(",")
+             if s.strip()]
+    medias = [int(m) for m in (args.media or "").replace("，", ",").split(",")
+              if m.strip().isdigit()]
     report = library_service.search_hits(
         args.query or "", _settings(args), n=args.n,
-        semantic=not args.no_semantic, mode=args.mode)
+        semantic=not args.no_semantic, mode=args.mode,
+        shot_sizes=sizes, media_ids=medias,
+        has_face=True if args.faces else None)
     hits = report["hits"]
+    if sizes or medias or args.faces:
+        parts = []
+        if sizes:
+            parts.append("景别 " + "/".join(sizes))
+        if medias:
+            parts.append("素材 " + ",".join(str(m) for m in medias))
+        if args.faces:
+            parts.append("仅含人脸")
+        print(f"过滤：{'；'.join(parts)}")
     if not hits:
         print("无匹配镜头（尝试不带 query 列出全部：python -m agentcut search '' --n 20）")
         return 0
@@ -176,6 +191,14 @@ def cmd_cards(args) -> int:
     print(f"镜头 {report['total']} 个，景别分布：")
     for r in report["sizes"]:
         print(f"  {r['shotSize']:<4} {r['count']:>3} 个  平均画质 {r['avgQuality']:.2f}")
+    facets = library_service.facets(_settings(args))
+    if facets["media"]:
+        print("\n素材（search --media 用这里的 id）：")
+        for m in facets["media"]:
+            print(f"  [{m['mediaId']:>3}] {m['basename']}  {m['shotCount']} 个镜头")
+    if facets["total"]:
+        print(f"\n检测到人脸的镜头：{facets['faces']}/{facets['total']}"
+              "（search --faces 只保留这些）")
     return 0
 
 
@@ -904,6 +927,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--mode", default="auto",
                    choices=["auto", "keyword", "text", "visual", "fusion"],
                    help="检索模式：auto 有视觉索引则融合，否则文本+关键词")
+    p.add_argument("--shot-size", default="",
+                   help="景别过滤，逗号分隔：特写,近景,中景,全景")
+    p.add_argument("--media", default="",
+                   help="素材过滤，逗号分隔的素材 id（见 cards 命令）")
+    p.add_argument("--faces", action="store_true", help="只保留检测到人脸的镜头")
     p.set_defaults(func=cmd_search)
 
     p = sub.add_parser("script", help="解析脚本文本，抽取出句级要素")

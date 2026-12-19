@@ -114,12 +114,31 @@ export interface ShotHit {
   keyframe: string | null;
   transcript: string | null;
   score: number;
+  scores?: Record<string, number>;
+  shotSize?: string | null;
+  faceRatio?: number | null;
+}
+
+export interface SearchFilters {
+  shotSizes: string[];
+  mediaIds: number[];
+  hasFace: boolean | null;
 }
 
 export interface SearchResult {
   query: string;
   mode: string;
   hits: ShotHit[];
+  routes?: Record<string, number>;
+  degraded?: string[];
+  filters?: SearchFilters;
+}
+
+export interface FacetsResult {
+  total: number;
+  shotSizes: { shotSize: string; count: number }[];
+  media: { mediaId: number; basename: string; shotCount: number }[];
+  faces: number;
 }
 
 export interface CardsResult {

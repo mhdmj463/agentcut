@@ -59,7 +59,8 @@ def _visual_index_ready(home_dir: Path | None) -> bool:
 
 
 def retrieve(query: str, home_dir: Path | None = None, n: int = 10,
-             mode: str = "auto") -> Retrieval:
+             mode: str = "auto",
+             filters: search.Filters | None = None) -> Retrieval:
     query = (query or "").strip()
     if mode not in MODES:
         raise ValueError(f"未知检索模式 {mode!r}，可选 {MODES}")
@@ -68,22 +69,22 @@ def retrieve(query: str, home_dir: Path | None = None, n: int = 10,
         mode = "fusion" if _visual_index_ready(home_dir) else "text"
 
     if mode == "keyword":
-        hits = search.keyword_search(query, home_dir, n)
+        hits = search.keyword_search(query, home_dir, n, filters)
         for h in hits:
             h.scores = {"keyword": 1.0}
         return Retrieval("keyword", hits, {"keyword": len(hits)})
 
     if mode == "text":
         if not query:
-            hits = search.keyword_search("", home_dir, n)
+            hits = search.keyword_search("", home_dir, n, filters)
             return Retrieval("keyword", hits, {"keyword": len(hits)},
                              ["空查询，退回关键词"])
         qv = embed.embed_one(query)
         if qv is None:
-            hits = search.keyword_search(query, home_dir, n)
+            hits = search.keyword_search(query, home_dir, n, filters)
             return Retrieval("keyword", hits, {"keyword": len(hits)},
                              ["文本模型不可用，退回关键词"])
-        hits = search.embedding_search(qv, home_dir, n)
+        hits = search.embedding_search(qv, home_dir, n, filters)
         for h in hits:
             h.scores = {"text": round(float(h.score), 4)}
         return Retrieval("text", hits, {"text": len(hits)})
@@ -95,7 +96,7 @@ def retrieve(query: str, home_dir: Path | None = None, n: int = 10,
         if qv is None:
             return Retrieval("visual", [], {},
                              ["视觉模型不可用或未加载"])
-        hits = visual.search(qv, home_dir, n)
+        hits = visual.search(qv, home_dir, n, filters=filters)
         for h in hits:
             h.scores = {"visual": round(float(h.score), 4)}
         degraded = [] if hits else ["视觉索引为空，请先运行 visual 命令"]
@@ -108,14 +109,14 @@ def retrieve(query: str, home_dir: Path | None = None, n: int = 10,
     visual_hits: list[search.ShotHit] = []
     degraded: list[str] = []
 
-    kw = search.keyword_search(query, home_dir, n * 3)
+    kw = search.keyword_search(query, home_dir, n * 3, filters)
     if kw:
         base["keyword"] = kw
 
     if query:
         qv = embed.embed_one(query)
         if qv is not None:
-            th = search.embedding_search(qv, home_dir, n * 3)
+            th = search.embedding_search(qv, home_dir, n * 3, filters)
             if th:
                 base["text"] = th
         else:
@@ -124,7 +125,8 @@ def retrieve(query: str, home_dir: Path | None = None, n: int = 10,
         if _visual_index_ready(home_dir):
             vv = visual.embed_query(query)
             if vv is not None:
-                visual_hits = visual.search(vv, home_dir, n * 3)
+                visual_hits = visual.search(vv, home_dir, n * 3,
+                                            filters=filters)
             else:
                 degraded.append("视觉模型不可用，融合缺视觉路")
         else:

@@ -30,6 +30,7 @@ export function ShotCard({
         {shot.transcript && <p className="shot-text">{shot.transcript}</p>}
         <div className="shot-foot">
           <span className="pill muted">相关度 {shot.score.toFixed(2)}</span>
+          {shot.shotSize && <span className="pill muted">{shot.shotSize}</span>}
           {onUse && (
             <button className="btn ghost small" onClick={() => onUse(shot)}>
               预览

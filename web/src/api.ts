@@ -22,6 +22,7 @@ import type {
   RegenReport,
   ScriptDoc,
   SearchResult,
+  FacetsResult,
 } from "./types";
 
 const BASE = "/api";
@@ -65,10 +66,23 @@ export const api = {
       "/health",
     ),
   stats: () => request<LibraryStats>("/library/stats"),
-  search: (q: string, n = 24, semantic = false) =>
-    request<SearchResult>(
-      `/library/search?q=${encodeURIComponent(q)}&n=${n}&semantic=${semantic}`,
-    ),
+  search: (
+    q: string,
+    n = 24,
+    semantic = false,
+    filters?: { shotSizes?: string[]; mediaIds?: number[]; hasFace?: boolean },
+  ) => {
+    const params = new URLSearchParams({
+      q,
+      n: String(n),
+      semantic: String(semantic),
+    });
+    if (filters?.shotSizes?.length) params.set("shot_sizes", filters.shotSizes.join(","));
+    if (filters?.mediaIds?.length) params.set("media_ids", filters.mediaIds.join(","));
+    if (filters?.hasFace) params.set("has_face", "true");
+    return request<SearchResult>(`/library/search?${params.toString()}`);
+  },
+  facets: () => request<FacetsResult>("/library/facets"),
   index: (body: {
     source: string;
     threshold?: number;
@@ -162,6 +176,8 @@ export const api = {
     width?: number;
     height?: number;
     fps?: number;
+    segmentSec?: number;
+    resume?: boolean;
   }) => post<JobSnapshot>("/projects/export", body),
   proxy: (body: {
     plan?: Plan;

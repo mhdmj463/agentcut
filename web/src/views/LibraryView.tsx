@@ -6,15 +6,21 @@ import { VideoPlayer } from "../components/VideoPlayer";
 import { EmptyState, Field } from "../components/ui";
 import { useJob } from "../hooks/useJob";
 import { useApp } from "../store";
-import type { CardsResult, LibraryStats, ShotHit } from "../types";
+import type { CardsResult, FacetsResult, LibraryStats, ShotHit } from "../types";
+
+const SIZE_OPTIONS = ["特写", "近景", "中景", "全景"];
 
 export function LibraryView() {
   const { notify } = useApp();
   const [stats, setStats] = useState<LibraryStats | null>(null);
   const [cards, setCards] = useState<CardsResult | null>(null);
+  const [facets, setFacets] = useState<FacetsResult | null>(null);
   const [hits, setHits] = useState<ShotHit[]>([]);
   const [query, setQuery] = useState("");
   const [semantic, setSemantic] = useState(false);
+  const [sizes, setSizes] = useState<string[]>([]);
+  const [faces, setFaces] = useState(false);
+  const [mediaId, setMediaId] = useState("");
   const [searching, setSearching] = useState(false);
   const [source, setSource] = useState("");
   const [model, setModel] = useState("base");
@@ -23,20 +29,29 @@ export function LibraryView() {
   const [selected, setSelected] = useState<ShotHit | null>(null);
   const job = useJob();
 
+  const currentFilters = () => ({
+    shotSizes: sizes,
+    mediaIds: mediaId ? [Number(mediaId)] : [],
+    hasFace: faces,
+  });
+
   const refresh = useCallback(async () => {
     try {
-      const [s, c, r] = await Promise.all([
+      const [s, c, f, r] = await Promise.all([
         api.stats(),
         api.cards(),
-        api.search(query, 24, semantic),
+        api.facets(),
+        api.search(query, 24, semantic, currentFilters()),
       ]);
       setStats(s);
       setCards(c);
+      setFacets(f);
       setHits(r.hits);
     } catch (e) {
       notify(String(e), "error");
     }
-  }, [query, semantic, notify]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [query, semantic, sizes, faces, mediaId, notify]);
 
   useEffect(() => {
     void refresh();
@@ -47,7 +62,7 @@ export function LibraryView() {
   const search = async () => {
     setSearching(true);
     try {
-      const r = await api.search(query, 24, semantic);
+      const r = await api.search(query, 24, semantic, currentFilters());
       setHits(r.hits);
     } catch (e) {
       notify(String(e), "error");
@@ -55,6 +70,18 @@ export function LibraryView() {
       setSearching(false);
     }
   };
+
+  const toggleSize = (s: string) => {
+    setSizes((prev) =>
+      prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s],
+    );
+  };
+
+  // 过滤条件变化即重查，不用再点「检索」
+  useEffect(() => {
+    void search();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sizes, faces, mediaId]);
 
   const startIndex = async () => {
     if (!source.trim()) {
@@ -202,8 +229,54 @@ export function LibraryView() {
               {searching ? "检索中…" : "检索"}
             </button>
           </div>
+          <div className="filter-row">
+            <span className="muted">景别</span>
+            {SIZE_OPTIONS.map((s) => (
+              <button
+                key={s}
+                type="button"
+                className={`chip${sizes.includes(s) ? " on" : ""}`}
+                onClick={() => toggleSize(s)}
+              >
+                {s}
+              </button>
+            ))}
+            <label className="check compact">
+              <input
+                type="checkbox"
+                checked={faces}
+                onChange={(e) => setFaces(e.target.checked)}
+              />
+              有人物
+            </label>
+            <select
+              className="input"
+              value={mediaId}
+              onChange={(e) => setMediaId(e.target.value)}
+            >
+              <option value="">全部素材 / 场景</option>
+              {(facets?.media || []).map((m) => (
+                <option key={m.mediaId} value={m.mediaId}>
+                  {m.basename}（{m.shotCount}）
+                </option>
+              ))}
+            </select>
+            {(sizes.length > 0 || faces || mediaId) && (
+              <button
+                type="button"
+                className="btn ghost small"
+                onClick={() => {
+                  setSizes([]);
+                  setFaces(false);
+                  setMediaId("");
+                }}
+              >
+                清除过滤
+              </button>
+            )}
+          </div>
           <p className="muted small">
-            空查询会列出全部镜头；点击缩略图可预览原片。
+            空查询会列出全部镜头；过滤只收窄候选集，不改变排序相关度。
           </p>
         </section>
       </div>

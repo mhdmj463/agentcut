@@ -508,6 +508,34 @@ code,
   flex: 1;
 }
 
+.filter-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.filter-row > .muted {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.filter-row .chip {
+  cursor: pointer;
+  user-select: none;
+}
+
+.filter-row .chip.on {
+  color: var(--text);
+  border-color: var(--accent);
+  background: rgba(120, 190, 255, 0.12);
+}
+
+.filter-row select {
+  max-width: 220px;
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 0.7fr)) minmax(0, 1.6fr);

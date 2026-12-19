@@ -68,6 +68,7 @@ def analyze_frame(img) -> dict:
     ratio = max((fw * fh) / float(w * h) for _, _, fw, fh in faces) if len(faces) else 0.0
     return {
         "shot_size": _shot_size(ratio),
+        "face_ratio": round(ratio, 4),
         "quality": _quality(sharpness, brightness),
         "brightness": round(brightness, 3),
         "sharpness": round(sharpness, 1),
@@ -93,10 +94,11 @@ def refresh(home_dir: Path | None = None, log=None) -> int:
                     "UPDATE shots SET shot_size='', quality=0 WHERE id=?", (r["id"],))
                 continue
             conn.execute(
-                "UPDATE shots SET shot_size=?, quality=?, brightness=?, "
-                "sharpness=?, width=?, height=? WHERE id=?",
-                (info["shot_size"], info["quality"], info["brightness"],
-                 info["sharpness"], info["width"], info["height"], r["id"]),
+                "UPDATE shots SET shot_size=?, face_ratio=?, quality=?, "
+                "brightness=?, sharpness=?, width=?, height=? WHERE id=?",
+                (info["shot_size"], info["face_ratio"], info["quality"],
+                 info["brightness"], info["sharpness"], info["width"],
+                 info["height"], r["id"]),
             )
             updated += 1
         conn.commit()

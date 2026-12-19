@@ -20,7 +20,7 @@ import numpy as np
 
 from . import db
 from .asr import set_hf_mirror
-from .search import ShotHit, _to_hit
+from .search import Filters, ShotHit, _to_hit
 from .shots import path_hash
 
 MODEL_NAME = os.environ.get(
@@ -239,23 +239,26 @@ def stats(home_dir: Path | None = None, model: str | None = None) -> dict:
 # ------------------------------------------------------------------ 检索
 
 def search(query_vec: np.ndarray, home_dir: Path | None = None,
-           n: int = 10, model: str | None = None) -> list[ShotHit]:
+           n: int = 10, model: str | None = None,
+           filters: Filters | None = None) -> list[ShotHit]:
     """余弦检索聚合向量。索引缺失或维度不符时跳过。"""
     if query_vec is None:
         return []
     model = model or current_model()
     home_p = db.home(home_dir)
     conn = db.connect(home_dir)
+    extra, extra_params = filters.where() if filters else ("", [])
     try:
         rows = conn.execute(
-            """SELECT m.id AS media_id, m.path, m.basename,
+            f"""SELECT m.id AS media_id, m.path, m.basename,
                       s.id AS shot_id, s.t_in, s.t_out, s.duration,
-                      s.keyframe_path, s.transcript, v.vector
+                      s.keyframe_path, s.transcript, s.shot_size,
+                      s.face_ratio, v.vector
                FROM shot_vectors v
                JOIN shots s ON s.id = v.shot_id
                JOIN media m ON m.id = s.media_id
-               WHERE v.model = ? AND v.frame = 'agg'""",
-            (model,),
+               WHERE v.model = ? AND v.frame = 'agg'{extra}""",
+            (model, *extra_params),
         ).fetchall()
     finally:
         conn.close()
