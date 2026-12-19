@@ -16,7 +16,7 @@ onnxruntime>=1.17
 
 # 视觉与图像
 opencv-contrib-python>=4.9
-numpy>=1.26
+numpy>=2.5.5
 pillow>=10.2
 scenedetect>=0.6
 
