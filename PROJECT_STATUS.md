@@ -516,11 +516,21 @@ P4 进度（P4-0～P4-6 全部完成，2026-12-11）：
 （当前为未通过，需补人工标注到 20+ 且完成 A/B 双人）。
 
 **P5 全部里程碑（P5-0 ～ P5-6）已完成**。仓库已于 2026-12-19 初始化
-（`main` 分支，首次提交 `9ea729d`，456 个文件 / 6.6 MB，未配置
-remote、未推送；本仓库身份为占位 `AgentCut Dev <dev@agentcut.local>`）。
+（`main` 分支，首次提交 `9ea729d`，456 个文件 / 6.6 MB；本仓库身份为占位
+`AgentCut Dev <dev@agentcut.local>`），并已推送到
+`https://github.com/mhdmj463/agentcut.git`。
+
+CI 首跑共 5 轮，逐层修掉环境差异后于 2026-12-19 **全绿**（run
+`50507855295`，commit `c5a0e10`，13 个步骤全部 success）：4 个问题分别是
+`setup-python` 的 `cache: pip` 缺 `requirements.txt`、Windows runner cp1252
+打印 `✓`、`requirements.txt` 漏 `scenedetect`、Node 24 的 `node --test`
+不接受目录参数（改为 `"tests/*.test.mjs"` glob）。另：本机 Git 走代理时
+schannel 握手不稳定，仓库级设了 `http.sslBackend=openssl` 才能推送。
+
 剩余待办都属于需要真人或外部条件的事项：按单人两轮盲标完成 20 镜头
-标注让发布质量结论转正（第一轮 20/20 已于 2026-12-19 完成）、在 GitHub
-建仓库并推送跑首轮 CI 与打 `v0.1.0` tag、评估代码签名。
+标注让发布质量结论转正（第一轮 20/20 已于 2026-12-19 完成，第二轮最早
+2026-12-20 16:36 之后）、CI 绿后打 `v0.1.0` tag 触发 release 工作流、
+评估代码签名。
 
 P2 遗留可并行、不阻塞 P3：人工标注 0/47、真实评测集（用
 `eval init-suite` 搭 10–30 条）、风格向量、视觉增益验证。

@@ -1,5 +1,9 @@
 # AgentCut
 
+[![ci](https://github.com/mhdmj463/agentcut/actions/workflows/ci.yml/badge.svg)](https://github.com/mhdmj463/agentcut/actions/workflows/ci.yml)
+[![release](https://img.shields.io/github/v/release/mhdmj463/agentcut?include_prereleases&label=release)](https://github.com/mhdmj463/agentcut/releases)
+[![license](https://img.shields.io/badge/license-AGPL--3.0-blue)](LICENSE)
+
 本地优先的 AI 自动剪辑桌面应用：给素材和脚本（或参考片），自动完成
 「索引 → 检索 → 时间线 → 字幕 → 导出」，全程数据留在你自己的机器上。
 
