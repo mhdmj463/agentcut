@@ -1,0 +1,302 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "script-cut-wangyangming_query",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "media": [
+    {
+      "id": "m1",
+      "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4"
+    },
+    {
+      "id": "m2",
+      "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\asr-test\\speech.mp4"
+    },
+    {
+      "id": "m3",
+      "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\lecture-test\\lecture.mp4"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "v1",
+      "kind": "video"
+    }
+  ],
+  "clips": [
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 101.6,
+      "srcOut": 105.067,
+      "tlIn": 0.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 1,
+        "text": "1508年，王阳明被贬到贵州龙场",
+        "shotId": 90,
+        "shotSize": "中景",
+        "scene": null,
+        "degraded": "镜头偏短，单元由 4.4s 缩为 3.5s",
+        "reason": "镜头偏短，单元由 4.4s 缩为 3.5s"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 105.833,
+      "srcOut": 109.733,
+      "tlIn": 3.467,
+      "speed": 1.0,
+      "origin": {
+        "unit": 2,
+        "text": "山谷里常年大雾，驿站破败不堪",
+        "shotId": 91,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别1.00 画质0.71 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 66.267,
+      "srcOut": 71.967,
+      "tlIn": 7.367,
+      "speed": 1.0,
+      "origin": {
+        "unit": 3,
+        "text": "他躺在石棺中，反复问自己，圣人处此，更有何道",
+        "shotId": 84,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.63 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 53.15,
+      "srcOut": 57.55,
+      "tlIn": 13.067,
+      "speed": 1.0,
+      "origin": {
+        "unit": 4,
+        "text": "一个深夜，他忽然坐起，悟到心即理",
+        "shotId": 83,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.62 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 25.3,
+      "srcOut": 28.8,
+      "tlIn": 17.467,
+      "speed": 1.0,
+      "origin": {
+        "unit": 5,
+        "text": "这就是后来所说的龙场悟道",
+        "shotId": 80,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.63 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 92.233,
+      "srcOut": 96.633,
+      "tlIn": 20.967,
+      "speed": 1.0,
+      "origin": {
+        "unit": 6,
+        "text": "1519年，宁王朱宸濠在南昌起兵",
+        "shotId": 88,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.36 时长1.00 景别0.60 画质0.60 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 15.567,
+      "srcOut": 18.767,
+      "tlIn": 25.367,
+      "speed": 1.0,
+      "origin": {
+        "unit": 7,
+        "text": "叛军号称十万，沿江而下",
+        "shotId": 79,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.35 时长1.00 景别0.60 画质0.59 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 77.633,
+      "srcOut": 81.333,
+      "tlIn": 28.567,
+      "speed": 1.0,
+      "origin": {
+        "unit": 8,
+        "text": "王阳明手里只有一百多名士兵",
+        "shotId": 85,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.56 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 36.067,
+      "srcOut": 39.967,
+      "tlIn": 32.267,
+      "speed": 1.0,
+      "origin": {
+        "unit": 9,
+        "text": "他站在城墙上，望着远处的江面",
+        "shotId": 82,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别1.00 画质0.41 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 3.617,
+      "srcOut": 7.117,
+      "tlIn": 36.167,
+      "speed": 1.0,
+      "origin": {
+        "unit": 10,
+        "text": "他写下檄文，召集各地义军",
+        "shotId": 78,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.37 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 0.55,
+      "srcOut": 4.45,
+      "tlIn": 39.667,
+      "speed": 1.0,
+      "origin": {
+        "unit": 11,
+        "text": "四十三天后，叛军被困在鄱阳湖",
+        "shotId": 57,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.33 时长1.00 景别0.60 画质0.21 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 8.15,
+      "srcOut": 11.85,
+      "tlIn": 43.567,
+      "speed": 1.0,
+      "origin": {
+        "unit": 12,
+        "text": "火船冲进敌阵，江面燃起大火",
+        "shotId": 58,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.34 时长1.00 景别1.00 画质0.17 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 110.6,
+      "srcOut": 113.4,
+      "tlIn": 47.267,
+      "speed": 1.0,
+      "origin": {
+        "unit": 13,
+        "text": "十万叛军，灰飞烟灭",
+        "shotId": 92,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.25 时长1.00 景别0.60 画质0.66 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m3",
+      "track": "v1",
+      "srcIn": 12.55,
+      "srcOut": 16.95,
+      "tlIn": 50.067,
+      "speed": 1.0,
+      "origin": {
+        "unit": 14,
+        "text": "王阳明说，破山中贼易，破心中贼难",
+        "shotId": 72,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别1.00 画质0.24 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 87.3,
+      "srcOut": 88.933,
+      "tlIn": 54.467,
+      "speed": 1.0,
+      "origin": {
+        "unit": 15,
+        "text": "知行合一，不是先想明白再去做",
+        "shotId": 87,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "镜头偏短，单元由 3.9s 缩为 1.6s",
+        "reason": "镜头偏短，单元由 3.9s 缩为 1.6s"
+      },
+      "locked": false
+    }
+  ],
+  "captions": []
+}

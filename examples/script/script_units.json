@@ -1,0 +1,496 @@
+{
+  "version": "0.1",
+  "kind": "script_units",
+  "source": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\examples\\script\\demo_script.txt",
+  "project": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "stats": {
+    "units": 20,
+    "missing": {
+      "subject": 2,
+      "action": 1,
+      "scene": 9,
+      "place": 13,
+      "time": 15
+    }
+  },
+  "units": [
+    {
+      "id": 1,
+      "paragraph": 0,
+      "text": "1839年的夏天，广州城外闷热而潮湿",
+      "subject": "",
+      "action": "",
+      "scene": "",
+      "place": "广州城外",
+      "time": "1839年",
+      "emotion": "",
+      "keywords": [
+        "广州城外"
+      ],
+      "visualQuery": "广州城外",
+      "evidence": {
+        "time": "1839年",
+        "place": "广州城外",
+        "scene": "",
+        "subject": "",
+        "action": ""
+      }
+    },
+    {
+      "id": 2,
+      "paragraph": 1,
+      "text": "林则徐站在码头边，望着远处的海面",
+      "subject": "林则徐",
+      "action": "站在码头边",
+      "scene": "海边",
+      "place": "码头",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "林则徐",
+        "海边",
+        "码头",
+        "站在码头边"
+      ],
+      "visualQuery": "码头林则徐站在码头边",
+      "evidence": {
+        "time": "",
+        "place": "码头",
+        "scene": "海",
+        "subject": "林则徐",
+        "action": "站在码头边"
+      }
+    },
+    {
+      "id": 3,
+      "paragraph": 2,
+      "text": "他缓缓抬起头，眼神里没有一丝犹豫",
+      "subject": "他",
+      "action": "抬起头",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "他",
+        "抬起头"
+      ],
+      "visualQuery": "他抬起头",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "他",
+        "action": "抬起头"
+      }
+    },
+    {
+      "id": 4,
+      "paragraph": 3,
+      "text": "身后的士兵列队而立，刀剑在晨光中泛着寒光",
+      "subject": "士兵",
+      "action": "列队而立",
+      "scene": "战场",
+      "place": "",
+      "time": "晨光",
+      "emotion": "肃杀",
+      "keywords": [
+        "士兵",
+        "战场",
+        "列队而立"
+      ],
+      "visualQuery": "战场士兵列队而立",
+      "evidence": {
+        "time": "晨光",
+        "place": "",
+        "scene": "刀剑",
+        "subject": "士兵",
+        "action": "列队而立"
+      }
+    },
+    {
+      "id": 5,
+      "paragraph": 4,
+      "text": "海风卷起浪花，拍打着岸边的礁石",
+      "subject": "海风",
+      "action": "卷起浪花",
+      "scene": "海边",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "海风",
+        "海边",
+        "卷起浪花"
+      ],
+      "visualQuery": "海边海风卷起浪花",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "海",
+        "subject": "海风",
+        "action": "卷起浪花"
+      }
+    },
+    {
+      "id": 6,
+      "paragraph": 5,
+      "text": "林则徐转身走向城墙，脚步沉稳",
+      "subject": "林则徐",
+      "action": "转身走向城墙",
+      "scene": "城郭",
+      "place": "城墙",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "林则徐",
+        "城郭",
+        "城墙",
+        "转身走向城墙"
+      ],
+      "visualQuery": "城墙林则徐转身走向城墙",
+      "evidence": {
+        "time": "",
+        "place": "城墙",
+        "scene": "城墙",
+        "subject": "林则徐",
+        "action": "转身走向城墙"
+      }
+    },
+    {
+      "id": 7,
+      "paragraph": 6,
+      "text": "城墙上，百姓们默默等待，没有人说话",
+      "subject": "百姓们",
+      "action": "等待",
+      "scene": "城郭",
+      "place": "城墙",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "百姓们",
+        "城郭",
+        "城墙",
+        "等待"
+      ],
+      "visualQuery": "城墙百姓们等待",
+      "evidence": {
+        "time": "",
+        "place": "城墙",
+        "scene": "城墙",
+        "subject": "百姓们",
+        "action": "等待"
+      }
+    },
+    {
+      "id": 8,
+      "paragraph": 7,
+      "text": "他举起手中的卷宗，声音沙哑却坚定",
+      "subject": "他",
+      "action": "举起手中的卷宗",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "他",
+        "举起手中的卷宗"
+      ],
+      "visualQuery": "他举起手中的卷宗",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "他",
+        "action": "举起手中的卷宗"
+      }
+    },
+    {
+      "id": 9,
+      "paragraph": 8,
+      "text": "这一刻，所有人都明白，一场风暴即将到来",
+      "subject": "所有人",
+      "action": "明白",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "所有人",
+        "明白"
+      ],
+      "visualQuery": "所有人明白",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "所有人",
+        "action": "明白"
+      }
+    },
+    {
+      "id": 10,
+      "paragraph": 9,
+      "text": "夜晚，书房里只点着一盏灯",
+      "subject": "",
+      "action": "点一盏灯",
+      "scene": "书房",
+      "place": "书房",
+      "time": "夜晚",
+      "emotion": "温暖",
+      "keywords": [
+        "书房",
+        "点一盏灯"
+      ],
+      "visualQuery": "书房点一盏灯",
+      "evidence": {
+        "time": "夜晚",
+        "place": "书房",
+        "scene": "书房",
+        "subject": "",
+        "action": "点一盏灯"
+      }
+    },
+    {
+      "id": 11,
+      "paragraph": 10,
+      "text": "林则徐坐在案前，反复读着那封奏折",
+      "subject": "林则徐",
+      "action": "坐在案前",
+      "scene": "书房",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "林则徐",
+        "书房",
+        "坐在案前"
+      ],
+      "visualQuery": "书房林则徐坐在案前",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "案前",
+        "subject": "林则徐",
+        "action": "坐在案前"
+      }
+    },
+    {
+      "id": 12,
+      "paragraph": 11,
+      "text": "窗外下起了雨，雨声压过了远处的更鼓",
+      "subject": "窗外",
+      "action": "下起雨",
+      "scene": "室内",
+      "place": "",
+      "time": "",
+      "emotion": "压抑",
+      "keywords": [
+        "窗外",
+        "室内",
+        "下起雨"
+      ],
+      "visualQuery": "室内窗外下起雨",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "窗",
+        "subject": "窗外",
+        "action": "下起雨"
+      }
+    },
+    {
+      "id": 13,
+      "paragraph": 12,
+      "text": "他提起笔，在纸上写下最后一行字",
+      "subject": "他",
+      "action": "提起笔",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "他",
+        "提起笔"
+      ],
+      "visualQuery": "他提起笔",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "他",
+        "action": "提起笔"
+      }
+    },
+    {
+      "id": 14,
+      "paragraph": 13,
+      "text": "第二天清晨，虎门海滩上人群聚集",
+      "subject": "人群",
+      "action": "聚集",
+      "scene": "海边",
+      "place": "虎门海滩",
+      "time": "第二天清晨",
+      "emotion": "",
+      "keywords": [
+        "人群",
+        "海边",
+        "虎门海滩",
+        "聚集"
+      ],
+      "visualQuery": "虎门海滩人群聚集",
+      "evidence": {
+        "time": "第二天清晨",
+        "place": "虎门海滩",
+        "scene": "海",
+        "subject": "人群",
+        "action": "聚集"
+      }
+    },
+    {
+      "id": 15,
+      "paragraph": 14,
+      "text": "士兵们挖开泥土，把一箱箱鸦片倒入池中",
+      "subject": "士兵们",
+      "action": "挖开泥土",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "士兵们",
+        "挖开泥土"
+      ],
+      "visualQuery": "士兵们挖开泥土",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "士兵们",
+        "action": "挖开泥土"
+      }
+    },
+    {
+      "id": 16,
+      "paragraph": 15,
+      "text": "海浪翻涌，白色的烟尘升上天空",
+      "subject": "海浪",
+      "action": "翻涌",
+      "scene": "海边",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "海浪",
+        "海边",
+        "翻涌"
+      ],
+      "visualQuery": "海边海浪翻涌",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "海",
+        "subject": "海浪",
+        "action": "翻涌"
+      }
+    },
+    {
+      "id": 17,
+      "paragraph": 16,
+      "text": "林则徐站在高处，看着这一切，久久没有离开",
+      "subject": "林则徐",
+      "action": "站在高处",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "林则徐",
+        "站在高处"
+      ],
+      "visualQuery": "林则徐站在高处",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "林则徐",
+        "action": "站在高处"
+      }
+    },
+    {
+      "id": 18,
+      "paragraph": 17,
+      "text": "多年后，人们仍记得那个闷热的夏天",
+      "subject": "人们",
+      "action": "记得那个闷热的夏",
+      "scene": "",
+      "place": "",
+      "time": "多年后",
+      "emotion": "",
+      "keywords": [
+        "人们",
+        "记得那个闷热的夏"
+      ],
+      "visualQuery": "人们记得那个闷热的夏",
+      "evidence": {
+        "time": "多年后",
+        "place": "",
+        "scene": "",
+        "subject": "人们",
+        "action": "记得那个闷热的夏"
+      }
+    },
+    {
+      "id": 19,
+      "paragraph": 18,
+      "text": "历史像潮水一样退去，又像潮水一样回来",
+      "subject": "历史",
+      "action": "退去",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "历史",
+        "退去"
+      ],
+      "visualQuery": "历史退去",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "历史",
+        "action": "退去"
+      }
+    },
+    {
+      "id": 20,
+      "paragraph": 19,
+      "text": "而那道站在城墙上的身影，一直没有走远",
+      "subject": "那道",
+      "action": "站在城墙上的身影",
+      "scene": "城郭",
+      "place": "城墙",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "那道",
+        "城郭",
+        "城墙",
+        "站在城墙上的身影"
+      ],
+      "visualQuery": "城墙那道站在城墙上的身影",
+      "evidence": {
+        "time": "",
+        "place": "城墙",
+        "scene": "城墙",
+        "subject": "那道",
+        "action": "站在城墙上的身影"
+      }
+    }
+  ]
+}

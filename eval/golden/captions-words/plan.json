@@ -1,0 +1,66 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-captions-words",
+    "fps": 30,
+    "width": 720,
+    "height": 1280,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/talk.mp4",
+      "duration": 60.0,
+      "width": 720,
+      "height": 1280,
+      "fps": 30,
+      "hasAudio": true
+    }
+  ],
+  "tracks": [
+    { "id": "t_v1", "kind": "video", "name": "主画面", "order": 0 },
+    { "id": "t_text", "kind": "text", "name": "字幕", "order": 1 }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 0.0,
+      "srcOut": 6.0,
+      "tlIn": 0.0
+    }
+  ],
+  "titles": [
+    {
+      "id": "ttl_001",
+      "text": "逐词高亮",
+      "track": "t_text",
+      "tlIn": 0.0,
+      "tlOut": 1.2,
+      "offsetY": -0.3,
+      "style": { "fontSize": 56, "color": "#FFFFFF", "stroke": 2 }
+    }
+  ],
+  "captions": [
+    {
+      "id": "cap_001",
+      "text": "今天聊聊剪辑",
+      "track": "t_text",
+      "tlIn": 0.2,
+      "tlOut": 2.1,
+      "style": { "style": "vlog" },
+      "words": [
+        { "text": "今天", "tlIn": 0.2, "tlOut": 0.55 },
+        { "text": "聊聊", "tlIn": 0.55, "tlOut": 0.95 },
+        { "text": "剪辑", "tlIn": 0.95, "tlOut": 1.4 }
+      ]
+    }
+  ],
+  "captionStyle": { "style": "vlog", "offsetY": 0.35 },
+  "markers": [],
+  "render": { "codec": "h264", "crf": 20 },
+  "overrides": []
+}

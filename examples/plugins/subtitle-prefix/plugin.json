@@ -1,0 +1,11 @@
+{
+  "id": "subtitle-prefix",
+  "name": "字幕前缀",
+  "version": "0.1.0",
+  "hook": "post_assemble",
+  "entry": "main.py",
+  "author": "AgentCut contributors",
+  "license": "AGPL-3.0",
+  "description": "示例插件：给每条字幕加一个前缀标记，演示 IR 后处理钩子。",
+  "network": false
+}

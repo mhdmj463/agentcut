@@ -1,0 +1,65 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-masks-stabilize",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/handheld.mp4",
+      "duration": 30.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "hasAudio": true
+    }
+  ],
+  "tracks": [
+    { "id": "t_v1", "kind": "video", "name": "主画面", "order": 0 }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 2.0,
+      "srcOut": 7.0,
+      "tlIn": 0.0,
+      "transform": {
+        "scale": 1.05,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "rotation": 0.0,
+        "stretchX": 1.0,
+        "stretchY": 1.0
+      },
+      "stabilize": {
+        "smoothness": 0.6,
+        "maxZoom": 1.2,
+        "keepRotation": false,
+        "tripod": false
+      },
+      "masks": [
+        {
+          "source": { "kind": "shape", "shape": "circle", "width": 0.66, "height": 0.66 },
+          "mode": "add",
+          "x": 0.1,
+          "y": 0.2,
+          "scale": 0.8,
+          "feather": 0.1,
+          "opacity": 1.0
+        }
+      ]
+    }
+  ],
+  "titles": [],
+  "captions": [],
+  "markers": [],
+  "render": { "codec": "h264", "crf": 20 },
+  "overrides": []
+}

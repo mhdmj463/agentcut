@@ -1,0 +1,504 @@
+{
+  "version": "1.0",
+  "kind": "eval_baseline",
+  "suite": "suite.json",
+  "createdAt": "2026-12-13T22:16:38",
+  "note": "truth 为 Profile 派生模板，reference 指标是自洽基线，不代表人工真值准确率",
+  "thresholds": {
+    "reference": {
+      "roleRecall": [
+        "min",
+        0.8
+      ],
+      "pacingDistance": [
+        "max",
+        0.2
+      ],
+      "shotSizeL1": [
+        "max",
+        0.15
+      ],
+      "styleCosine": [
+        "min",
+        0.75
+      ],
+      "lowConfidenceRatio": [
+        "max",
+        0.2
+      ]
+    },
+    "imitation": {
+      "structureAlignment": [
+        "min",
+        0.7
+      ],
+      "likeness": [
+        "min",
+        3.5
+      ],
+      "wouldPublish": [
+        "min",
+        0.6
+      ],
+      "gapRate": [
+        "max",
+        0.15
+      ]
+    },
+    "auto": {
+      "completionRate": [
+        "min",
+        0.9
+      ],
+      "firstOutputSeconds": [
+        "record",
+        null
+      ],
+      "manualEdits": [
+        "max",
+        3
+      ],
+      "crashRecovery": [
+        "min",
+        1.0
+      ],
+      "violationRate": [
+        "max",
+        0.0
+      ]
+    }
+  },
+  "thresholdsVersion": "2026.12-p4.5",
+  "thresholdsFingerprint": "4a8010c4c9f111d576391e0a08364f3e5004b13e468de6fb8c022c8a794ed381",
+  "report": {
+    "version": "1.0",
+    "kind": "imitation_eval_report",
+    "suite": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\eval\\public\\suite.json",
+    "split": null,
+    "cases": 24,
+    "reference": {
+      "roleRecall": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 24
+      },
+      "pacingDistance": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 24
+      },
+      "shotSizeL1": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 24
+      },
+      "lowConfidenceRatio": {
+        "mean": 0.6667,
+        "ci95": [
+          0.6667,
+          0.6667
+        ],
+        "n": 24
+      }
+    },
+    "imitation": {},
+    "auto": {
+      "violationCount": 0,
+      "cases": 24
+    },
+    "perCase": [
+      {
+        "id": "broll-01",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "broll-02",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "broll-03",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "broll-04",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "broll-05",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "broll-06",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "broll-07",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "broll-08",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-01",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-02",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-03",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-04",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-05",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-06",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-07",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "talk-08",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-01",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-02",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-03",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-04",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-05",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-06",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-07",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      },
+      {
+        "id": "vertical-08",
+        "split": "public",
+        "reference": {
+          "roleRecall": 1.0,
+          "pacingDistance": 0.0,
+          "shotSizeL1": 0.0,
+          "styleCosine": null,
+          "lowConfidenceRatio": 0.6667
+        }
+      }
+    ],
+    "thresholds": {
+      "version": "2026.12-p4.5",
+      "fingerprint": "4a8010c4c9f111d576391e0a08364f3e5004b13e468de6fb8c022c8a794ed381"
+    },
+    "gate": {
+      "ok": false,
+      "strict": false,
+      "metrics": {
+        "reference.roleRecall": {
+          "value": 1.0,
+          "target": 0.8,
+          "op": "min",
+          "status": "pass",
+          "pass": true
+        },
+        "reference.pacingDistance": {
+          "value": 0.0,
+          "target": 0.2,
+          "op": "max",
+          "status": "pass",
+          "pass": true
+        },
+        "reference.shotSizeL1": {
+          "value": 0.0,
+          "target": 0.15,
+          "op": "max",
+          "status": "pass",
+          "pass": true
+        },
+        "reference.styleCosine": {
+          "value": null,
+          "target": 0.75,
+          "op": "min",
+          "status": "skipped",
+          "pass": true
+        },
+        "reference.lowConfidenceRatio": {
+          "value": 0.6667,
+          "target": 0.2,
+          "op": "max",
+          "status": "fail",
+          "pass": false
+        },
+        "imitation.structureAlignment": {
+          "value": null,
+          "target": 0.7,
+          "op": "min",
+          "status": "skipped",
+          "pass": true
+        },
+        "imitation.likeness": {
+          "value": null,
+          "target": 3.5,
+          "op": "min",
+          "status": "skipped",
+          "pass": true
+        },
+        "imitation.wouldPublish": {
+          "value": null,
+          "target": 0.6,
+          "op": "min",
+          "status": "skipped",
+          "pass": true
+        },
+        "imitation.gapRate": {
+          "value": null,
+          "target": 0.15,
+          "op": "max",
+          "status": "skipped",
+          "pass": true
+        },
+        "auto.completionRate": {
+          "value": null,
+          "target": 0.9,
+          "op": "min",
+          "status": "skipped",
+          "pass": true
+        },
+        "auto.firstOutputSeconds": {
+          "value": null,
+          "target": null,
+          "status": "record",
+          "pass": true
+        },
+        "auto.manualEdits": {
+          "value": null,
+          "target": 3,
+          "op": "max",
+          "status": "skipped",
+          "pass": true
+        },
+        "auto.crashRecovery": {
+          "value": null,
+          "target": 1.0,
+          "op": "min",
+          "status": "skipped",
+          "pass": true
+        },
+        "auto.violationRate": {
+          "value": null,
+          "target": 0.0,
+          "op": "max",
+          "status": "skipped",
+          "pass": true
+        }
+      },
+      "skipped": [
+        "reference.styleCosine",
+        "imitation.structureAlignment",
+        "imitation.likeness",
+        "imitation.wouldPublish",
+        "imitation.gapRate",
+        "auto.completionRate",
+        "auto.firstOutputSeconds",
+        "auto.manualEdits",
+        "auto.crashRecovery",
+        "auto.violationRate"
+      ]
+    }
+  }
+}

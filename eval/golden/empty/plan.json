@@ -1,0 +1,19 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-empty",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [],
+  "tracks": [],
+  "clips": [],
+  "titles": [],
+  "captions": [],
+  "markers": [],
+  "render": {},
+  "overrides": []
+}

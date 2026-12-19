@@ -1,0 +1,66 @@
+name: 问题反馈
+description: 报告可复现的缺陷（崩溃、导出失败、界面异常等）
+title: "[bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        提交前请先看 README 的 FAQ 与 `docs/` 下对应里程碑文档。
+        **不要上传未授权的视频素材、密钥或包含个人隐私的工程包。**
+  - type: input
+    id: version
+    attributes:
+      label: AgentCut 版本
+      description: 安装包文件名或 `git describe --tags` 的输出
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: 操作系统
+      placeholder: Windows 11 23H2 x64 / 内存 16G
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从启动开始逐步描述，越具体越好
+      placeholder: |
+        1. 新建项目 D:\demo
+        2. 导入 3 个 mp4
+        3. 点「生成 IR」后…
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期望结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 有报错请贴完整文字（可截断路径中的用户名）
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志
+      description: |
+        位置：`%APPDATA%\AgentCut\home\logs\`，贴最后 50 行即可。
+        请先删除或替换其中的用户名、绝对路径等敏感信息。
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已阅读 README 的 FAQ，且搜索过现有 Issue
+          required: true
+        - label: 我上传的内容已脱敏，且不含未授权素材
+          required: true

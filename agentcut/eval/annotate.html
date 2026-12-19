@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentCut 镜头标注</title>
+<style>
+  :root { color-scheme: dark; --bg:#0f1115; --panel:#171a21; --line:#2a2f3a;
+          --text:#e8eaf0; --muted:#8b93a7; --accent:#4f8cff; --ok:#3fb950; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font:14px/1.5 system-ui, "Segoe UI", sans-serif; }
+  header { position:sticky; top:0; z-index:10; display:flex; gap:14px; align-items:center;
+           padding:12px 20px; background:#12151b; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0 12px 0 0; font-weight:600; }
+  select, input, textarea, button { font:inherit; color:var(--text);
+           background:#1d222b; border:1px solid var(--line); border-radius:6px; padding:6px 8px; }
+  button { cursor:pointer; }
+  button:hover { border-color:#3d4658; }
+  .progress { flex:1; min-width:180px; display:flex; align-items:center; gap:10px; color:var(--muted); }
+  .track { flex:1; height:8px; background:#242a35; border-radius:99px; overflow:hidden; }
+  .fill { height:100%; width:0; background:var(--accent); transition:width .2s; }
+  main { display:grid; grid-template-columns:minmax(320px,42%) 1fr; gap:18px; padding:18px 20px 80px; }
+  .stage { position:sticky; top:72px; align-self:start; }
+  .stage img { width:100%; max-height:70vh; object-fit:contain; background:#000;
+               border:1px solid var(--line); border-radius:8px; display:block; }
+  .stage .noimg { height:46vh; display:flex; align-items:center; justify-content:center;
+                  color:var(--muted); border:1px dashed var(--line); border-radius:8px; }
+  .meta { margin-top:10px; color:var(--muted); font-size:13px; }
+  .meta b { color:var(--text); }
+  .panel section { background:var(--panel); border:1px solid var(--line); border-radius:8px;
+                   padding:12px 14px; margin-bottom:12px; }
+  .panel h2 { font-size:13px; color:var(--muted); margin:0 0 10px; font-weight:600;
+              letter-spacing:.04em; text-transform:uppercase; }
+  .row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px; }
+  .row > label { width:64px; color:var(--muted); flex:none; }
+  .seg { display:flex; flex-wrap:wrap; gap:6px; }
+  .seg button { padding:6px 10px; background:#1a1f28; }
+  .seg button.on { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .hint { color:var(--muted); font-size:12px; }
+  textarea { width:100%; min-height:54px; resize:vertical; }
+  footer { position:fixed; left:0; right:0; bottom:0; display:flex; gap:10px;
+           align-items:center; padding:10px 20px; background:#12151b;
+           border-top:1px solid var(--line); }
+  footer .spacer { flex:1; }
+  .primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .ok { color:var(--ok); }
+  .toast { position:fixed; right:20px; bottom:64px; background:#1f6feb; color:#fff;
+           padding:8px 12px; border-radius:6px; opacity:0; transition:opacity .2s; }
+  .toast.show { opacity:1; }
+  .warn { color:#d29922; }
+  .banner { padding:8px 20px; background:#1c2333; border-bottom:1px solid var(--line);
+            color:#d29922; font-size:13px; display:none; }
+  .banner.show { display:block; }
+  @media (max-width:900px) { main { grid-template-columns:1fr; } .stage { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>AgentCut 镜头标注</h1>
+  <label class="hint">文件
+    <select id="fileSelect">
+      <option>shots.s1.jsonl</option>
+      <option>shots.s2.jsonl</option>
+      <option>shots.A.jsonl</option>
+      <option>shots.B.jsonl</option>
+      <option>shots.todo.jsonl</option>
+    </select>
+  </label>
+  <label class="hint">标注员 <input id="annotator" value="A" size="2"></label>
+  <label class="hint"><input type="checkbox" id="autoSave" checked> 切换时自动保存</label>
+  <div class="progress">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span id="progressText">0/0</span>
+  </div>
+  <span class="hint">1-5 审美 · Shift+1-5 技术 · QWERT 景别 · ZXC 可用性 · 空格 下一张</span>
+</header>
+
+<div class="banner" id="banner"></div>
+
+<main>
+  <div class="stage">
+    <div id="imageWrap"></div>
+    <div class="meta" id="meta"></div>
+  </div>
+
+  <div class="panel">
+    <section>
+      <h2>审美与可用性</h2>
+      <div class="row"><label>审美</label><div class="seg" id="aesthetic"></div>
+        <span class="hint">1 差 · 3 及格 · 5 很好</span></div>
+      <div class="row"><label>技术</label><div class="seg" id="technical"></div>
+        <span class="hint">清晰度/曝光/噪点/抖动</span></div>
+      <div class="row"><label>景别</label><div class="seg" id="shotSize"></div></div>
+      <div class="row"><label>可用性</label><div class="seg" id="usability"></div>
+        <span class="hint" id="unusableHint"></span></div>
+    </section>
+
+    <section>
+      <h2>运动与连续性</h2>
+      <div class="row"><label>运动</label>
+        <select id="motionType"></select>
+        <span class="hint">强度</span>
+        <div class="seg" id="motionIntensity"></div>
+      </div>
+      <div class="row"><label>屏幕方向</label><select id="screenDirection"></select></div>
+      <div class="row"><label>视线</label><select id="eyeline"></select></div>
+      <div class="row"><label>环境</label><select id="setting"></select></div>
+      <div class="row"><label>光线</label><select id="lighting"></select></div>
+    </section>
+
+    <section>
+      <h2>内容</h2>
+      <div class="row"><label>标签</label>
+        <input id="content" placeholder="逗号分隔，如：单人, 室内, 口播" style="flex:1">
+      </div>
+      <div class="row"><label>备注</label>
+        <textarea id="note" placeholder="需要复核的点、版权风险、不确定原因…"></textarea>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <button id="prev">← 上一个</button>
+  <button id="next">下一个 →</button>
+  <button id="unfinished">跳到未完成 (N)</button>
+  <span class="spacer"></span>
+  <span class="hint" id="status"></span>
+  <button id="save" class="primary">保存 (Ctrl+S)</button>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const SHOT_SIZES = ["特写","近景","中景","全景","远景"];
+const USABILITY = [["usable","可用"],["marginal","勉强"],["unusable","不可用"]];
+const MOTION = ["固定","手持","推","拉","摇","移","跟","升降"];
+const DIRECTIONS = ["左→右","右→左","朝向镜头","背向镜头","无明显方向"];
+const EYELINES = ["左","右","中","无人物"];
+const SETTINGS = ["室内","室外","虚拟背景","不确定"];
+const LIGHTING = ["自然光","人工光","混合","低照度","不确定"];
+
+const state = { file:"shots.A.jsonl", annotator:"A", shots:[], idx:0, dirty:false, progress:{} };
+
+const $ = (id) => document.getElementById(id);
+
+function toast(msg, ok=true) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.style.background = ok ? "#1f6feb" : "#b62324";
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1200);
+}
+
+function current() { return state.shots[state.idx]; }
+
+function makeSeg(el, values, get, set, labels=null) {
+  el.innerHTML = "";
+  values.forEach((v, i) => {
+    const b = document.createElement("button");
+    b.textContent = labels ? labels[i] : v;
+    b.onclick = () => { set(v); state.dirty = true; render(); };
+    if (get() === (typeof v === "number" ? v : v)) b.classList.add("on");
+    el.appendChild(b);
+  });
+}
+
+function makeSelect(el, values, get) {
+  el.innerHTML = '<option value="">—</option>' +
+    values.map(v => `<option value="${v}">${v}</option>`).join("");
+  el.value = get() ?? "";
+}
+
+function render() {
+  const shot = current();
+  if (!shot) {
+    $("imageWrap").innerHTML = '<div class="noimg">没有可标注的镜头</div>';
+    $("meta").textContent = "";
+    $("status").textContent = "请先生成标注文件：python -m agentcut eval prepare";
+    return;
+  }
+  const a = shot.annotations ||= {};
+  a.motion ||= {};
+  a.continuity ||= {};
+
+  const src = shot.keyframeUrl || shot.keyframe;
+  $("imageWrap").innerHTML = src
+    ? `<img src="${src}" alt="shot ${shot.shotId}">`
+    : '<div class="noimg">无关键帧（可先跳过，或在备注说明）</div>';
+
+  $("meta").innerHTML =
+    `<b>#${shot.shotId}</b> · ${shot.projectId || ""} · ${shot.media || ""}<br>` +
+    `${Number(shot.tIn).toFixed(2)}–${Number(shot.tOut).toFixed(2)}s ` +
+    `<span class="hint">自动：${shot.auto?.shotSize || "—"} / 画质 ${(shot.auto?.quality ?? 0).toFixed(2)}</span>`;
+
+  makeSeg($("aesthetic"), [1,2,3,4,5], () => a.aesthetic,
+          v => a.aesthetic = v);
+  makeSeg($("technical"), [1,2,3,4,5], () => a.technical,
+          v => a.technical = v);
+  makeSeg($("shotSize"), SHOT_SIZES, () => a.shotSize, v => a.shotSize = v);
+  makeSeg($("usability"), USABILITY.map(x=>x[0]), () => a.usability,
+          v => a.usability = v, USABILITY.map(x=>x[1]));
+  $("unusableHint").textContent = a.usability === "unusable"
+    ? "请在备注写原因：模糊/过曝/抖动/主体缺失/水印/版权" : "";
+
+  makeSelect($("motionType"), MOTION, () => a.motion.type);
+  makeSeg($("motionIntensity"), [0,1,2,3], () => a.motion.intensity,
+          v => a.motion.intensity = v, ["0","1","2","3"]);
+  makeSelect($("screenDirection"), DIRECTIONS, () => a.continuity.screenDirection);
+  makeSelect($("eyeline"), EYELINES, () => a.continuity.eyeline);
+  makeSelect($("setting"), SETTINGS, () => a.continuity.setting);
+  makeSelect($("lighting"), LIGHTING, () => a.continuity.lighting);
+
+  $("content").value = (a.content || []).join(", ");
+  $("note").value = a.note || "";
+
+  const complete = !!(a.aesthetic && a.technical && a.shotSize && a.usability);
+  $("status").innerHTML = complete
+    ? '<span class="ok">本节已填完</span>'
+    : '<span class="warn">还缺必填项（审美/技术/景别/可用性）</span>';
+  const done = state.progress.complete || 0;
+  const total = state.progress.total || 0;
+  $("fill").style.width = total ? `${Math.round(100 * done / total)}%` : "0";
+  const eta = total > done ? ` · 约剩 ${Math.ceil((total - done) * 35 / 60)} 分钟` : "";
+  $("progressText").textContent = `${done}/${total}${eta}`;
+}
+
+function setOpt(obj, key, value) {
+  if (value) obj[key] = value; else delete obj[key];
+  state.dirty = true;
+}
+
+function bind() {
+  $("motionType").onchange = e => setOpt(current().annotations.motion, "type", e.target.value);
+  $("screenDirection").onchange = e => setOpt(current().annotations.continuity, "screenDirection", e.target.value);
+  $("eyeline").onchange = e => setOpt(current().annotations.continuity, "eyeline", e.target.value);
+  $("setting").onchange = e => setOpt(current().annotations.continuity, "setting", e.target.value);
+  $("lighting").onchange = e => setOpt(current().annotations.continuity, "lighting", e.target.value);
+  $("content").oninput = e => {
+    current().annotations.content = e.target.value.split(/[,，]/).map(x=>x.trim()).filter(Boolean);
+    state.dirty = true;
+  };
+  $("note").oninput = e => { current().annotations.note = e.target.value; state.dirty = true; };
+}
+
+async function load(name) {
+  state.file = name;
+  $("fileSelect").value = name;
+  const r = await fetch(`/api/annotate/file?name=${encodeURIComponent(name)}`);
+  if (!r.ok) { toast("加载失败：" + r.status, false); return; }
+  const data = await r.json();
+  state.shots = data.shots || [];
+  state.progress = data.progress || {};
+  state.idx = Math.min(Number(localStorage.getItem("annotate.idx." + name) || 0), Math.max(0, state.shots.length - 1));
+  state.dirty = false;
+  const banner = $("banner");
+  if (name === "shots.s2.jsonl") {
+    banner.className = "banner show";
+    banner.textContent = "第二轮盲标：不要打开 s1 对照，凭第一印象独立标注；两轮间隔需 ≥24 小时。";
+  } else if (name === "shots.s1.jsonl") {
+    banner.className = "banner show";
+    banner.textContent = "第一轮标注：完成后至少隔 24 小时，再标 s2 第二轮（盲标）。";
+  } else {
+    banner.className = "banner";
+    banner.textContent = "";
+  }
+  render();
+}
+
+async function save(silent=false) {
+  const shot = current();
+  if (!shot) return;
+  const r = await fetch("/api/annotate/save", {
+    method:"POST", headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({
+      file: state.file, annotator: $("annotator").value || "A",
+      shotId: shot.shotId, annotations: shot.annotations
+    })
+  });
+  if (!r.ok) { toast("保存失败：" + r.status, false); return; }
+  const data = await r.json();
+  state.progress = data.progress || state.progress;
+  state.dirty = false;
+  if (!silent) toast("已保存");
+  render();
+}
+
+async function move(delta) {
+  if ($("autoSave").checked && state.dirty) await save(true);
+  state.idx = Math.max(0, Math.min(state.shots.length - 1, state.idx + delta));
+  localStorage.setItem("annotate.idx." + state.file, state.idx);
+  state.dirty = false;
+  render();
+}
+
+function jumpUnfinished() {
+  const n = state.shots.length;
+  for (let k = 1; k <= n; k++) {
+    const i = (state.idx + k) % n;
+    const a = state.shots[i].annotations || {};
+    if (!(a.aesthetic && a.technical && a.shotSize && a.usability)) {
+      state.idx = i;
+      localStorage.setItem("annotate.idx." + state.file, i);
+      render();
+      return;
+    }
+  }
+  toast("这一轮都填完了", true);
+}
+
+function pick(field, value) {
+  const shot = current();
+  if (!shot) return;
+  shot.annotations ||= {};
+  shot.annotations[field] = value;
+  state.dirty = true;
+  render();
+}
+
+const SIZE_KEYS = { q:"特写", w:"近景", e:"中景", r:"全景", t:"远景" };
+const USE_KEYS = { z:"usable", x:"marginal", c:"unusable" };
+
+function bindGlobal() {
+  $("fileSelect").onchange = e => load(e.target.value);
+  $("annotator").onchange = e => localStorage.setItem("annotate.name", e.target.value);
+  $("prev").onclick = () => move(-1);
+  $("next").onclick = () => move(1);
+  $("save").onclick = () => save();
+  $("unfinished").onclick = () => jumpUnfinished();
+  document.addEventListener("keydown", e => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    const typing = ["input","textarea","select"].includes(tag);
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") { e.preventDefault(); save(); return; }
+    if (typing) return;
+    if (e.key === "ArrowLeft") { move(-1); return; }
+    if (e.key === "ArrowRight") { move(1); return; }
+    if (e.key === " ") {
+      e.preventDefault();
+      if (state.dirty) save(true).then(() => move(1)); else move(1);
+      return;
+    }
+    if (e.key.toLowerCase() === "n") { jumpUnfinished(); return; }
+    if (!e.shiftKey && /^[1-5]$/.test(e.key)) { pick("aesthetic", Number(e.key)); return; }
+    const shifted = "!@#$%".indexOf(e.key);
+    if (e.shiftKey && shifted >= 0) { pick("technical", shifted + 1); return; }
+    const size = SIZE_KEYS[e.key.toLowerCase()];
+    if (!e.shiftKey && size) { pick("shotSize", size); return; }
+    const use = USE_KEYS[e.key.toLowerCase()];
+    if (!e.shiftKey && use) { pick("usability", use); return; }
+  });
+}
+
+(async function init() {
+  $("annotator").value = localStorage.getItem("annotate.name") || "A";
+  bind(); bindGlobal();
+  const wanted = new URLSearchParams(location.search).get("file") || "shots.s1.jsonl";
+  await load(wanted);
+})();
+</script>
+</body>
+</html>

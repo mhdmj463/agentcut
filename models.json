@@ -1,0 +1,251 @@
+{
+  "version": "1.0",
+  "kind": "agentcut_model_manifest",
+  "updatedAt": "2026-12-19",
+  "policy": {
+    "distribution": "模型不随安装包分发，由上游库在首次使用时下载到用户缓存；本清单只登记来源、许可证与本地文件校验值。",
+    "license": "仅允许商用友好的许可证（MIT / Apache-2.0 / BSD / CC0 / CC-BY / MPL-2.0）；含 NonCommercial 或来源不明的模型不得进入本清单。",
+    "verification": "files 中的 sha256 由 `python scripts/verify_models_manifest.py --write` 在本机已安装模型上计算并回写；未安装模型保持 sha256=null、status=unverified。"
+  },
+  "models": [
+    {
+      "id": "asr-base",
+      "kind": "asr",
+      "label": "语音识别",
+      "model": "Systran/faster-whisper-base",
+      "runtime": "faster-whisper",
+      "license": "MIT",
+      "licenseUrl": "https://huggingface.co/Systran/faster-whisper-base",
+      "source": {
+        "type": "huggingface",
+        "repo": "Systran/faster-whisper-base",
+        "url": "https://huggingface.co/Systran/faster-whisper-base"
+      },
+      "sizeMb": 145,
+      "files": [
+        {
+          "path": "refs/main",
+          "bytes": 40,
+          "sha256": "a071211ff6001a1e7b512994cb14383d454762c634b7ea03651a2c7de41b5117"
+        },
+        {
+          "path": "snapshots/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/config.json",
+          "bytes": 2309,
+          "sha256": "56a6d8110d311f19c8f0471e562832c7527f146b567275bfca59fcf7c184da9a"
+        },
+        {
+          "path": "snapshots/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/model.bin",
+          "bytes": 145217532,
+          "sha256": "d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9"
+        },
+        {
+          "path": "snapshots/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/tokenizer.json",
+          "bytes": 2203239,
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab"
+        },
+        {
+          "path": "snapshots/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66/vocabulary.txt",
+          "bytes": 459861,
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913"
+        },
+        {
+          "path": "trees/ebe41f70d5b6dfa9166e2c581c45c9c0cfc57b66.json",
+          "bytes": 867,
+          "sha256": "bfb8728fa0ba2795ccad81b6e8d9b855a528f9587d30f0aa02a7decc08086468"
+        }
+      ],
+      "status": "verified",
+      "checkedAt": "2026-12-19T12:32:53"
+    },
+    {
+      "id": "text-bge",
+      "kind": "text",
+      "label": "文本向量",
+      "model": "BAAI/bge-small-zh-v1.5",
+      "runtime": "fastembed",
+      "cacheRepo": "Qdrant/bge-small-zh-v1.5",
+      "note": "fastembed 实际缓存为 Qdrant/bge-small-zh-v1.5，与 BAAI 权重一致",
+      "license": "MIT",
+      "licenseUrl": "https://huggingface.co/BAAI/bge-small-zh-v1.5",
+      "source": {
+        "type": "huggingface",
+        "repo": "BAAI/bge-small-zh-v1.5",
+        "url": "https://huggingface.co/BAAI/bge-small-zh-v1.5"
+      },
+      "sizeMb": 95,
+      "files": [
+        {
+          "path": "files_metadata.json",
+          "bytes": 732,
+          "sha256": "8d9d1c049a8899162adb49565505f6723c51039a3fa9f77de082e550ec743782"
+        },
+        {
+          "path": "refs/main",
+          "bytes": 40,
+          "sha256": "d96bbba2e83389b41a9df058631daa5a8b6f3fcb4444a1a8a4acfd063636f3db"
+        },
+        {
+          "path": "snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/config.json",
+          "bytes": 739,
+          "sha256": "9088751d39abbf86ec3d19ffca92ad62ad19075f7e59712e6c71217fa125d1d3"
+        },
+        {
+          "path": "snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/model_optimized.onnx",
+          "bytes": 94781076,
+          "sha256": "1294ea4b6331115a353d81f96b85e8c8d7fdcc284453d5b2fab5b016230aad38"
+        },
+        {
+          "path": "snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/special_tokens_map.json",
+          "bytes": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+        },
+        {
+          "path": "snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/tokenizer.json",
+          "bytes": 439125,
+          "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+        },
+        {
+          "path": "snapshots/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59/tokenizer_config.json",
+          "bytes": 367,
+          "sha256": "e6f3b96db926a37d4039995fbf5ad17de158dfb8f6343d607e4dbaad18d75f5a"
+        },
+        {
+          "path": "trees/46fbe35fd4374a00fee7de77dfddaeb6dd6a2c59.json",
+          "bytes": 1197,
+          "sha256": "60edb44c140053b2cd19be3c5c579ecef9d609df864715cee061d1a8011804b3"
+        }
+      ],
+      "status": "verified",
+      "checkedAt": "2026-12-19T12:32:53"
+    },
+    {
+      "id": "visual-siglip2",
+      "kind": "visual",
+      "label": "视觉向量",
+      "model": "google/siglip2-base-patch16-224",
+      "runtime": "fastembed",
+      "cacheRepo": "onnx-community/siglip2-base-patch16-224-ONNX",
+      "note": "fastembed 实际缓存为 onnx-community 的 ONNX 版本；体积较大，按需下载",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://huggingface.co/google/siglip2-base-patch16-224",
+      "source": {
+        "type": "huggingface",
+        "repo": "google/siglip2-base-patch16-224",
+        "url": "https://huggingface.co/google/siglip2-base-patch16-224"
+      },
+      "sizeMb": 1500,
+      "files": [
+        {
+          "path": "files_metadata.json",
+          "bytes": 891,
+          "sha256": "13b75b17b012e920e76dfd9812e3d9e005a0668e9ca6afd1704e9a8ba90cfb37"
+        },
+        {
+          "path": "refs/main",
+          "bytes": 40,
+          "sha256": "77662c487bed0849da78d77a19bf0825820703f120a590313e88f685465638e0"
+        },
+        {
+          "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/config.json",
+          "bytes": 435,
+          "sha256": "e43a9f7692d3819886a82cb2097048258d444f123c67d37ec825f9345b019cf2"
+        },
+        {
+          "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/onnx/vision_model.onnx",
+          "bytes": 371807752,
+          "sha256": "c0573e3f4140c3a7c4e9cc5912bd6b26a033b46a6a8e8af26cbea262b163bcad"
+        },
+        {
+          "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/preprocessor_config.json",
+          "bytes": 394,
+          "sha256": "9b36b57ebaf20f09bf4c22100ccc21877ea6bfe5aead0c00c59f8af8ccefacfc"
+        },
+        {
+          "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/special_tokens_map.json",
+          "bytes": 636,
+          "sha256": "baec30ea10906f16adb8c18af7a34023002c1746542612b8b41c9f09e1351351"
+        },
+        {
+          "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/tokenizer.json",
+          "bytes": 34363039,
+          "sha256": "cb9140fae3ac5122c972d37adf83e1248471a38147ad76f8215c8872c6fd8322"
+        },
+        {
+          "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/tokenizer_config.json",
+          "bytes": 47240,
+          "sha256": "7c3a247599e741bceba1a3fe0285aea88d1044dc1fad2caa1e48cdd9fd25f630"
+        },
+        {
+          "path": "trees/dedd1e35000301332db9d8d769b3c0f9d5af72ad.json",
+          "bytes": 9007,
+          "sha256": "c0081d120a9cf4d01986eb1a53a329bc40dc1cf690c74246822c921732659820"
+        }
+      ],
+      "status": "verified",
+      "checkedAt": "2026-12-19T12:32:53"
+    },
+    {
+      "id": "punct-ct",
+      "kind": "punct",
+      "label": "标点恢复",
+      "model": "iic/punc_ct-transformer_zh-cn-common-vocab272727-onnx",
+      "runtime": "modelscope",
+      "license": "Apache-2.0",
+      "licenseUrl": "https://modelscope.cn/models/iic/punc_ct-transformer_zh-cn-common-vocab272727-onnx",
+      "source": {
+        "type": "modelscope",
+        "repo": "iic/punc_ct-transformer_zh-cn-common-vocab272727-onnx",
+        "url": "https://modelscope.cn/models/iic/punc_ct-transformer_zh-cn-common-vocab272727-onnx"
+      },
+      "sizeMb": 275,
+      "files": [
+        {
+          "path": ".gitattributes",
+          "bytes": 1467,
+          "sha256": "7a5031559cdfcd5f184e479b8abf25af221a959b5ffdef3fc6fc6c00225e5d04"
+        },
+        {
+          "path": "config.yaml",
+          "bytes": 810,
+          "sha256": "a56ec10925b06fa976ad51af373396be2b13e1eb8dc62a5426b5adebaba7071d"
+        },
+        {
+          "path": "configuration.json",
+          "bytes": 521,
+          "sha256": "16097d3034818080e39331fa08909dffe75189f5c986f74155afd90b5f531ee4"
+        },
+        {
+          "path": "model_quant.onnx",
+          "bytes": 282752912,
+          "sha256": "e6cd8399bf7d0e75f8d9af4a107310e1968ecab1d50135e765b8f0265b27a83d"
+        },
+        {
+          "path": "quickstart.md",
+          "bytes": 298,
+          "sha256": "986614e0e63deefb94b8f7b089b1ef43eb2fcfe20abd5fdeadafe2a82ee560b5"
+        },
+        {
+          "path": "README.md",
+          "bytes": 4981,
+          "sha256": "8c358b90a63a8b4f970568717a5faa2ec8491b4e518a9b2175dced5fa3c21874"
+        },
+        {
+          "path": "tokens.json",
+          "bytes": 4207480,
+          "sha256": "c960ab87bccea4aa15cf49a59f71973c2c330b46668048cd8da253749ec71ee3"
+        }
+      ],
+      "status": "verified",
+      "checkedAt": "2026-12-19T12:32:53"
+    }
+  ],
+  "verification": {
+    "checkedAt": "2026-12-19T12:32:53",
+    "summary": {
+      "verified": 4,
+      "unverified": 0,
+      "missing": 0,
+      "mismatch": 0
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "kind": "reference_truth",
+  "generatedFrom": "broll-06.mp4",
+  "reviewRequired": true,
+  "note": "由 ReferenceProfile 派生，请人工复核后再作为真值",
+  "beats": [
+    {
+      "start": 0.0,
+      "end": 4.0,
+      "role": "hook"
+    }
+  ],
+  "shotLengths": [
+    4.0
+  ],
+  "shotSizeDistribution": {
+    "全景": 1.0
+  }
+}

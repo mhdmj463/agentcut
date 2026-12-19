@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcut.local/schema/imitation-plan.v1.schema.json",
+  "title": "AgentCut ImitationPlan",
+  "description": "E13-3 模仿计划：ReferenceProfile → 节拍骨架 / 3 方案 / IR v2 骨架 / 报告",
+  "type": "object",
+  "required": [
+    "version", "kind", "source", "target", "skeleton", "variants",
+    "report", "constraints"
+  ],
+  "properties": {
+    "version": { "type": "string", "pattern": "^1\\." },
+    "kind": { "const": "imitation_plan" },
+    "source": {
+      "type": "object",
+      "required": ["path"],
+      "properties": {
+        "kind": { "type": "string" },
+        "path": { "type": "string", "minLength": 1 },
+        "duration": { "type": "number" },
+        "fps": { "type": ["number", "null"] },
+        "width": { "type": ["integer", "null"] },
+        "height": { "type": ["integer", "null"] },
+        "language": { "type": ["string", "null"] },
+        "confidence": { "type": "object" }
+      }
+    },
+    "target": {
+      "type": "object",
+      "required": ["topic", "duration", "width", "height", "aspect", "fps",
+                   "captions", "music"],
+      "properties": {
+        "topic": { "type": "string" },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "exclusiveMinimum": 0 },
+        "height": { "type": "integer", "exclusiveMinimum": 0 },
+        "aspect": { "type": "string", "minLength": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "language": { "type": ["string", "null"] },
+        "captions": { "type": "boolean" },
+        "music": { "type": "boolean" }
+      }
+    },
+    "skeleton": {
+      "type": "object",
+      "required": ["beats", "targetDuration", "sourceDuration", "speedScale",
+                   "notes"],
+      "properties": {
+        "beats": {
+          "type": "array", "minItems": 1,
+          "items": { "$ref": "#/$defs/beat" }
+        },
+        "targetDuration": { "type": "number", "exclusiveMinimum": 0 },
+        "sourceDuration": { "type": "number", "exclusiveMinimum": 0 },
+        "speedScale": { "type": "number", "exclusiveMinimum": 0 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "variants": {
+      "type": "array", "minItems": 1,
+      "items": { "$ref": "#/$defs/variant" }
+    },
+    "report": {
+      "type": "object",
+      "required": ["retained", "changed", "risks", "decisions", "notes"],
+      "properties": {
+        "retained": {
+          "type": "array", "items": { "$ref": "#/$defs/keepChange" }
+        },
+        "changed": {
+          "type": "array", "items": { "$ref": "#/$defs/keepChange" }
+        },
+        "risks": { "type": "array", "items": { "type": "object" } },
+        "decisions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["decision", "reason"],
+            "properties": {
+              "decision": { "type": "string" },
+              "reason": { "type": "string" },
+              "value": {}
+            }
+          }
+        },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["copyright", "reuse"],
+      "properties": {
+        "copyright": { "type": "string", "minLength": 1 },
+        "reuse": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "scriptBrief": {
+      "type": "object",
+      "required": ["text", "keywords", "targetChars", "pattern",
+                   "estimatedSeconds", "source", "semanticQuery"],
+      "properties": {
+        "text": { "type": "string" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "targetChars": { "type": "integer", "minimum": 0 },
+        "pattern": { "type": "string" },
+        "estimatedSeconds": { "type": "number", "minimum": 0 },
+        "source": { "type": "string" },
+        "semanticQuery": { "type": "string" }
+      }
+    },
+    "mediaNeed": {
+      "type": "object",
+      "required": ["query", "keywords", "shotSize", "duration", "broll",
+                   "role"],
+      "properties": {
+        "query": { "type": "string" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "shotSize": { "type": "string" },
+        "duration": { "type": "number", "minimum": 0 },
+        "broll": { "type": "boolean" },
+        "role": { "type": "string" }
+      }
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "role", "start", "end", "duration", "intent",
+                   "sourceBeatIds", "script", "media"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "role": {
+          "type": "string",
+          "enum": ["hook", "context", "point", "proof", "cta"]
+        },
+        "start": { "type": "number", "minimum": 0 },
+        "end": { "type": "number", "exclusiveMinimum": 0 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "intent": { "type": "string" },
+        "sourceBeatIds": {
+          "type": "array", "items": { "type": "string" }
+        },
+        "script": { "$ref": "#/$defs/scriptBrief" },
+        "media": { "$ref": "#/$defs/mediaNeed" }
+      }
+    },
+    "estimate": {
+      "type": "object",
+      "required": ["beatCount", "duration", "shotsNeeded", "textCards",
+                   "gaps", "renderSeconds", "externalMaterial"],
+      "properties": {
+        "beatCount": { "type": "integer", "minimum": 0 },
+        "duration": { "type": "number", "minimum": 0 },
+        "shotsNeeded": { "type": "integer", "minimum": 0 },
+        "textCards": { "type": "integer", "minimum": 0 },
+        "gaps": { "type": "integer", "minimum": 0 },
+        "renderSeconds": { "type": "number", "minimum": 0 },
+        "externalMaterial": { "type": "boolean" },
+        "availableShots": { "type": ["integer", "null"], "minimum": 0 }
+      }
+    },
+    "keepChange": {
+      "type": "object",
+      "required": ["kind", "item", "reason"],
+      "properties": {
+        "kind": { "enum": ["keep", "change"] },
+        "item": { "type": "string", "minLength": 1 },
+        "reason": { "type": "string", "minLength": 1 },
+        "value": {}
+      }
+    },
+    "variant": {
+      "type": "object",
+      "required": ["id", "name", "description", "policies", "beats",
+                   "estimate", "keep", "change", "fallbacks", "gaps"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "name": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" },
+        "policies": { "type": "object" },
+        "beats": {
+          "type": "array", "minItems": 1,
+          "items": { "$ref": "#/$defs/beat" }
+        },
+        "estimate": { "$ref": "#/$defs/estimate" },
+        "keep": {
+          "type": "array", "items": { "$ref": "#/$defs/keepChange" }
+        },
+        "change": {
+          "type": "array", "items": { "$ref": "#/$defs/keepChange" }
+        },
+        "fallbacks": { "type": "array", "items": { "type": "object" } },
+        "gaps": { "type": "array", "items": { "type": "object" } },
+        "ir": { "type": ["object", "null"] }
+      }
+    }
+  }
+}

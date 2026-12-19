@@ -1,0 +1,48 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-4k-proxy",
+    "fps": 60,
+    "width": 3840,
+    "height": 2160,
+    "colorSpace": "hlg",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/source-4k.mp4",
+      "duration": 30.0,
+      "width": 3840,
+      "height": 2160,
+      "fps": 60,
+      "hasAudio": true,
+      "proxy": "proxies/m_001.mp4",
+      "colorRange": "limited"
+    }
+  ],
+  "tracks": [
+    { "id": "t_v1", "kind": "video", "name": "主画面", "order": 0 }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 5.0,
+      "srcOut": 10.0,
+      "tlIn": 0.0
+    }
+  ],
+  "titles": [],
+  "captions": [],
+  "markers": [],
+  "render": {
+    "codec": "h265",
+    "crf": 22,
+    "preset": "slow",
+    "hardware": "auto",
+    "hdr": true
+  },
+  "overrides": []
+}

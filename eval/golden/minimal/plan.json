@@ -1,0 +1,54 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-minimal",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/sample.mp4",
+      "duration": 10.0,
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "hasAudio": true
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t_v1",
+      "kind": "video",
+      "name": "主画面",
+      "order": 0,
+      "muted": false,
+      "hidden": false,
+      "locked": false,
+      "volume": 1.0,
+      "opacity": 1.0
+    }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 1.0,
+      "srcOut": 4.0,
+      "tlIn": 0.0,
+      "speed": 1.0
+    }
+  ],
+  "titles": [],
+  "captions": [],
+  "markers": [],
+  "render": {
+    "codec": "h264",
+    "crf": 20
+  },
+  "overrides": []
+}

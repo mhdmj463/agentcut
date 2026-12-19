@@ -1,0 +1,666 @@
+{
+  "project": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "aspect": "9:16"
+  },
+  "units": [
+    {
+      "unitId": 1,
+      "query": {
+        "unitId": 1,
+        "text": "大家有没有发现一个问题，身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品",
+        "subjectResolved": "大家",
+        "semanticQuery": "大家 有没有发现一个",
+        "keywords": [
+          "大家",
+          "有没有发现一个"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "温暖",
+        "reason": "检索词：大家 + 有没有发现一个；有主体「大家」无环境线索 → 中景；时长按 40 字估算 → 6.0s；情绪「温暖」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 70,
+          "mediaId": 6,
+          "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\lecture-test\\lecture.mp4",
+          "basename": "lecture.mp4",
+          "tIn": 1.533,
+          "tOut": 6.833,
+          "duration": 5.3,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\042771cbb5a4\\0001.jpg",
+          "transcript": "大家好, 今天我们来聊聊人工智能。",
+          "shotSize": "全景",
+          "total": 0.788,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 0.75,
+            "shotSize": 0.6,
+            "quality": 0.321,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长0.75 景别0.60 画质0.32 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 2,
+      "query": {
+        "unitId": 2,
+        "text": "2025年的数据显示，62.6%的年轻人更加关注健康了，我也是从熬夜和乌起的彭克雅上进化到现在的月园升星",
+        "subjectResolved": "",
+        "semanticQuery": "2025年的数据显示，62.6%的年轻人更加关注健康了，我也是从熬夜和乌起的彭克雅上进化到现在的月园升星",
+        "keywords": [
+          "2025年"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "压抑",
+        "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 52 字估算 → 6.0s；情绪「压抑」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.76,
+          "parts": {
+            "semantic": 0.644,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义0.64 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 83,
+          "mediaId": 7,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "tIn": 45.467,
+          "tOut": 65.233,
+          "duration": 19.767,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\0e07e158cc57\\0006.jpg",
+          "transcript": "运运运运运我能从运运运",
+          "shotSize": "全景",
+          "total": 0.623,
+          "parts": {
+            "semantic": 0.387,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.622,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义0.39 时长1.00 景别0.60 画质0.62 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 3,
+      "query": {
+        "unitId": 3,
+        "text": "但健康消费特别容易采客",
+        "subjectResolved": "",
+        "semanticQuery": "但健康消费特别容易采客",
+        "keywords": [
+          "但健康消费特别容易采客"
+        ],
+        "shotSize": "中景",
+        "duration": 3.2,
+        "aspect": "9:16",
+        "emotion": "",
+        "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 11 字估算 → 3.2s"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 83,
+          "mediaId": 7,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "tIn": 45.467,
+          "tOut": 65.233,
+          "duration": 19.767,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\0e07e158cc57\\0006.jpg",
+          "transcript": "运运运运运我能从运运运",
+          "shotSize": "全景",
+          "total": 0.633,
+          "parts": {
+            "semantic": 0.412,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.622,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义0.41 时长1.00 景别0.60 画质0.62 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 4,
+      "query": {
+        "unitId": 4,
+        "text": "我之前跟风买的网红带餐，花了几千块，根本坚持不起来",
+        "subjectResolved": "根本坚持不起",
+        "semanticQuery": "根本坚持不起 来",
+        "keywords": [
+          "根本坚持不起",
+          "来"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "",
+        "reason": "检索词：根本坚持不起 + 来；有主体「根本坚持不起」无环境线索 → 中景；时长按 25 字估算 → 6.0s"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 58,
+          "mediaId": 3,
+          "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\asr-test\\speech.mp4",
+          "basename": "speech.mp4",
+          "tIn": 5.0,
+          "tOut": 15.0,
+          "duration": 10.0,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\88ea2d8e1b4a\\0001.jpg",
+          "transcript": "今天我们来讲林则许虎门萧烟的故事。 感谢观看, 我们下期再见。",
+          "shotSize": "全景",
+          "total": 0.823,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.17,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.17 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 5,
+      "query": {
+        "unitId": 5,
+        "text": "现在我摸出一套低盛本的方案，早上喝一杯加了茶头的咖啡技能，提示吸入不慌",
+        "subjectResolved": "根本坚持不起",
+        "semanticQuery": "根本坚持不起",
+        "keywords": [
+          "根本坚持不起"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "",
+        "reason": "检索词：根本坚持不起；无明确线索 → 默认中景；时长按 35 字估算 → 6.0s；主体承接上文的「根本坚持不起」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 83,
+          "mediaId": 7,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "tIn": 45.467,
+          "tOut": 65.233,
+          "duration": 19.767,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\0e07e158cc57\\0006.jpg",
+          "transcript": "运运运运运我能从运运运",
+          "shotSize": "全景",
+          "total": 0.631,
+          "parts": {
+            "semantic": 0.408,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.622,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义0.41 时长1.00 景别0.60 画质0.62 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 6,
+      "query": {
+        "unitId": 6,
+        "text": "这是38.5%的年轻人都在用的直场回血招，晚上用几十块的香心机配著",
+        "subjectResolved": "根本坚持不起",
+        "semanticQuery": "根本坚持不起 回血招",
+        "keywords": [
+          "根本坚持不起",
+          "这",
+          "回血招"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "肃杀",
+        "reason": "检索词：根本坚持不起 + 回血招；有主体「这」无环境线索 → 中景；时长按 33 字估算 → 6.0s；情绪「肃杀」；主体承接上文的「根本坚持不起」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 71,
+          "mediaId": 6,
+          "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\lecture-test\\lecture.mp4",
+          "basename": "lecture.mp4",
+          "tIn": 6.833,
+          "tOut": 11.733,
+          "duration": 4.9,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\042771cbb5a4\\0002.jpg",
+          "transcript": "那个, 人工智能这两年发展的非常快。",
+          "shotSize": "全景",
+          "total": 0.777,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 0.75,
+            "shotSize": 0.6,
+            "quality": 0.205,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长0.75 景别0.60 画质0.20 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 7,
+      "query": {
+        "unitId": 7,
+        "text": "猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了",
+        "subjectResolved": "根本坚持不起",
+        "semanticQuery": "根本坚持不起",
+        "keywords": [
+          "根本坚持不起"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "",
+        "reason": "检索词：根本坚持不起；无明确线索 → 默认中景；时长按 30 字估算 → 6.0s；主体承接上文的「根本坚持不起」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 83,
+          "mediaId": 7,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "tIn": 45.467,
+          "tOut": 65.233,
+          "duration": 19.767,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\0e07e158cc57\\0006.jpg",
+          "transcript": "运运运运运我能从运运运",
+          "shotSize": "全景",
+          "total": 0.631,
+          "parts": {
+            "semantic": 0.408,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.622,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义0.41 时长1.00 景别0.60 画质0.62 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 8,
+      "query": {
+        "unitId": 8,
+        "text": "上周，我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能，互相监督，又能上钱年轻人的健康早就不是硬熬了",
+        "subjectResolved": "根本坚持不起",
+        "semanticQuery": "根本坚持不起",
+        "keywords": [
+          "根本坚持不起"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "",
+        "reason": "检索词：根本坚持不起；无明确线索 → 默认中景；时长按 53 字估算 → 6.0s；主体承接上文的「根本坚持不起」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 83,
+          "mediaId": 7,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "tIn": 45.467,
+          "tOut": 65.233,
+          "duration": 19.767,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\0e07e158cc57\\0006.jpg",
+          "transcript": "运运运运运我能从运运运",
+          "shotSize": "全景",
+          "total": 0.631,
+          "parts": {
+            "semantic": 0.408,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.622,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义0.41 时长1.00 景别0.60 画质0.62 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 9,
+      "query": {
+        "unitId": 9,
+        "text": "我们要的是轻轻挡合状态感，不用追求贵的选择，适合自己的轻量方式，技能条理身体又能给轻松充电，这种，它是感才是真的养生",
+        "subjectResolved": "不用",
+        "semanticQuery": "不用 追求贵的选择",
+        "keywords": [
+          "不用",
+          "追求贵的选择"
+        ],
+        "shotSize": "中景",
+        "duration": 6.0,
+        "aspect": "9:16",
+        "emotion": "紧张",
+        "reason": "检索词：不用 + 追求贵的选择；有主体「不用」无环境线索 → 中景；时长按 58 字估算 → 6.0s；情绪「紧张」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 83,
+          "mediaId": 7,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "tIn": 45.467,
+          "tOut": 65.233,
+          "duration": 19.767,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\0e07e158cc57\\0006.jpg",
+          "transcript": "运运运运运我能从运运运",
+          "shotSize": "全景",
+          "total": 0.616,
+          "parts": {
+            "semantic": 0.369,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.622,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义0.37 时长1.00 景别0.60 画质0.62 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    },
+    {
+      "unitId": 10,
+      "query": {
+        "unitId": 10,
+        "text": "你们觉得呢",
+        "subjectResolved": "不用",
+        "semanticQuery": "不用",
+        "keywords": [
+          "不用",
+          "你们"
+        ],
+        "shotSize": "中景",
+        "duration": 1.9,
+        "aspect": "9:16",
+        "emotion": "",
+        "reason": "检索词：不用；有主体「你们」无环境线索 → 中景；时长按 5 字估算 → 1.9s；主体承接上文的「不用」"
+      },
+      "candidates": [
+        {
+          "shotId": 95,
+          "mediaId": 8,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "basename": "2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4",
+          "tIn": 0.0,
+          "tOut": 64.033,
+          "duration": 64.033,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\3348cafb0af0\\0000.jpg",
+          "transcript": "大家有没有发现一个问题， 身边越来越多的年轻人把微生素和著名软糖当作了日常的必需品。 20 25 年的数据显示， 62. 6 % 的年轻人更加关注健康了， 我也是从熬夜和乌起的彭克雅上进化到现在的月园升星， 但健康消费特别容易采客。 我之前跟风买的网红带餐， 花了几千块， 根本坚持不起来。 现在我摸出一套低盛本的方案， 早上喝一杯加了茶头的咖啡技能， 提示吸入不慌。 这是 38. 5 % 的年轻人都在用的直场回血招， 晚上用几十块的香心机配著， 猪绵精油跟著明显的艾普做十分钟的放松比几百块的猪绵整滚用多了。 上周， 我还加入了我们公寓路的养生大喀群和一句拼单买泡小片技能， 互相监督， 又能上钱年轻人的健康早就不是硬熬了。 我们要的是轻轻挡合状态感， 不用追求贵的选择， 适合自己的轻量方式， 技能条理身体又能给轻松充电， 这种， 它是感才是真的养生。 你们觉得呢？",
+          "shotSize": "近景",
+          "total": 0.903,
+          "parts": {
+            "semantic": 1.0,
+            "duration": 1.0,
+            "shotSize": 0.6,
+            "quality": 0.726,
+            "diversity": 1.0,
+            "aspect": 1.0,
+            "license": 0.5
+          },
+          "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+        },
+        {
+          "shotId": 90,
+          "mediaId": 7,
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "tIn": 101.6,
+          "tOut": 105.067,
+          "duration": 3.467,
+          "keyframe": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\thumbnails\\0e07e158cc57\\0013.jpg",
+          "transcript": null,
+          "shotSize": "中景",
+          "total": 0.655,
+          "parts": {
+            "semantic": 0.312,
+            "duration": 1.0,
+            "shotSize": 1.0,
+            "quality": 0.64,
+            "diversity": 1.0,
+            "aspect": 0.2,
+            "license": 0.5
+          },
+          "reason": "语义0.31 时长1.00 景别1.00 画质0.64 多样1.00 画幅0.20 授权0.50"
+        }
+      ]
+    }
+  ]
+}

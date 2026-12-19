@@ -1,0 +1,368 @@
+{
+  "version": "0.1",
+  "kind": "script_units",
+  "source": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\examples\\script\\wangyangming.txt",
+  "project": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30
+  },
+  "stats": {
+    "units": 15,
+    "missing": {
+      "subject": 3,
+      "action": 0,
+      "scene": 13,
+      "place": 13,
+      "time": 10
+    }
+  },
+  "units": [
+    {
+      "id": 1,
+      "paragraph": 0,
+      "text": "1508年，王阳明被贬到贵州龙场",
+      "subject": "王阳明",
+      "action": "被贬到贵州龙场",
+      "scene": "",
+      "place": "",
+      "time": "1508年",
+      "emotion": "",
+      "keywords": [
+        "王阳明",
+        "被贬到贵州龙场"
+      ],
+      "visualQuery": "王阳明被贬到贵州龙场",
+      "evidence": {
+        "time": "1508年",
+        "place": "",
+        "scene": "",
+        "subject": "王阳明",
+        "action": "被贬到贵州龙场"
+      }
+    },
+    {
+      "id": 2,
+      "paragraph": 1,
+      "text": "山谷里常年大雾，驿站破败不堪",
+      "subject": "",
+      "action": "站破败不堪",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "压抑",
+      "keywords": [
+        "站破败不堪"
+      ],
+      "visualQuery": "站破败不堪",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": "站破败不堪"
+      }
+    },
+    {
+      "id": 3,
+      "paragraph": 2,
+      "text": "他躺在石棺中，反复问自己，圣人处此，更有何道",
+      "subject": "他",
+      "action": "躺在石棺中",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "他",
+        "躺在石棺中"
+      ],
+      "visualQuery": "他躺在石棺中",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "他",
+        "action": "躺在石棺中"
+      }
+    },
+    {
+      "id": 4,
+      "paragraph": 3,
+      "text": "一个深夜，他忽然坐起，悟到心即理",
+      "subject": "他",
+      "action": "坐起",
+      "scene": "",
+      "place": "",
+      "time": "深夜",
+      "emotion": "压抑",
+      "keywords": [
+        "他",
+        "坐起"
+      ],
+      "visualQuery": "他坐起",
+      "evidence": {
+        "time": "深夜",
+        "place": "",
+        "scene": "",
+        "subject": "他",
+        "action": "坐起"
+      }
+    },
+    {
+      "id": 5,
+      "paragraph": 4,
+      "text": "这就是后来所说的龙场悟道",
+      "subject": "这",
+      "action": "来所说的龙场悟",
+      "scene": "",
+      "place": "",
+      "time": "后来",
+      "emotion": "",
+      "keywords": [
+        "这",
+        "来所说的龙场悟"
+      ],
+      "visualQuery": "这来所说的龙场悟",
+      "evidence": {
+        "time": "后来",
+        "place": "",
+        "scene": "",
+        "subject": "这",
+        "action": "来所说的龙场悟"
+      }
+    },
+    {
+      "id": 6,
+      "paragraph": 5,
+      "text": "1519年，宁王朱宸濠在南昌起兵",
+      "subject": "朱宸濠在南昌",
+      "action": "起兵",
+      "scene": "",
+      "place": "",
+      "time": "1519年",
+      "emotion": "",
+      "keywords": [
+        "朱宸濠在南昌",
+        "起兵"
+      ],
+      "visualQuery": "朱宸濠在南昌起兵",
+      "evidence": {
+        "time": "1519年",
+        "place": "",
+        "scene": "",
+        "subject": "朱宸濠在南昌",
+        "action": "起兵"
+      }
+    },
+    {
+      "id": 7,
+      "paragraph": 6,
+      "text": "叛军号称十万，沿江而下",
+      "subject": "叛军",
+      "action": "号称十万",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "叛军",
+        "号称十万"
+      ],
+      "visualQuery": "叛军号称十万",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "叛军",
+        "action": "号称十万"
+      }
+    },
+    {
+      "id": 8,
+      "paragraph": 7,
+      "text": "王阳明手里只有一百多名士兵",
+      "subject": "王阳明",
+      "action": "有一百多名士兵",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "王阳明",
+        "有一百多名士兵"
+      ],
+      "visualQuery": "王阳明有一百多名士兵",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "王阳明",
+        "action": "有一百多名士兵"
+      }
+    },
+    {
+      "id": 9,
+      "paragraph": 8,
+      "text": "他站在城墙上，望着远处的江面",
+      "subject": "他",
+      "action": "站在城墙上",
+      "scene": "城郭",
+      "place": "城墙",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "他",
+        "城郭",
+        "城墙",
+        "站在城墙上"
+      ],
+      "visualQuery": "城墙他站在城墙上",
+      "evidence": {
+        "time": "",
+        "place": "城墙",
+        "scene": "城墙",
+        "subject": "他",
+        "action": "站在城墙上"
+      }
+    },
+    {
+      "id": 10,
+      "paragraph": 9,
+      "text": "他写下檄文，召集各地义军",
+      "subject": "他",
+      "action": "写下檄文",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "他",
+        "写下檄文"
+      ],
+      "visualQuery": "他写下檄文",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "他",
+        "action": "写下檄文"
+      }
+    },
+    {
+      "id": 11,
+      "paragraph": 10,
+      "text": "四十三天后，叛军被困在鄱阳湖",
+      "subject": "叛军",
+      "action": "被困在鄱阳湖",
+      "scene": "",
+      "place": "",
+      "time": "四十三天后",
+      "emotion": "",
+      "keywords": [
+        "叛军",
+        "被困在鄱阳湖"
+      ],
+      "visualQuery": "叛军被困在鄱阳湖",
+      "evidence": {
+        "time": "四十三天后",
+        "place": "",
+        "scene": "",
+        "subject": "叛军",
+        "action": "被困在鄱阳湖"
+      }
+    },
+    {
+      "id": 12,
+      "paragraph": 11,
+      "text": "火船冲进敌阵，江面燃起大火",
+      "subject": "火船",
+      "action": "冲进敌阵",
+      "scene": "海边",
+      "place": "江面",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "火船",
+        "海边",
+        "江面",
+        "冲进敌阵"
+      ],
+      "visualQuery": "江面火船冲进敌阵",
+      "evidence": {
+        "time": "",
+        "place": "江面",
+        "scene": "江面",
+        "subject": "火船",
+        "action": "冲进敌阵"
+      }
+    },
+    {
+      "id": 13,
+      "paragraph": 12,
+      "text": "十万叛军，灰飞烟灭",
+      "subject": "",
+      "action": "灰飞烟灭",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "灰飞烟灭"
+      ],
+      "visualQuery": "灰飞烟灭",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": "灰飞烟灭"
+      }
+    },
+    {
+      "id": 14,
+      "paragraph": 13,
+      "text": "王阳明说，破山中贼易，破心中贼难",
+      "subject": "王阳明",
+      "action": "说",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "王阳明",
+        "说"
+      ],
+      "visualQuery": "王阳明说",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "王阳明",
+        "action": "说"
+      }
+    },
+    {
+      "id": 15,
+      "paragraph": 14,
+      "text": "知行合一，不是先想明白再去做",
+      "subject": "",
+      "action": "明白再去做",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "明白再去做"
+      ],
+      "visualQuery": "明白再去做",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": "明白再去做"
+      }
+    }
+  ]
+}

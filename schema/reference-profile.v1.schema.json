@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcut.local/schema/reference-profile.v1.schema.json",
+  "title": "AgentCut ReferenceProfile v1",
+  "type": "object",
+  "required": [
+    "version", "source", "structure", "pacing", "visual", "audio",
+    "script", "styleEmbedding", "confidence", "constraints"
+  ],
+  "properties": {
+    "version": { "type": "string", "pattern": "^1\\." },
+    "source": { "$ref": "#/$defs/source" },
+    "structure": { "$ref": "#/$defs/structure" },
+    "pacing": { "$ref": "#/$defs/pacing" },
+    "visual": { "$ref": "#/$defs/visual" },
+    "audio": { "$ref": "#/$defs/audio" },
+    "script": { "$ref": "#/$defs/script" },
+    "styleEmbedding": {
+      "type": "object",
+      "required": ["model"],
+      "properties": {
+        "model": { "type": "string" },
+        "ref": { "type": ["string", "null"] }
+      },
+      "additionalProperties": true
+    },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["copyright", "reuse"],
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["kind", "path", "duration", "hasAudio"],
+      "properties": {
+        "kind": { "enum": ["local", "url"] },
+        "path": { "type": "string", "minLength": 1 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "fps": { "type": ["number", "null"] },
+        "width": { "type": ["integer", "null"] },
+        "height": { "type": ["integer", "null"] },
+        "language": { "type": ["string", "null"] },
+        "hasAudio": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "beat": {
+      "type": "object",
+      "required": ["id", "role", "start", "end"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "role": { "enum": ["hook", "context", "point", "proof", "cta"] },
+        "start": { "type": "number", "minimum": 0 },
+        "end": { "type": "number", "exclusiveMinimum": 0 },
+        "text": { "type": "string" },
+        "shotIds": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0 }
+        },
+        "intent": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "structure": {
+      "type": "object",
+      "required": ["roleSequence", "beats"],
+      "properties": {
+        "roleSequence": {
+          "type": "array",
+          "items": { "enum": ["hook", "context", "point", "proof", "cta"] }
+        },
+        "beats": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/beat" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "pacing": {
+      "type": "object",
+      "properties": {
+        "cutsPerMinute": { "type": "number", "minimum": 0 },
+        "medianShot": { "type": "number", "minimum": 0 },
+        "shotLengths": {
+          "type": "array",
+          "items": { "type": "number", "exclusiveMinimum": 0 }
+        },
+        "fastestWindow": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "type": "number", "minimum": 0 }
+        },
+        "silenceRatio": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "visual": {
+      "type": "object",
+      "properties": {
+        "shotSizeDistribution": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "motion": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "palette": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$" }
+        },
+        "brightness": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "contrast": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+        "transitions": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        },
+        "captions": { "type": "object" },
+        "brollRatio": { "type": ["number", "null"], "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "speechRate": { "type": ["number", "null"], "minimum": 0 },
+        "music": { "type": ["boolean", "null"] },
+        "beatsPerMinute": { "type": ["number", "null"], "minimum": 0 },
+        "loudnessLufs": { "type": ["number", "null"] },
+        "sfxDensity": { "type": ["number", "null"], "minimum": 0 }
+      },
+      "additionalProperties": true
+    },
+    "script": {
+      "type": "object",
+      "properties": {
+        "hookPattern": { "type": "string" },
+        "medianSentenceLength": { "type": "number", "minimum": 0 },
+        "cta": { "enum": ["follow", "like", "comment", "none"] },
+        "tone": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

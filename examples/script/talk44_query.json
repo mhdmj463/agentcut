@@ -1,0 +1,158 @@
+{
+  "version": "0.1",
+  "kind": "query_plan",
+  "source": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\examples\\script\\talk44.txt",
+  "project": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "aspect": "9:16"
+  },
+  "defaults": {
+    "maxCandidates": 8
+  },
+  "units": [
+    {
+      "unitId": 1,
+      "text": "大家有没有发现一个问题，身边越来越多的年轻人把维生素和助眠软糖当作了日常的必需品",
+      "subjectResolved": "大家",
+      "semanticQuery": "大家 发现一个问题",
+      "keywords": [
+        "大家",
+        "发现一个问题"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "温暖",
+      "reason": "检索词：大家 + 发现一个问题；有主体「大家」无环境线索 → 中景；时长按 40 字估算 → 6.0s；情绪「温暖」"
+    },
+    {
+      "unitId": 2,
+      "text": "2025年的数据显示百分之六十二点六的年轻人更加关注健康了",
+      "subjectResolved": "",
+      "semanticQuery": "2025年的数据显示百分之六十二点六的年轻人更加关注健康了",
+      "keywords": [
+        "2025年"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "",
+      "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 29 字估算 → 6.0s"
+    },
+    {
+      "unitId": 3,
+      "text": "我也是从熬夜和乌企的朋克养生进化到现在的月，圆身心，但健康消费特别容易踩坑",
+      "subjectResolved": "",
+      "semanticQuery": "我也是从熬夜和乌企的朋克养生进化到现在的月，圆身心，但健康消费特别容易踩坑",
+      "keywords": [
+        "我也是从熬夜和乌企的朋克养生进化到现在的月，圆身心，但健康消费特别容易踩坑"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "压抑",
+      "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 37 字估算 → 6.0s；情绪「压抑」"
+    },
+    {
+      "unitId": 4,
+      "text": "我之前跟风买的网红代餐花了几千块，根本坚持不起来",
+      "subjectResolved": "",
+      "semanticQuery": "我之前跟风买的网红代餐花了几千块，根本坚持不起来",
+      "keywords": [
+        "我之前跟风买的网红代餐花了几千块，根本坚持不起来"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "",
+      "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 24 字估算 → 6.0s"
+    },
+    {
+      "unitId": 5,
+      "text": "现在我们摸索出一套低成本的方案，早上喝一杯加了茶头的咖啡既能，提神吸入不慌",
+      "subjectResolved": "",
+      "semanticQuery": "现在我们摸索出一套低成本的方案，早上喝一杯加了茶头的咖啡既能，提神吸入不慌",
+      "keywords": [
+        "现在我们摸索出一套低成本的方案，早上喝一杯加了茶头的咖啡既能，提神吸入不慌"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "",
+      "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 37 字估算 → 6.0s"
+    },
+    {
+      "unitId": 6,
+      "text": "这是38.5%的年轻人都在用的职场回血招晚上用几十块的香薰机配助眠精油，跟着冥想爱普，做十分钟的放松",
+      "subjectResolved": "这",
+      "semanticQuery": "这 回血招晚上用几",
+      "keywords": [
+        "这",
+        "回血招晚上用几"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "肃杀",
+      "reason": "检索词：这 + 回血招晚上用几；有主体「这」无环境线索 → 中景；时长按 50 字估算 → 6.0s；情绪「肃杀」"
+    },
+    {
+      "unitId": 7,
+      "text": "比几百块的助眠套装用多了",
+      "subjectResolved": "",
+      "semanticQuery": "比几百块的助眠套装用多了",
+      "keywords": [
+        "比几百块的助眠套装用多了"
+      ],
+      "shotSize": "中景",
+      "duration": 3.5,
+      "aspect": "9:16",
+      "emotion": "",
+      "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 12 字估算 → 3.5s"
+    },
+    {
+      "unitId": 8,
+      "text": "上周我还加入了我们公寓楼的养生，打卡群和邻居拼单买泡脚片既能，互相监督，又能省钱年轻的健康早就不是硬熬了",
+      "subjectResolved": "",
+      "semanticQuery": "打卡群和邻居拼",
+      "keywords": [
+        "打卡群和邻居拼"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "",
+      "reason": "检索词：打卡群和邻居拼；无明确线索 → 默认中景；时长按 52 字估算 → 6.0s"
+    },
+    {
+      "unitId": 9,
+      "text": "我们要的是轻肯赶和状态，赶不用追求贵的选对，适合自己的轻量方式，是既能调理，身体又能给情绪充电，这种踏实感才是真的养生",
+      "subjectResolved": "",
+      "semanticQuery": "追求贵的选对",
+      "keywords": [
+        "追求贵的选对"
+      ],
+      "shotSize": "中景",
+      "duration": 6.0,
+      "aspect": "9:16",
+      "emotion": "紧张",
+      "reason": "检索词：追求贵的选对；无明确线索 → 默认中景；时长按 59 字估算 → 6.0s；情绪「紧张」"
+    },
+    {
+      "unitId": 10,
+      "text": "你们觉得呢",
+      "subjectResolved": "",
+      "semanticQuery": "你们觉得呢",
+      "keywords": [
+        "你们觉得呢"
+      ],
+      "shotSize": "中景",
+      "duration": 1.9,
+      "aspect": "9:16",
+      "emotion": "",
+      "reason": "检索词：仅用原句；无明确线索 → 默认中景；时长按 5 字估算 → 1.9s"
+    }
+  ]
+}

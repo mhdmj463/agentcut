@@ -1,0 +1,84 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-horizontal-interview",
+    "fps": 25,
+    "width": 1920,
+    "height": 1080,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/interview.mp4",
+      "duration": 120.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 25,
+      "hasAudio": true
+    }
+  ],
+  "tracks": [
+    { "id": "t_v1", "kind": "video", "name": "主机位", "order": 0 },
+    { "id": "t_v2", "kind": "video", "name": "B-roll", "order": 1 },
+    { "id": "t_a1", "kind": "audio", "name": "人声", "order": 2 }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 0.0,
+      "srcOut": 8.0,
+      "tlIn": 0.0
+    },
+    {
+      "id": "c_002",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 8.0,
+      "srcOut": 16.0,
+      "tlIn": 8.0
+    },
+    {
+      "id": "c_003",
+      "media": "m_001",
+      "track": "t_v2",
+      "srcIn": 20.0,
+      "srcOut": 24.0,
+      "tlIn": 3.0,
+      "transform": {
+        "scale": 0.5,
+        "offsetX": 0.3,
+        "offsetY": -0.2,
+        "rotation": 0.0,
+        "stretchX": 1.0,
+        "stretchY": 1.0
+      }
+    },
+    {
+      "id": "c_004",
+      "media": "m_001",
+      "track": "t_a1",
+      "srcIn": 0.0,
+      "srcOut": 16.0,
+      "tlIn": 0.0,
+      "volume": 1.0
+    }
+  ],
+  "titles": [
+    {
+      "id": "ttl_001",
+      "text": "访谈开场",
+      "track": "t_v1",
+      "tlIn": 0.2,
+      "tlOut": 2.5,
+      "offsetY": 0.35
+    }
+  ],
+  "captions": [],
+  "markers": [],
+  "render": { "codec": "h264", "crf": 20 },
+  "overrides": []
+}

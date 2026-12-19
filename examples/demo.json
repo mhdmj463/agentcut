@@ -1,0 +1,32 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "e1-demo",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "media": [
+    {
+      "id": "src",
+      "path": "C:/Users/moyu/Videos/Captures/Phantom Blade Zero   2026-10-30 22-01-41.mp4",
+      "duration": 50.351667
+    }
+  ],
+  "tracks": [
+    { "id": "v1", "kind": "video" }
+  ],
+  "clips": [
+    { "media": "src", "track": "v1", "srcIn": 2.0, "srcOut": 8.0, "tlIn": 0.0 },
+    { "media": "src", "track": "v1", "srcIn": 8.0, "srcOut": 14.0, "tlIn": 6.0, "speed": 2.0 },
+    { "media": "src", "track": "v1", "srcIn": 44.0, "srcOut": 50.0, "tlIn": 9.0 }
+  ],
+  "titles": [
+    { "text": "AgentCut E1", "tlIn": 0.0, "tlOut": 3.5, "offsetY": -0.3 }
+  ],
+  "captions": [
+    { "text": "原速 6 秒", "tlIn": 0.4, "tlOut": 3.2 },
+    { "text": "2 倍速 3 秒", "tlIn": 6.2, "tlOut": 8.8 },
+    { "text": "收尾 6 秒", "tlIn": 9.2, "tlOut": 14.6 }
+  ]
+}

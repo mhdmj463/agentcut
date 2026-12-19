@@ -1,0 +1,310 @@
+{
+  "version": "0.1",
+  "kind": "query_plan",
+  "source": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\examples\\script\\demo_script.txt",
+  "project": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect": "16:9"
+  },
+  "defaults": {
+    "maxCandidates": 8
+  },
+  "units": [
+    {
+      "unitId": 1,
+      "text": "1839年的夏天，广州城外闷热而潮湿",
+      "semanticQuery": "广州城外",
+      "keywords": [
+        "广州城外"
+      ],
+      "shotSize": "全景",
+      "duration": 4.8,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：广州城外；环境线索「城」→ 全景；时长按 18 字估算 → 4.8s"
+    },
+    {
+      "unitId": 2,
+      "text": "林则徐站在码头边，望着远处的海面",
+      "semanticQuery": "码头 林则徐 站在码头边",
+      "keywords": [
+        "林则徐",
+        "海边",
+        "码头",
+        "站在码头边"
+      ],
+      "shotSize": "全景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：码头 + 林则徐 + 站在码头边；环境线索「海」→ 全景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 3,
+      "text": "他缓缓抬起头，眼神里没有一丝犹豫",
+      "semanticQuery": "他 抬起头",
+      "keywords": [
+        "他",
+        "抬起头"
+      ],
+      "shotSize": "近景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：他 + 抬起头；细节动作「眼神」→ 近景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 4,
+      "text": "身后的士兵列队而立，刀剑在晨光中泛着寒光",
+      "semanticQuery": "战场 士兵 列队而立",
+      "keywords": [
+        "士兵",
+        "战场",
+        "列队而立"
+      ],
+      "shotSize": "全景",
+      "duration": 5.2,
+      "aspect": "16:9",
+      "emotion": "肃杀",
+      "reason": "检索词：战场 + 士兵 + 列队而立；环境线索「列队」→ 全景；时长按 20 字估算 → 5.2s；情绪「肃杀」"
+    },
+    {
+      "unitId": 5,
+      "text": "海风卷起浪花，拍打着岸边的礁石",
+      "semanticQuery": "海边 海风 卷起浪花",
+      "keywords": [
+        "海风",
+        "海边",
+        "卷起浪花"
+      ],
+      "shotSize": "全景",
+      "duration": 4.1,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：海边 + 海风 + 卷起浪花；环境线索「海」→ 全景；时长按 15 字估算 → 4.1s"
+    },
+    {
+      "unitId": 6,
+      "text": "林则徐转身走向城墙，脚步沉稳",
+      "semanticQuery": "城墙 林则徐 转身走向城墙",
+      "keywords": [
+        "林则徐",
+        "城郭",
+        "城墙",
+        "转身走向城墙"
+      ],
+      "shotSize": "全景",
+      "duration": 3.9,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：城墙 + 林则徐 + 转身走向城墙；环境线索「城」→ 全景；时长按 14 字估算 → 3.9s"
+    },
+    {
+      "unitId": 7,
+      "text": "城墙上，百姓们默默等待，没有人说话",
+      "semanticQuery": "城墙 百姓们 等待",
+      "keywords": [
+        "百姓们",
+        "城郭",
+        "城墙",
+        "等待"
+      ],
+      "shotSize": "全景",
+      "duration": 4.6,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：城墙 + 百姓们 + 等待；环境线索「城」→ 全景；时长按 17 字估算 → 4.6s"
+    },
+    {
+      "unitId": 8,
+      "text": "他举起手中的卷宗，声音沙哑却坚定",
+      "semanticQuery": "他 举起手中的卷宗",
+      "keywords": [
+        "他",
+        "举起手中的卷宗"
+      ],
+      "shotSize": "近景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：他 + 举起手中的卷宗；细节动作「举起」→ 近景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 9,
+      "text": "这一刻，所有人都明白，一场风暴即将到来",
+      "semanticQuery": "所有人 明白",
+      "keywords": [
+        "所有人",
+        "明白"
+      ],
+      "shotSize": "中景",
+      "duration": 5.0,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：所有人 + 明白；有主体「所有人」无环境线索 → 中景；时长按 19 字估算 → 5.0s"
+    },
+    {
+      "unitId": 10,
+      "text": "夜晚，书房里只点着一盏灯",
+      "semanticQuery": "书房 点一盏灯",
+      "keywords": [
+        "书房",
+        "点一盏灯"
+      ],
+      "shotSize": "中景",
+      "duration": 3.5,
+      "aspect": "16:9",
+      "emotion": "温暖",
+      "reason": "检索词：书房 + 点一盏灯；无明确线索 → 默认中景；时长按 12 字估算 → 3.5s；情绪「温暖」"
+    },
+    {
+      "unitId": 11,
+      "text": "林则徐坐在案前，反复读着那封奏折",
+      "semanticQuery": "书房 林则徐 坐在案前",
+      "keywords": [
+        "林则徐",
+        "书房",
+        "坐在案前"
+      ],
+      "shotSize": "中景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：书房 + 林则徐 + 坐在案前；有主体「林则徐」无环境线索 → 中景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 12,
+      "text": "窗外下起了雨，雨声压过了远处的更鼓",
+      "semanticQuery": "室内 窗外 下起雨",
+      "keywords": [
+        "窗外",
+        "室内",
+        "下起雨"
+      ],
+      "shotSize": "全景",
+      "duration": 4.6,
+      "aspect": "16:9",
+      "emotion": "压抑",
+      "reason": "检索词：室内 + 窗外 + 下起雨；环境线索「远处」→ 全景；时长按 17 字估算 → 4.6s；情绪「压抑」"
+    },
+    {
+      "unitId": 13,
+      "text": "他提起笔，在纸上写下最后一行字",
+      "semanticQuery": "他 提起笔",
+      "keywords": [
+        "他",
+        "提起笔"
+      ],
+      "shotSize": "中景",
+      "duration": 4.1,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：他 + 提起笔；有主体「他」无环境线索 → 中景；时长按 15 字估算 → 4.1s"
+    },
+    {
+      "unitId": 14,
+      "text": "第二天清晨，虎门海滩上人群聚集",
+      "semanticQuery": "虎门海滩 人群 聚集",
+      "keywords": [
+        "人群",
+        "海边",
+        "虎门海滩",
+        "聚集"
+      ],
+      "shotSize": "全景",
+      "duration": 4.1,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：虎门海滩 + 人群 + 聚集；环境线索「海」→ 全景；时长按 15 字估算 → 4.1s"
+    },
+    {
+      "unitId": 15,
+      "text": "士兵们挖开泥土，把一箱箱鸦片倒入池中",
+      "semanticQuery": "士兵们 挖开泥土",
+      "keywords": [
+        "士兵们",
+        "挖开泥土"
+      ],
+      "shotSize": "中景",
+      "duration": 4.8,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：士兵们 + 挖开泥土；有主体「士兵们」无环境线索 → 中景；时长按 18 字估算 → 4.8s"
+    },
+    {
+      "unitId": 16,
+      "text": "海浪翻涌，白色的烟尘升上天空",
+      "semanticQuery": "海边 海浪 翻涌",
+      "keywords": [
+        "海浪",
+        "海边",
+        "翻涌"
+      ],
+      "shotSize": "全景",
+      "duration": 3.9,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：海边 + 海浪 + 翻涌；环境线索「海」→ 全景；时长按 14 字估算 → 3.9s"
+    },
+    {
+      "unitId": 17,
+      "text": "林则徐站在高处，看着这一切，久久没有离开",
+      "semanticQuery": "林则徐 站在高处",
+      "keywords": [
+        "林则徐",
+        "站在高处"
+      ],
+      "shotSize": "中景",
+      "duration": 5.2,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：林则徐 + 站在高处；有主体「林则徐」无环境线索 → 中景；时长按 20 字估算 → 5.2s"
+    },
+    {
+      "unitId": 18,
+      "text": "多年后，人们仍记得那个闷热的夏天",
+      "semanticQuery": "人们 记得那个闷热的夏",
+      "keywords": [
+        "人们",
+        "记得那个闷热的夏"
+      ],
+      "shotSize": "中景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：人们 + 记得那个闷热的夏；有主体「人们」无环境线索 → 中景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 19,
+      "text": "历史像潮水一样退去，又像潮水一样回来",
+      "semanticQuery": "历史 退去",
+      "keywords": [
+        "历史",
+        "退去"
+      ],
+      "shotSize": "中景",
+      "duration": 4.8,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：历史 + 退去；有主体「历史」无环境线索 → 中景；时长按 18 字估算 → 4.8s"
+    },
+    {
+      "unitId": 20,
+      "text": "而那道站在城墙上的身影，一直没有走远",
+      "semanticQuery": "城墙 那道 站在城墙上的身影",
+      "keywords": [
+        "那道",
+        "城郭",
+        "城墙",
+        "站在城墙上的身影"
+      ],
+      "shotSize": "全景",
+      "duration": 4.8,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：城墙 + 那道 + 站在城墙上的身影；环境线索「城」→ 全景；时长按 18 字估算 → 4.8s"
+    }
+  ]
+}

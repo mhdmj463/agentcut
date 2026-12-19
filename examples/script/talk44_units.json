@@ -1,0 +1,232 @@
+{
+  "version": "0.1",
+  "kind": "script_units",
+  "source": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\examples\\script\\talk44.txt",
+  "project": {
+    "width": 720,
+    "height": 1280,
+    "fps": 30
+  },
+  "stats": {
+    "units": 10,
+    "missing": {
+      "subject": 8,
+      "action": 6,
+      "scene": 10,
+      "place": 10,
+      "time": 9
+    }
+  },
+  "units": [
+    {
+      "id": 1,
+      "paragraph": 0,
+      "text": "大家有没有发现一个问题，身边越来越多的年轻人把维生素和助眠软糖当作了日常的必需品",
+      "subject": "大家",
+      "action": "发现一个问题",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "温暖",
+      "keywords": [
+        "大家",
+        "发现一个问题"
+      ],
+      "visualQuery": "大家发现一个问题",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "大家",
+        "action": "发现一个问题"
+      }
+    },
+    {
+      "id": 2,
+      "paragraph": 0,
+      "text": "2025年的数据显示百分之六十二点六的年轻人更加关注健康了",
+      "subject": "",
+      "action": "",
+      "scene": "",
+      "place": "",
+      "time": "2025年",
+      "emotion": "",
+      "keywords": [],
+      "visualQuery": "",
+      "evidence": {
+        "time": "2025年",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": ""
+      }
+    },
+    {
+      "id": 3,
+      "paragraph": 0,
+      "text": "我也是从熬夜和乌企的朋克养生进化到现在的月，圆身心，但健康消费特别容易踩坑",
+      "subject": "",
+      "action": "",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "压抑",
+      "keywords": [],
+      "visualQuery": "",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": ""
+      }
+    },
+    {
+      "id": 4,
+      "paragraph": 0,
+      "text": "我之前跟风买的网红代餐花了几千块，根本坚持不起来",
+      "subject": "",
+      "action": "",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [],
+      "visualQuery": "",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": ""
+      }
+    },
+    {
+      "id": 5,
+      "paragraph": 0,
+      "text": "现在我们摸索出一套低成本的方案，早上喝一杯加了茶头的咖啡既能，提神吸入不慌",
+      "subject": "",
+      "action": "",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [],
+      "visualQuery": "",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": ""
+      }
+    },
+    {
+      "id": 6,
+      "paragraph": 0,
+      "text": "这是38.5%的年轻人都在用的职场回血招晚上用几十块的香薰机配助眠精油，跟着冥想爱普，做十分钟的放松",
+      "subject": "这",
+      "action": "回血招晚上用几",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "肃杀",
+      "keywords": [
+        "这",
+        "回血招晚上用几"
+      ],
+      "visualQuery": "这回血招晚上用几",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "这",
+        "action": "回血招晚上用几"
+      }
+    },
+    {
+      "id": 7,
+      "paragraph": 0,
+      "text": "比几百块的助眠套装用多了",
+      "subject": "",
+      "action": "",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [],
+      "visualQuery": "",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": ""
+      }
+    },
+    {
+      "id": 8,
+      "paragraph": 0,
+      "text": "上周我还加入了我们公寓楼的养生，打卡群和邻居拼单买泡脚片既能，互相监督，又能省钱年轻的健康早就不是硬熬了",
+      "subject": "",
+      "action": "打卡群和邻居拼",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [
+        "打卡群和邻居拼"
+      ],
+      "visualQuery": "打卡群和邻居拼",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": "打卡群和邻居拼"
+      }
+    },
+    {
+      "id": 9,
+      "paragraph": 0,
+      "text": "我们要的是轻肯赶和状态，赶不用追求贵的选对，适合自己的轻量方式，是既能调理，身体又能给情绪充电，这种踏实感才是真的养生",
+      "subject": "",
+      "action": "追求贵的选对",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "紧张",
+      "keywords": [
+        "追求贵的选对"
+      ],
+      "visualQuery": "追求贵的选对",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": "追求贵的选对"
+      }
+    },
+    {
+      "id": 10,
+      "paragraph": 0,
+      "text": "你们觉得呢",
+      "subject": "",
+      "action": "",
+      "scene": "",
+      "place": "",
+      "time": "",
+      "emotion": "",
+      "keywords": [],
+      "visualQuery": "",
+      "evidence": {
+        "time": "",
+        "place": "",
+        "scene": "",
+        "subject": "",
+        "action": ""
+      }
+    }
+  ]
+}

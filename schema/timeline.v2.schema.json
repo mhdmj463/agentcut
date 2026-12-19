@@ -1,0 +1,306 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agentcut.dev/schema/timeline.v2.schema.json",
+  "title": "AgentCut Timeline IR v2",
+  "type": "object",
+  "required": ["irVersion", "project", "media", "tracks", "clips"],
+  "properties": {
+    "irVersion": {
+      "type": "string",
+      "pattern": "^[12]\\.[0-9]+$",
+      "description": "缺失时按 1.0 处理；未知主版本拒绝加载"
+    },
+    "project": { "$ref": "#/$defs/project" },
+    "media": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/media" }
+    },
+    "tracks": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/track" }
+    },
+    "clips": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/clip" }
+    },
+    "titles": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/title" }
+    },
+    "captions": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/caption" }
+    },
+    "captionStyle": {
+      "type": "object",
+      "properties": {
+        "style": {},
+        "offsetY": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    "markers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["at"],
+        "properties": {
+          "id": { "type": "string" },
+          "at": { "type": "number", "minimum": 0 },
+          "label": { "type": "string" },
+          "color": { "type": "string" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "render": { "$ref": "#/$defs/render" },
+    "overrides": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/override" }
+    }
+  },
+  "additionalProperties": true,
+  "$defs": {
+    "project": {
+      "type": "object",
+      "required": ["name", "fps", "width", "height"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "colorSpace": { "type": "string" },
+        "audioSampleRate": { "type": "integer", "minimum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "media": {
+      "type": "object",
+      "required": ["id", "path"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "hasAudio": { "type": "boolean" },
+        "hash": { "type": "string" },
+        "proxy": { "type": "string" },
+        "colorRange": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "track": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["video", "audio", "text", "effect"] },
+        "name": { "type": "string" },
+        "order": { "type": "integer" },
+        "muted": { "type": "boolean" },
+        "hidden": { "type": "boolean" },
+        "locked": { "type": "boolean" },
+        "volume": { "type": "number", "minimum": 0 },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": true
+    },
+    "keyframe": {
+      "type": "object",
+      "required": ["at", "value"],
+      "properties": {
+        "at": { "type": "number", "minimum": 0, "maximum": 1 },
+        "value": { "type": "number" },
+        "ease": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "items": { "type": "number" }
+        }
+      },
+      "additionalProperties": true
+    },
+    "transition": {
+      "type": "object",
+      "required": ["type", "duration"],
+      "properties": {
+        "type": { "type": "string", "minLength": 1 },
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "params": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "clip": {
+      "type": "object",
+      "required": ["id", "media", "track", "srcIn", "srcOut", "tlIn"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "media": { "type": "string", "minLength": 1 },
+        "track": { "type": "string", "minLength": 1 },
+        "srcIn": { "type": "number", "minimum": 0 },
+        "srcOut": { "type": "number", "exclusiveMinimum": 0 },
+        "tlIn": { "type": "number", "minimum": 0 },
+        "speed": {
+          "type": "number",
+          "minimum": 0.0625,
+          "maximum": 16
+        },
+        "transform": {
+          "type": "object",
+          "properties": {
+            "scale": { "type": "number", "minimum": 0.05, "maximum": 8 },
+            "offsetX": { "type": "number" },
+            "offsetY": { "type": "number" },
+            "rotation": { "type": "number" },
+            "stretchX": { "type": "number", "exclusiveMinimum": 0 },
+            "stretchY": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "additionalProperties": true
+        },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+        "volume": { "type": "number", "minimum": 0 },
+        "fadeIn": { "type": "number", "minimum": 0 },
+        "fadeOut": { "type": "number", "minimum": 0 },
+        "keyframes": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/keyframe" }
+          }
+        },
+        "speedCurve": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["at", "speed"],
+            "properties": {
+              "at": { "type": "number", "minimum": 0, "maximum": 1 },
+              "speed": {
+                "type": "number",
+                "minimum": 0.0625,
+                "maximum": 16
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "transitionIn": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/transition" }]
+        },
+        "transitionOut": {
+          "oneOf": [{ "type": "null" }, { "$ref": "#/$defs/transition" }]
+        },
+        "effects": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["type"],
+            "properties": {
+              "type": { "type": "string" },
+              "params": { "type": "object" },
+              "keyframes": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "array",
+                  "items": { "$ref": "#/$defs/keyframe" }
+                }
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "masks": { "type": "array", "items": { "type": "object" } },
+        "stabilize": {
+          "oneOf": [{ "type": "null" }, { "type": "object" }]
+        },
+        "freezeFrames": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["at", "duration"],
+            "properties": {
+              "at": { "type": "number", "minimum": 0 },
+              "duration": { "type": "number", "exclusiveMinimum": 0 }
+            },
+            "additionalProperties": true
+          }
+        },
+        "origin": {
+          "oneOf": [{ "type": "null" }, { "type": "object" }]
+        },
+        "locked": { "type": "boolean" },
+        "manual": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "title": {
+      "type": "object",
+      "required": ["id", "text", "tlIn", "tlOut"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "track": { "type": "string" },
+        "tlIn": { "type": "number", "minimum": 0 },
+        "tlOut": { "type": "number", "minimum": 0 },
+        "offsetY": { "type": "number" },
+        "style": { "type": "object" }
+      },
+      "additionalProperties": true
+    },
+    "caption": {
+      "type": "object",
+      "required": ["id", "text", "tlIn", "tlOut"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "text": { "type": "string" },
+        "track": { "type": "string" },
+        "tlIn": { "type": "number", "minimum": 0 },
+        "tlOut": { "type": "number", "minimum": 0 },
+        "style": { "type": "object" },
+        "words": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["text", "tlIn", "tlOut"],
+            "properties": {
+              "text": { "type": "string" },
+              "tlIn": { "type": "number", "minimum": 0 },
+              "tlOut": { "type": "number", "minimum": 0 }
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "render": {
+      "type": "object",
+      "properties": {
+        "codec": { "type": "string" },
+        "crf": { "type": "integer", "minimum": 0, "maximum": 63 },
+        "preset": { "type": "string" },
+        "hardware": { "type": "string" },
+        "hdr": { "type": "boolean" }
+      },
+      "additionalProperties": true
+    },
+    "override": {
+      "type": "object",
+      "required": ["target", "field", "value", "source"],
+      "properties": {
+        "target": {
+          "type": "string",
+          "pattern": "^(project|render|[a-z]+:[^:]+)$"
+        },
+        "field": { "type": "string", "minLength": 1 },
+        "value": {},
+        "at": { "type": "string" },
+        "source": { "enum": ["human", "agent", "import"] },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

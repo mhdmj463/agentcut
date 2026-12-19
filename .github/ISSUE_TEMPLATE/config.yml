@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 先读文档
+    url: https://github.com/
+    about: README、quickstart 排错表、docs/ 下的里程碑文档通常已有答案
+  - name: 安全与隐私问题
+    url: https://github.com/
+    about: 请勿公开披露；按 CONTRIBUTING 的安全约定私下联系维护者

@@ -1,0 +1,250 @@
+{
+  "version": "0.1",
+  "kind": "query_plan",
+  "source": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\examples\\script\\wangyangming.txt",
+  "project": {
+    "width": 1920,
+    "height": 1080,
+    "fps": 30,
+    "aspect": "16:9"
+  },
+  "defaults": {
+    "maxCandidates": 8
+  },
+  "units": [
+    {
+      "unitId": 1,
+      "text": "1508年，王阳明被贬到贵州龙场",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 被贬到贵州龙场",
+      "keywords": [
+        "王阳明",
+        "被贬到贵州龙场"
+      ],
+      "shotSize": "中景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：王阳明 + 被贬到贵州龙场；有主体「王阳明」无环境线索 → 中景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 2,
+      "text": "山谷里常年大雾，驿站破败不堪",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 站破败不堪",
+      "keywords": [
+        "王阳明",
+        "站破败不堪"
+      ],
+      "shotSize": "全景",
+      "duration": 3.9,
+      "aspect": "16:9",
+      "emotion": "压抑",
+      "reason": "检索词：王阳明 + 站破败不堪；环境线索「山」→ 全景；时长按 14 字估算 → 3.9s；情绪「压抑」；主体承接上文的「王阳明」"
+    },
+    {
+      "unitId": 3,
+      "text": "他躺在石棺中，反复问自己，圣人处此，更有何道",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 躺在石棺中",
+      "keywords": [
+        "王阳明",
+        "他",
+        "躺在石棺中"
+      ],
+      "shotSize": "中景",
+      "duration": 5.7,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：王阳明 + 躺在石棺中；有主体「他」无环境线索 → 中景；时长按 22 字估算 → 5.7s；主体承接上文的「王阳明」"
+    },
+    {
+      "unitId": 4,
+      "text": "一个深夜，他忽然坐起，悟到心即理",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 坐起",
+      "keywords": [
+        "王阳明",
+        "他",
+        "坐起"
+      ],
+      "shotSize": "中景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "压抑",
+      "reason": "检索词：王阳明 + 坐起；有主体「他」无环境线索 → 中景；时长按 16 字估算 → 4.4s；情绪「压抑」；主体承接上文的「王阳明」"
+    },
+    {
+      "unitId": 5,
+      "text": "这就是后来所说的龙场悟道",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 来所说的龙场悟",
+      "keywords": [
+        "王阳明",
+        "这",
+        "来所说的龙场悟"
+      ],
+      "shotSize": "中景",
+      "duration": 3.5,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：王阳明 + 来所说的龙场悟；有主体「这」无环境线索 → 中景；时长按 12 字估算 → 3.5s；主体承接上文的「王阳明」"
+    },
+    {
+      "unitId": 6,
+      "text": "1519年，宁王朱宸濠在南昌起兵",
+      "subjectResolved": "朱宸濠在南昌",
+      "semanticQuery": "朱宸濠在南昌 起兵",
+      "keywords": [
+        "朱宸濠在南昌",
+        "起兵"
+      ],
+      "shotSize": "中景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：朱宸濠在南昌 + 起兵；有主体「朱宸濠在南昌」无环境线索 → 中景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 7,
+      "text": "叛军号称十万，沿江而下",
+      "subjectResolved": "叛军",
+      "semanticQuery": "叛军 号称十万",
+      "keywords": [
+        "叛军",
+        "号称十万"
+      ],
+      "shotSize": "中景",
+      "duration": 3.2,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：叛军 + 号称十万；有主体「叛军」无环境线索 → 中景；时长按 11 字估算 → 3.2s"
+    },
+    {
+      "unitId": 8,
+      "text": "王阳明手里只有一百多名士兵",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 有一百多名士兵",
+      "keywords": [
+        "王阳明",
+        "有一百多名士兵"
+      ],
+      "shotSize": "中景",
+      "duration": 3.7,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：王阳明 + 有一百多名士兵；有主体「王阳明」无环境线索 → 中景；时长按 13 字估算 → 3.7s"
+    },
+    {
+      "unitId": 9,
+      "text": "他站在城墙上，望着远处的江面",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "城墙 王阳明 站在城墙上",
+      "keywords": [
+        "王阳明",
+        "他",
+        "城郭",
+        "城墙",
+        "站在城墙上"
+      ],
+      "shotSize": "全景",
+      "duration": 3.9,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：城墙 + 王阳明 + 站在城墙上；环境线索「城」→ 全景；时长按 14 字估算 → 3.9s；主体承接上文的「王阳明」"
+    },
+    {
+      "unitId": 10,
+      "text": "他写下檄文，召集各地义军",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 写下檄文",
+      "keywords": [
+        "王阳明",
+        "他",
+        "写下檄文"
+      ],
+      "shotSize": "中景",
+      "duration": 3.5,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：王阳明 + 写下檄文；有主体「他」无环境线索 → 中景；时长按 12 字估算 → 3.5s；主体承接上文的「王阳明」"
+    },
+    {
+      "unitId": 11,
+      "text": "四十三天后，叛军被困在鄱阳湖",
+      "subjectResolved": "叛军",
+      "semanticQuery": "叛军 被困在鄱阳湖",
+      "keywords": [
+        "叛军",
+        "被困在鄱阳湖"
+      ],
+      "shotSize": "中景",
+      "duration": 3.9,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：叛军 + 被困在鄱阳湖；有主体「叛军」无环境线索 → 中景；时长按 14 字估算 → 3.9s"
+    },
+    {
+      "unitId": 12,
+      "text": "火船冲进敌阵，江面燃起大火",
+      "subjectResolved": "火船",
+      "semanticQuery": "江面 火船 冲进敌阵",
+      "keywords": [
+        "火船",
+        "海边",
+        "江面",
+        "冲进敌阵"
+      ],
+      "shotSize": "全景",
+      "duration": 3.7,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：江面 + 火船 + 冲进敌阵；环境线索「江面」→ 全景；时长按 13 字估算 → 3.7s"
+    },
+    {
+      "unitId": 13,
+      "text": "十万叛军，灰飞烟灭",
+      "subjectResolved": "火船",
+      "semanticQuery": "火船 灰飞烟灭",
+      "keywords": [
+        "火船",
+        "灰飞烟灭"
+      ],
+      "shotSize": "中景",
+      "duration": 2.8,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：火船 + 灰飞烟灭；无明确线索 → 默认中景；时长按 9 字估算 → 2.8s；主体承接上文的「火船」"
+    },
+    {
+      "unitId": 14,
+      "text": "王阳明说，破山中贼易，破心中贼难",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 说",
+      "keywords": [
+        "王阳明",
+        "说"
+      ],
+      "shotSize": "全景",
+      "duration": 4.4,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：王阳明 + 说；环境线索「山」→ 全景；时长按 16 字估算 → 4.4s"
+    },
+    {
+      "unitId": 15,
+      "text": "知行合一，不是先想明白再去做",
+      "subjectResolved": "王阳明",
+      "semanticQuery": "王阳明 明白再去做",
+      "keywords": [
+        "王阳明",
+        "明白再去做"
+      ],
+      "shotSize": "中景",
+      "duration": 3.9,
+      "aspect": "16:9",
+      "emotion": "",
+      "reason": "检索词：王阳明 + 明白再去做；无明确线索 → 默认中景；时长按 14 字估算 → 3.9s；主体承接上文的「王阳明」"
+    }
+  ]
+}

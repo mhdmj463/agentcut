@@ -1,0 +1,204 @@
+{
+  "version": "1.0",
+  "kind": "imitation_eval_suite",
+  "createdAt": "2026-12-13T22:16:37",
+  "cases": [
+    {
+      "id": "broll-01",
+      "split": "public",
+      "profile": "profiles/broll-01.reference.json",
+      "truth": "truth/broll-01.truth.json",
+      "human": "human/broll-01.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "broll-02",
+      "split": "public",
+      "profile": "profiles/broll-02.reference.json",
+      "truth": "truth/broll-02.truth.json",
+      "human": "human/broll-02.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "broll-03",
+      "split": "public",
+      "profile": "profiles/broll-03.reference.json",
+      "truth": "truth/broll-03.truth.json",
+      "human": "human/broll-03.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "broll-04",
+      "split": "public",
+      "profile": "profiles/broll-04.reference.json",
+      "truth": "truth/broll-04.truth.json",
+      "human": "human/broll-04.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "broll-05",
+      "split": "public",
+      "profile": "profiles/broll-05.reference.json",
+      "truth": "truth/broll-05.truth.json",
+      "human": "human/broll-05.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "broll-06",
+      "split": "public",
+      "profile": "profiles/broll-06.reference.json",
+      "truth": "truth/broll-06.truth.json",
+      "human": "human/broll-06.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "broll-07",
+      "split": "public",
+      "profile": "profiles/broll-07.reference.json",
+      "truth": "truth/broll-07.truth.json",
+      "human": "human/broll-07.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "broll-08",
+      "split": "public",
+      "profile": "profiles/broll-08.reference.json",
+      "truth": "truth/broll-08.truth.json",
+      "human": "human/broll-08.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-01",
+      "split": "public",
+      "profile": "profiles/talk-01.reference.json",
+      "truth": "truth/talk-01.truth.json",
+      "human": "human/talk-01.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-02",
+      "split": "public",
+      "profile": "profiles/talk-02.reference.json",
+      "truth": "truth/talk-02.truth.json",
+      "human": "human/talk-02.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-03",
+      "split": "public",
+      "profile": "profiles/talk-03.reference.json",
+      "truth": "truth/talk-03.truth.json",
+      "human": "human/talk-03.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-04",
+      "split": "public",
+      "profile": "profiles/talk-04.reference.json",
+      "truth": "truth/talk-04.truth.json",
+      "human": "human/talk-04.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-05",
+      "split": "public",
+      "profile": "profiles/talk-05.reference.json",
+      "truth": "truth/talk-05.truth.json",
+      "human": "human/talk-05.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-06",
+      "split": "public",
+      "profile": "profiles/talk-06.reference.json",
+      "truth": "truth/talk-06.truth.json",
+      "human": "human/talk-06.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-07",
+      "split": "public",
+      "profile": "profiles/talk-07.reference.json",
+      "truth": "truth/talk-07.truth.json",
+      "human": "human/talk-07.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "talk-08",
+      "split": "public",
+      "profile": "profiles/talk-08.reference.json",
+      "truth": "truth/talk-08.truth.json",
+      "human": "human/talk-08.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-01",
+      "split": "public",
+      "profile": "profiles/vertical-01.reference.json",
+      "truth": "truth/vertical-01.truth.json",
+      "human": "human/vertical-01.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-02",
+      "split": "public",
+      "profile": "profiles/vertical-02.reference.json",
+      "truth": "truth/vertical-02.truth.json",
+      "human": "human/vertical-02.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-03",
+      "split": "public",
+      "profile": "profiles/vertical-03.reference.json",
+      "truth": "truth/vertical-03.truth.json",
+      "human": "human/vertical-03.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-04",
+      "split": "public",
+      "profile": "profiles/vertical-04.reference.json",
+      "truth": "truth/vertical-04.truth.json",
+      "human": "human/vertical-04.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-05",
+      "split": "public",
+      "profile": "profiles/vertical-05.reference.json",
+      "truth": "truth/vertical-05.truth.json",
+      "human": "human/vertical-05.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-06",
+      "split": "public",
+      "profile": "profiles/vertical-06.reference.json",
+      "truth": "truth/vertical-06.truth.json",
+      "human": "human/vertical-06.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-07",
+      "split": "public",
+      "profile": "profiles/vertical-07.reference.json",
+      "truth": "truth/vertical-07.truth.json",
+      "human": "human/vertical-07.human.json",
+      "sourceKind": "video"
+    },
+    {
+      "id": "vertical-08",
+      "split": "public",
+      "profile": "profiles/vertical-08.reference.json",
+      "truth": "truth/vertical-08.truth.json",
+      "human": "human/vertical-08.human.json",
+      "sourceKind": "video"
+    }
+  ],
+  "instructions": {
+    "truth": "模板由 ReferenceProfile 派生，只用于自洽基线；请人工修订节拍角色、镜头长度与景别分布",
+    "human": "填写 likeness(1–5) / wouldPublish / manualEdits / crashRecovery；保持 null 表示未评分",
+    "artifacts": "跑完 auto 后，把 plan/mapping/ir/autoReport 填进 case 即可评测模仿与全自动指标"
+  }
+}

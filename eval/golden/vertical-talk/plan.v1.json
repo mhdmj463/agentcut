@@ -1,0 +1,84 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "golden-vertical-talk",
+    "fps": 30,
+    "width": 720,
+    "height": 1280
+  },
+  "media": [
+    {
+      "id": "m1",
+      "path": "media/talk44.mp4",
+      "duration": 64.2
+    }
+  ],
+  "tracks": [
+    { "id": "v1", "kind": "video" }
+  ],
+  "clips": [
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 2.4,
+      "srcOut": 8.2,
+      "tlIn": 0.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 1,
+        "text": "大家好，今天聊聊剪辑",
+        "shotId": 12,
+        "shotSize": "中景",
+        "scene": "intro",
+        "degraded": null
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 12.4,
+      "srcOut": 18.9,
+      "tlIn": 5.8,
+      "speed": 1.0,
+      "origin": {
+        "unit": 2,
+        "text": "先说结论",
+        "shotId": 14,
+        "shotSize": "近景",
+        "scene": "body",
+        "degraded": null
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 30.0,
+      "srcOut": 35.0,
+      "tlIn": 12.3,
+      "speed": 2.0,
+      "origin": {
+        "unit": 3,
+        "text": "节奏加快",
+        "shotId": 18,
+        "shotSize": "特写",
+        "scene": "body",
+        "degraded": null
+      },
+      "locked": false
+    }
+  ],
+  "titles": [
+    { "text": "开场", "tlIn": 0.2, "tlOut": 2.2, "offsetY": -0.3 }
+  ],
+  "captions": [
+    { "text": "大家好，今天聊聊剪辑", "tlIn": 0.3, "tlOut": 2.4 },
+    { "text": "先说结论", "tlIn": 6.0, "tlOut": 8.4 },
+    { "text": "节奏加快", "tlIn": 12.5, "tlOut": 14.0 }
+  ],
+  "captionStyle": {
+    "offsetY": 0.35,
+    "style": "vlog"
+  }
+}

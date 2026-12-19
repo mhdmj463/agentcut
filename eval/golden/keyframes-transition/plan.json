@@ -1,0 +1,156 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-keyframes-transition",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/broll.mp4",
+      "duration": 20.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudio": true
+    }
+  ],
+  "tracks": [
+    {
+      "id": "t_v1",
+      "kind": "video",
+      "name": "主画面",
+      "order": 0
+    },
+    {
+      "id": "t_v2",
+      "kind": "video",
+      "name": "B-roll",
+      "order": 1
+    },
+    {
+      "id": "t_text",
+      "kind": "text",
+      "name": "字幕",
+      "order": 2
+    }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 0.0,
+      "srcOut": 4.0,
+      "tlIn": 0.0,
+      "speed": 1.0,
+      "transform": {
+        "scale": 1.0,
+        "offsetX": 0.0,
+        "offsetY": 0.0,
+        "rotation": 0.0,
+        "stretchX": 1.0,
+        "stretchY": 1.0
+      },
+      "keyframes": {
+        "scale": [
+          { "at": 0.0, "value": 1.0, "ease": [0, 0, 1, 1] },
+          { "at": 1.0, "value": 1.05 }
+        ],
+        "opacity": [
+          { "at": 0.0, "value": 0.0 },
+          { "at": 0.2, "value": 1.0 }
+        ]
+      },
+      "transitionOut": { "type": "crossfade", "duration": 0.4 },
+      "effects": [
+        { "type": "blur", "params": { "radius": 3 }, "keyframes": {} }
+      ],
+      "locked": false,
+      "manual": false
+    },
+    {
+      "id": "c_002",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 4.0,
+      "srcOut": 8.0,
+      "tlIn": 4.0,
+      "speed": 1.0,
+      "speedCurve": [
+        { "at": 0.0, "speed": 1.0 },
+        { "at": 1.0, "speed": 2.0 }
+      ],
+      "transitionIn": { "type": "crossfade", "duration": 0.4 }
+    },
+    {
+      "id": "c_003",
+      "media": "m_001",
+      "track": "t_v2",
+      "srcIn": 10.0,
+      "srcOut": 13.0,
+      "tlIn": 2.0,
+      "speed": 1.0,
+      "transform": {
+        "scale": 0.6,
+        "offsetX": 0.2,
+        "offsetY": -0.1,
+        "rotation": 0.0,
+        "stretchX": 1.0,
+        "stretchY": 1.0
+      },
+      "opacity": 0.9
+    }
+  ],
+  "titles": [
+    {
+      "id": "ttl_001",
+      "text": "开场",
+      "track": "t_text",
+      "tlIn": 0.2,
+      "tlOut": 2.5,
+      "offsetY": 0.35,
+      "style": { "fontSize": 64, "color": "#FFFFFF", "stroke": 2 }
+    }
+  ],
+  "captions": [
+    {
+      "id": "cap_001",
+      "text": "今天聊聊剪辑",
+      "track": "t_text",
+      "tlIn": 0.2,
+      "tlOut": 2.1,
+      "style": { "style": "vlog" },
+      "words": [
+        { "text": "今天", "tlIn": 0.2, "tlOut": 0.55 },
+        { "text": "聊聊", "tlIn": 0.55, "tlOut": 0.95 },
+        { "text": "剪辑", "tlIn": 0.95, "tlOut": 1.4 }
+      ]
+    }
+  ],
+  "captionStyle": { "style": "vlog", "offsetY": 0.35 },
+  "markers": [
+    { "id": "mk_001", "at": 1.5, "label": "开场", "color": "#FFCC00" }
+  ],
+  "render": {
+    "codec": "h264",
+    "crf": 20,
+    "preset": "medium",
+    "hardware": "auto",
+    "hdr": false
+  },
+  "overrides": [
+    {
+      "target": "clip:c_001",
+      "field": "srcIn",
+      "value": 0.0,
+      "at": "2026-12-05T10:00:00+08:00",
+      "source": "human",
+      "note": "保留完整入点"
+    }
+  ]
+}

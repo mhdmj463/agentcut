@@ -1,0 +1,46 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-speed-curve",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/skate.mp4",
+      "duration": 30.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudio": true
+    }
+  ],
+  "tracks": [
+    { "id": "t_v1", "kind": "video", "name": "主画面", "order": 0 }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 0.0,
+      "srcOut": 6.0,
+      "tlIn": 0.0,
+      "speed": 1.0,
+      "speedCurve": [
+        { "at": 0.0, "speed": 1.0, "slope": 2.0 },
+        { "at": 0.5, "speed": 1.5, "slope": 0.0 },
+        { "at": 1.0, "speed": 0.5 }
+      ]
+    }
+  ],
+  "titles": [],
+  "captions": [],
+  "markers": [],
+  "render": { "codec": "h264", "crf": 20 },
+  "overrides": []
+}

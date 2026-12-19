@@ -1,0 +1,23 @@
+{
+  "version": "0.2.12",
+  "executable": "concat.exe",
+  "status": "ready",
+  "files": [
+    {
+      "name": "Concat-0.2.12-windows-x86_64-setup.exe",
+      "url": "https://github.com/jub0t/Concat/releases/download/v0.2.12/Concat-0.2.12-windows-x86_64-setup.exe",
+      "sha256": "02d15bed7961d6174d8c2c58b9748187051c332dbc749b8faee1ef39e8f9ad06",
+      "archive": "installer",
+      "size": 101698217
+    }
+  ],
+  "mirrors": [],
+  "checksums": "https://github.com/jub0t/Concat/releases/download/v0.2.12/SHA256SUMS",
+  "offline": {
+    "archive": "concat-0.2.12-win64.zip",
+    "sha256": null
+  },
+  "license": "AGPL-3.0",
+  "releasePage": "https://github.com/jub0t/Concat/releases/tag/v0.2.12",
+  "note": "上游为 AGPL-3.0，安装包不内置。默认来源是官方 GitHub Release 的 Windows 安装器，SHA256 取自同 release 的 SHA256SUMS；下载校验通过后静默安装（NSIS /S /D=<目录>）并在目录内查找 concat.exe。内网/断网环境可把便携 zip 放到本清单同目录并在 offline.sha256 填哈希。"
+}

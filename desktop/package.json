@@ -1,0 +1,70 @@
+{
+  "name": "agentcut-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "AgentCut desktop shell (Electron 45 + Python sidecar)",
+  "type": "module",
+  "main": "electron/main.mjs",
+  "author": "AgentCut",
+  "license": "AGPL-3.0-or-later",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "smoke": "electron . --smoke",
+    "smoke:window": "electron . --smoke-window",
+    "build:sidecar": "python ../scripts/build_sidecar.py",
+    "dist": "npm run build:sidecar && electron-builder --win nsis",
+    "dist:dir": "npm run build:sidecar && electron-builder --win dir"
+  },
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.agentcut.desktop",
+    "productName": "AgentCut",
+    "asar": true,
+    "npmRebuild": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../web/dist",
+        "to": "web"
+      },
+      {
+        "from": "dist/sidecar",
+        "to": "sidecar"
+      },
+      {
+        "from": "packaging/concat-manifest.json",
+        "to": "concat-manifest.json"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "AgentCut-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "shortcutName": "AgentCut",
+      "include": "build/installer.nsh"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "irVersion": "2.0",
+  "project": {
+    "name": "golden-audio-mix",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "colorSpace": "sdr",
+    "audioSampleRate": 48000
+  },
+  "media": [
+    {
+      "id": "m_001",
+      "path": "media/talk.mp4",
+      "duration": 60.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "hasAudio": true
+    }
+  ],
+  "tracks": [
+    { "id": "t_v1", "kind": "video", "name": "主画面", "order": 0 },
+    { "id": "t_a1", "kind": "audio", "name": "人声", "order": 1 }
+  ],
+  "clips": [
+    {
+      "id": "c_001",
+      "media": "m_001",
+      "track": "t_v1",
+      "srcIn": 0.0,
+      "srcOut": 6.0,
+      "tlIn": 0.0,
+      "volume": 0.0
+    },
+    {
+      "id": "c_002",
+      "media": "m_001",
+      "track": "t_a1",
+      "srcIn": 0.0,
+      "srcOut": 6.0,
+      "tlIn": 0.0,
+      "opacity": 1.0,
+      "volume": 0.8,
+      "fadeIn": 0.2,
+      "fadeOut": 0.3,
+      "keyframes": {
+        "volume": [
+          { "at": 0.0, "value": 0.6 },
+          { "at": 0.3, "value": 0.9 },
+          { "at": 1.0, "value": 1.0 }
+        ]
+      }
+    }
+  ],
+  "titles": [],
+  "captions": [],
+  "markers": [],
+  "render": { "codec": "h264", "crf": 20 },
+  "overrides": []
+}

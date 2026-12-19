@@ -1,0 +1,376 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "script-cut-query_plan",
+    "fps": 30,
+    "width": 1920,
+    "height": 1080
+  },
+  "media": [
+    {
+      "id": "m1",
+      "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\lecture-test\\lecture.mp4"
+    },
+    {
+      "id": "m2",
+      "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261124_01\\林则徐_60秒_暗金动效版.mp4"
+    },
+    {
+      "id": "m3",
+      "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\asr-test\\speech.mp4"
+    },
+    {
+      "id": "m4",
+      "path": "C:\\Users\\moyu\\Videos\\Captures\\Phantom Blade Zero   2026-10-30 22-01-41.mp4"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "v1",
+      "kind": "video"
+    }
+  ],
+  "clips": [
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 34.25,
+      "srcOut": 39.05,
+      "tlIn": 0.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 1,
+        "shotId": 76,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.31 时长1.00 景别1.00 画质0.12 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 42.3,
+      "srcOut": 46.7,
+      "tlIn": 4.8,
+      "speed": 1.0,
+      "origin": {
+        "unit": 2,
+        "shotId": 29,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别1.00 画质0.62 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m3",
+      "track": "v1",
+      "srcIn": 7.8,
+      "srcOut": 12.2,
+      "tlIn": 9.2,
+      "speed": 1.0,
+      "origin": {
+        "unit": 3,
+        "shotId": 58,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.37 时长1.00 景别0.20 画质0.17 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 12.15,
+      "srcOut": 17.35,
+      "tlIn": 13.6,
+      "speed": 1.0,
+      "origin": {
+        "unit": 4,
+        "shotId": 72,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.32 时长1.00 景别1.00 画质0.24 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m3",
+      "track": "v1",
+      "srcIn": 0.45,
+      "srcOut": 4.55,
+      "tlIn": 18.8,
+      "speed": 1.0,
+      "origin": {
+        "unit": 5,
+        "shotId": 57,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.26 时长1.00 景别1.00 画质0.21 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 35.05,
+      "srcOut": 38.95,
+      "tlIn": 22.9,
+      "speed": 1.0,
+      "origin": {
+        "unit": 6,
+        "shotId": 28,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别1.00 画质0.59 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 1.883,
+      "srcOut": 6.483,
+      "tlIn": 26.8,
+      "speed": 1.0,
+      "origin": {
+        "unit": 7,
+        "shotId": 70,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.33 时长1.00 景别1.00 画质0.32 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m4",
+      "track": "v1",
+      "srcIn": 44.405,
+      "srcOut": 48.805,
+      "tlIn": 31.4,
+      "speed": 1.0,
+      "origin": {
+        "unit": 8,
+        "shotId": 22,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "为避开跳切改用库内其他镜头",
+        "reason": "为避开跳切改用库内其他镜头"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 22.883,
+      "srcOut": 27.883,
+      "tlIn": 35.8,
+      "speed": 1.0,
+      "origin": {
+        "unit": 9,
+        "shotId": 74,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.51 时长1.00 景别0.60 画质0.20 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 49.25,
+      "srcOut": 52.75,
+      "tlIn": 40.8,
+      "speed": 1.0,
+      "origin": {
+        "unit": 10,
+        "shotId": 30,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "为避开跳切改用库内其他镜头",
+        "reason": "为避开跳切改用库内其他镜头"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 28.967,
+      "srcOut": 33.367,
+      "tlIn": 44.3,
+      "speed": 1.0,
+      "origin": {
+        "unit": 11,
+        "shotId": 75,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.29 时长1.00 景别0.60 画质0.25 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 54.683,
+      "srcOut": 59.283,
+      "tlIn": 48.7,
+      "speed": 1.0,
+      "origin": {
+        "unit": 12,
+        "shotId": 31,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "为避开跳切改用库内其他镜头",
+        "reason": "为避开跳切改用库内其他镜头"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 7.233,
+      "srcOut": 11.333,
+      "tlIn": 53.3,
+      "speed": 1.0,
+      "origin": {
+        "unit": 13,
+        "shotId": 71,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.40 时长1.00 景别0.60 画质0.20 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 26.95,
+      "srcOut": 31.05,
+      "tlIn": 57.4,
+      "speed": 1.0,
+      "origin": {
+        "unit": 14,
+        "shotId": 27,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "为避开跳切改用库内其他镜头",
+        "reason": "为避开跳切改用库内其他镜头"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 17.767,
+      "srcOut": 22.4,
+      "tlIn": 61.5,
+      "speed": 1.0,
+      "origin": {
+        "unit": 15,
+        "shotId": 73,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.31 时长0.75 景别0.60 画质0.21 多样0.60 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 14.05,
+      "srcOut": 17.95,
+      "tlIn": 66.133,
+      "speed": 1.0,
+      "origin": {
+        "unit": 16,
+        "shotId": 25,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "为避开跳切改用库内其他镜头",
+        "reason": "为避开跳切改用库内其他镜头"
+      },
+      "locked": false
+    },
+    {
+      "media": "m4",
+      "track": "v1",
+      "srcIn": 19.092,
+      "srcOut": 24.292,
+      "tlIn": 70.033,
+      "speed": 1.0,
+      "origin": {
+        "unit": 17,
+        "shotId": 15,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "为避开跳切改用库内其他镜头",
+        "reason": "为避开跳切改用库内其他镜头"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 0.0,
+      "srcOut": 1.533,
+      "tlIn": 75.233,
+      "speed": 1.0,
+      "origin": {
+        "unit": 18,
+        "shotId": 69,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "镜头偏短，单元由 4.4s 缩为 1.5s",
+        "reason": "镜头偏短，单元由 4.4s 缩为 1.5s"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 7.2,
+      "srcOut": 12.0,
+      "tlIn": 76.767,
+      "speed": 1.0,
+      "origin": {
+        "unit": 19,
+        "shotId": 24,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "无匹配素材：复用库内空镜（未用镜头）",
+        "reason": "无匹配素材：复用库内空镜（未用镜头）"
+      },
+      "locked": false
+    },
+    {
+      "media": "m4",
+      "track": "v1",
+      "srcIn": 0.0,
+      "srcOut": 4.461,
+      "tlIn": 81.567,
+      "speed": 1.0,
+      "origin": {
+        "unit": 20,
+        "shotId": 12,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "无匹配素材：复用库内空镜（未用镜头）",
+        "reason": "无匹配素材：复用库内空镜（未用镜头）"
+      },
+      "locked": false
+    }
+  ],
+  "captions": []
+}

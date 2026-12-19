@@ -1,0 +1,42 @@
+name: 使用问题
+description: 安装、模型下载、Concat、导出等使用层面的求助
+title: "[question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        多数使用问题在 README 的 FAQ 和 `examples/quickstart/README.md`
+        的排错表里已有答案，建议先看一眼。
+  - type: input
+    id: stage
+    attributes:
+      label: 卡在哪个环节
+      placeholder: 安装 / 新建项目 / 索引 / 生成 IR / 导出
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: 具体问题
+      description: 你做了什么、看到什么提示、试过哪些办法
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本与系统
+      placeholder: v0.1.0 / Windows 11 x64
+  - type: textarea
+    id: log
+    attributes:
+      label: 相关日志（可选）
+      description: 位置 `%APPDATA%\AgentCut\home\logs\`，请先脱敏
+      render: text
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: 确认
+      options:
+        - label: 我已查看 README FAQ 与 quickstart 排错表
+          required: true

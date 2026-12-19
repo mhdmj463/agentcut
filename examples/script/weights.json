@@ -1,0 +1,9 @@
+{
+  "semantic": 0.4,
+  "duration": 0.2,
+  "shotSize": 0.15,
+  "quality": 0.1,
+  "diversity": 0.1,
+  "aspect": 0.03,
+  "license": 0.02
+}

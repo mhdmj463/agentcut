@@ -1,0 +1,92 @@
+{
+  "version": "1.0",
+  "source": {
+    "kind": "local",
+    "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\eval\\public\\assets\\clips\\vertical-05.mp4",
+    "duration": 5.0,
+    "fps": 25.0,
+    "width": 720,
+    "height": 1280,
+    "language": null,
+    "hasAudio": false
+  },
+  "structure": {
+    "roleSequence": [
+      "hook"
+    ],
+    "beats": [
+      {
+        "id": "b1",
+        "role": "hook",
+        "start": 0.0,
+        "end": 5.0,
+        "text": "",
+        "shotIds": [
+          0
+        ],
+        "intent": "制造好奇"
+      }
+    ]
+  },
+  "pacing": {
+    "cutsPerMinute": 0.0,
+    "medianShot": 5.0,
+    "shotLengths": [
+      5.0
+    ],
+    "fastestWindow": [
+      0.0,
+      5.0
+    ],
+    "silenceRatio": 0.0
+  },
+  "visual": {
+    "shotSizeDistribution": {
+      "全景": 1.0
+    },
+    "motion": {
+      "static": 1.0
+    },
+    "palette": [
+      "#8855e3"
+    ],
+    "brightness": 0.455,
+    "contrast": 0.0,
+    "transitions": {},
+    "captions": {
+      "present": null,
+      "position": null,
+      "style": null
+    },
+    "brollRatio": 1.0
+  },
+  "audio": {
+    "speechRate": null,
+    "music": false,
+    "beatsPerMinute": null,
+    "loudnessLufs": null,
+    "sfxDensity": null
+  },
+  "script": {
+    "hookPattern": "statement",
+    "medianSentenceLength": 0.0,
+    "cta": "none",
+    "tone": "calm"
+  },
+  "styleEmbedding": {
+    "model": "google/siglip2-base-patch16-224",
+    "ref": null
+  },
+  "confidence": {
+    "structure": 0.3,
+    "pacing": 0.95,
+    "visual": 0.7,
+    "audio": 0.2,
+    "script": 0.2,
+    "styleEmbedding": 0.0
+  },
+  "constraints": {
+    "copyright": "reference-only",
+    "reuse": "structure/style only, not content"
+  }
+}
