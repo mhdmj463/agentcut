@@ -63,7 +63,7 @@ jobs:
         working-directory: desktop
         run: |
           npm ci
-          node --test tests
+          node --test "tests/*.test.mjs"
 
       - name: 产物摘要
         if: always()
