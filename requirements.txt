@@ -1,0 +1,27 @@
+# AgentCut 运行时依赖（Python 3.12）
+# 桌面端安装包由 PyInstaller 打包，模型权重不在此列（见 models.json）。
+
+# 服务与数据模型
+fastapi>=0.110
+uvicorn>=0.27
+pydantic>=2.6
+
+# 媒体处理（PyAV 自带 FFmpeg，版本与 agentcut/media 解码路径一致）
+av==12.*
+
+# 模型推理
+faster-whisper>=1.0
+fastembed>=0.3
+onnxruntime>=1.17
+
+# 视觉与图像
+opencv-contrib-python>=4.9
+numpy>=1.26
+pillow>=10.2
+
+# 工具链
+imageio-ffmpeg>=0.5
+jsonschema>=4.21
+opencc-python-reimplemented>=0.1.7
+pyyaml>=6.0
+pyinstaller>=6.0
