@@ -122,6 +122,8 @@ class ExportRequest(CamelModel):
     segment_sec: float | None = None
     resume: bool = True
     keep_parts: bool = False
+    # 并行渲染的段数，1=串行；每个 worker 独立 Concat 进程
+    workers: int = 1
 
 
 class DiffRequest(CamelModel):
@@ -409,7 +411,8 @@ def create_app(settings: Settings | None = None,
                     s, req.folder, output=req.output, width=req.width,
                     height=req.height, fps=req.fps,
                     segment_sec=req.segment_sec, resume=req.resume,
-                    keep_parts=req.keep_parts, log=job_log(job))
+                    keep_parts=req.keep_parts, workers=req.workers,
+                    log=job_log(job))
             return target
 
         def project_proxy(p: dict):

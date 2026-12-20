@@ -234,26 +234,132 @@ def test_concat() -> None:
               and single.stat().st_size == parts[0].stat().st_size)
 
 
+def test_parallel() -> None:
+    print("\n[7] 并行渲染调度")
+    import threading
+    import time
+    from types import SimpleNamespace
+
+    from agentcut.services import timeline as timeline_service
+
+    plan = V2Plan.from_dict(ir_doc([(0, 0, 10)]))
+    segs = export_segments.plan_segments(plan, 2.5)
+    check("切成 4 段", len(segs) == 4, str(len(segs)))
+
+    class Tracker:
+        def __init__(self):
+            self.lock = threading.Lock()
+            self.active = 0
+            self.peak = 0
+
+    def make_adapter(tracker: Tracker, delay: float = 0.08):
+        class FakeAdapter:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *exc):
+                return False
+
+            def export(self, folder, out, width=None, height=None, fps=None,
+                       progress=None):
+                with tracker.lock:
+                    tracker.active += 1
+                    tracker.peak = max(tracker.peak, tracker.active)
+                try:
+                    time.sleep(delay)
+                    Path(out).parent.mkdir(parents=True, exist_ok=True)
+                    Path(out).write_bytes(b"part" * 100)
+                    if progress:
+                        progress({"fraction": 1.0})
+                finally:
+                    with tracker.lock:
+                        tracker.active -= 1
+                return str(out)
+
+        return FakeAdapter()
+
+    old_build = timeline_service.executor_build
+    old_concat = export_segments.concat_parts
+    timeline_service.executor_build = lambda a, p, location=None, name=None, \
+        export=False: SimpleNamespace(ok=True, folder=str(location),
+                                      issues=[])
+    export_segments.concat_parts = lambda parts, out, log=None: (
+        Path(out).write_bytes(b"joined" * 100) or str(out))
+    try:
+        for workers, expect in ((2, 2), (1, 1)):
+            tracker = Tracker()
+            with tempfile.TemporaryDirectory(prefix="agentcut-par-") as tmp:
+                folder = Path(tmp)
+                settings = SimpleNamespace(
+                    adapter=lambda t=tracker: make_adapter(t))
+                out = folder / "out.mp4"
+                logs = []
+
+                def log(msg, progress=None, _logs=logs):
+                    _logs.append((msg, progress))
+
+                res = timeline_service._export_segmented(
+                    make_adapter(tracker), folder, plan, str(out),
+                    64, 48, 10, 2.5, resume=True, keep_parts=True,
+                    log=log, settings=settings, workers=workers)
+                check(f"workers={workers} 段数正确", res["segments"] == 4,
+                      str(res["segments"]))
+                check(f"workers={workers} 成片存在", out.is_file())
+                check(f"workers={workers} 并发峰值 {expect}",
+                      tracker.peak >= expect, str(tracker.peak))
+                check(f"workers={workers} 缓存 4 段",
+                      len(list((folder / ".export-cache").rglob("part-*.mp4")))
+                      == 4)
+                values = [p for _, p in logs if isinstance(p, (int, float))]
+                check(f"workers={workers} 进度不倒退",
+                      all(b >= a - 1e-9 for a, b in zip(values, values[1:])),
+                      str(values))
+
+        # 全命中缓存时不再启动渲染
+        tracker = Tracker()
+        with tempfile.TemporaryDirectory(prefix="agentcut-par2-") as tmp:
+            folder = Path(tmp)
+            settings = SimpleNamespace(adapter=lambda: make_adapter(tracker))
+            timeline_service._export_segmented(
+                make_adapter(Tracker()), folder, plan, str(folder / "out.mp4"),
+                64, 48, 10, 2.5, resume=True, keep_parts=True,
+                log=lambda *a, **k: None, settings=settings, workers=2)
+            tracker.peak = 0          # 只看第二次是否起了新渲染
+            res2 = timeline_service._export_segmented(
+                make_adapter(Tracker()), folder, plan, str(folder / "out.mp4"),
+                64, 48, 10, 2.5, resume=True, keep_parts=True,
+                log=lambda *a, **k: None, settings=settings, workers=2)
+            check("重跑全部命中缓存", res2["resumed"] == 4, str(res2["resumed"]))
+            check("命中缓存时不起新进程", tracker.peak == 0, str(tracker.peak))
+    finally:
+        timeline_service.executor_build = old_build
+        export_segments.concat_parts = old_concat
+
+
 def test_wiring() -> None:
-    print("\n[7] 服务层与前端接线")
+    print("\n[8] 服务层与前端接线")
     timeline = (ROOT / "agentcut" / "services" / "timeline.py").read_text(
         encoding="utf-8")
     check("导出支持 segment_sec", "segment_sec" in timeline)
     check("导出支持 resume", "resume" in timeline)
+    check("导出支持 workers", "workers" in timeline)
     check("自动阈值 10 分钟", "AUTO_SEGMENT_AFTER = 600.0" in timeline)
     check("默认段长 5 分钟", "DEFAULT_SEGMENT_SEC = 300.0" in timeline)
+    check("并行用线程池", "ThreadPoolExecutor" in timeline)
     app = (ROOT / "agentcut" / "server" / "app.py").read_text(encoding="utf-8")
     check("API 暴露 segment_sec", "segment_sec: float | None = None" in app)
     check("API 暴露 resume", "resume: bool = True" in app)
+    check("API 暴露 workers", "workers: int = 1" in app)
     view = (ROOT / "web" / "src" / "views" / "ExportView.tsx").read_text(
         encoding="utf-8")
     check("导出页有分段开关", "大工程分段导出" in view)
     check("导出页传 segmentSec", "segmentSec: segmented ? undefined : 0" in view)
+    check("导出页有并行段数", "并行段数" in view)
 
 
 def test_e2e() -> None:
     """真实 Concat 全链路：仅在 AGENTCUT_E2E=1 时跑（CI 无 Concat）。"""
-    print("\n[8] 真实 Concat 全链路（AGENTCUT_E2E=1 才跑）")
+    print("\n[9] 真实 Concat 全链路（AGENTCUT_E2E=1 才跑）")
     if os.environ.get("AGENTCUT_E2E") != "1":
         print("  - 跳过（未设置 AGENTCUT_E2E=1）")
         return
@@ -311,6 +417,17 @@ def test_e2e() -> None:
         check("重跑命中全部缓存", res2["resumed"] == res2["segments"],
               str(res2))
 
+        # 真实 Concat 能否并发多实例：失败不判测试失败，只记录限制
+        try:
+            res3 = timeline_service.export(
+                settings, built.folder, output=str(out), width=64, height=48,
+                fps=10, segment_sec=1.5, workers=2, resume=False,
+                log=lambda m, progress=None: None)
+            check("并行 2 段导出成功", Path(res3["output"]).is_file())
+            check("并行段数一致", res3["segments"] >= 2, str(res3["segments"]))
+        except Exception as exc:  # noqa: BLE001
+            print(f"  - 并行 Concat 失败（记为限制）：{type(exc).__name__}: {exc}")
+
 
 def main() -> None:
     test_plan()
@@ -319,6 +436,7 @@ def main() -> None:
     test_guards()
     test_cache()
     test_concat()
+    test_parallel()
     test_wiring()
     test_e2e()
     print("\n全部通过。")

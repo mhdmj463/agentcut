@@ -178,6 +178,7 @@ export const api = {
     fps?: number;
     segmentSec?: number;
     resume?: boolean;
+    workers?: number;
   }) => post<JobSnapshot>("/projects/export", body),
   proxy: (body: {
     plan?: Plan;

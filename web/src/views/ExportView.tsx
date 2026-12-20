@@ -21,6 +21,7 @@ export function ExportView() {
   const [savePath, setSavePath] = useState(planPath);
   const [outputPath, setOutputPath] = useState("");
   const [segmented, setSegmented] = useState(true);
+  const [workers, setWorkers] = useState(1);
   const [error, setError] = useState<string | null>(null);
   const [buildUrl, setBuildUrl] = useState<string | null>(null);
   const [exportUrl, setExportUrl] = useState<string | null>(null);
@@ -136,6 +137,7 @@ export function ExportView() {
         output: outputPath.trim() || undefined,
         segmentSec: segmented ? undefined : 0,
         resume: true,
+        workers,
       });
       exportJob.start(snap);
     } catch (e) {
@@ -362,6 +364,19 @@ export function ExportView() {
                   onChange={(e) => setSegmented(e.target.checked)}
                 />
                 大工程分段导出（&gt;10 分钟自动分 5 分钟一段，失败可续）
+              </label>
+              <label className="check compact">
+                并行段数
+                <select
+                  className="input"
+                  value={workers}
+                  onChange={(e) => setWorkers(Number(e.target.value))}
+                  disabled={!segmented}
+                >
+                  <option value={1}>1（串行，最稳）</option>
+                  <option value={2}>2</option>
+                  <option value={3}>3</option>
+                </select>
               </label>
               <div className="actions">
                 <button className="btn primary" onClick={exportProject} disabled={exportJob.busy}>

@@ -9,6 +9,8 @@ import copy
 import datetime
 import json
 import shutil
+import threading
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 from typing import Any
 
@@ -162,11 +164,13 @@ def export(settings: Settings, folder: str, output: str | None = None,
            fps: int | None = None,
            segment_sec: float | None = None,
            resume: bool = True, keep_parts: bool = False,
+           workers: int = 1,
            log=print) -> dict:
     """加载已有工程并导出。画幅/帧率缺省时读工程自身设置。
 
     segment_sec：None=自动（>10 分钟按 5 分钟一段），0=不分段，>0=指定段长。
     resume：复用上次未完成的分段产物；keep_parts：成功后保留分段缓存。
+    workers：并行渲染的段数（每个 worker 独立 Concat 进程），1=串行。
     """
     with settings.adapter() as a:
         summary = a.read(folder)
@@ -184,7 +188,8 @@ def export(settings: Settings, folder: str, output: str | None = None,
             if ok:
                 return _export_segmented(
                     a, folder, plan, out, w, h, f, limit,
-                    resume=resume, keep_parts=keep_parts, log=log)
+                    resume=resume, keep_parts=keep_parts, log=log,
+                    settings=settings, workers=workers)
             emit(log, why)
 
         emit(log, f"导出 {folder} → {out}（{w}x{h}@{f}）", progress=0.0)
@@ -253,7 +258,9 @@ def _segment_limit(plan: V2Plan | None, segment_sec: float | None) -> float:
 
 def _export_segmented(a, folder: str, plan: V2Plan, out: str,
                       w: int, h: int, f: int, limit: float,
-                      resume: bool, keep_parts: bool, log=print) -> dict:
+                      resume: bool, keep_parts: bool, log=print,
+                      settings: Settings | None = None,
+                      workers: int = 1) -> dict:
     segments = export_segments.plan_segments(plan, limit)
     if len(segments) <= 1:
         # 切完只剩一段，退回整段导出，别多建一次工程
@@ -271,44 +278,15 @@ def _export_segmented(a, folder: str, plan: V2Plan, out: str,
         cache = export_segments.PartCache(folder, key)
 
     total = len(segments)
-    resumed = 0
     emit(log, f"分段导出：{total} 段（每段 ≤ {limit:.0f}s，工程 "
-              f"{plan.duration:.0f}s）", progress=0.0)
+              f"{plan.duration:.0f}s，并行 {max(1, workers)}）", progress=0.0)
 
-    for seg in segments:
-        i = seg.index
-        part = cache.part_path(i, segments)
-        if cache.is_done(i, segments):
-            resumed += 1
-            emit(log, f"[{i + 1}/{total}] 复用已完成分段", progress=(i + 1) / total * 0.96)
-            continue
-
-        build_dir = cache.build_dir(i)
-        shutil.rmtree(build_dir, ignore_errors=True)
-        build_dir.mkdir(parents=True, exist_ok=True)
-        emit(log, f"[{i + 1}/{total}] {seg.start:.1f}–{seg.end:.1f}s 建工程",
-             progress=i / total * 0.96)
-        try:
-            sub = export_segments.slice_plan(plan, seg)
-            built = executor_build(a, sub, location=str(build_dir),
-                                   name="segment", export=False)
-            if not built.ok:
-                raise ConcatError(
-                    f"第 {i + 1} 段建工程校验未过：{built.issues[:3]}")
-
-            def on_part_progress(st: dict, i: int = i) -> None:
-                frac = st.get("fraction")
-                if isinstance(frac, (int, float)):
-                    emit(log, f"[{i + 1}/{total}] 渲染 {frac:.0%}",
-                         progress=(i + float(frac)) / total * 0.96)
-
-            a.export(built.folder, str(part), width=w, height=h, fps=f,
-                     progress=on_part_progress)
-        except Exception as exc:
-            cache.mark_failed(i, str(exc))
-            raise
-        cache.mark_done(i, part, segments)
-        emit(log, f"[{i + 1}/{total}] 分段完成", progress=(i + 1) / total * 0.96)
+    if workers > 1 and settings is not None:
+        resumed = _render_parts_parallel(
+            settings, plan, segments, cache, w, h, f, total, log, workers)
+    else:
+        resumed = _render_parts_serial(
+            a, plan, segments, cache, w, h, f, total, log)
 
     parts = [cache.part_path(s.index, segments) for s in segments]
     missed = [p.name for p in parts if not p.is_file()]
@@ -324,7 +302,120 @@ def _export_segmented(a, folder: str, plan: V2Plan, out: str,
         cache.clear()
     emit(log, f"导出完成 {file}", progress=1.0)
     return {"folder": folder, "output": file, "width": w, "height": h,
-            "fps": f, "segments": total, "resumed": resumed}
+            "fps": f, "segments": total, "resumed": resumed,
+            "workers": max(1, workers)}
+
+
+def _render_parts_serial(a, plan: V2Plan, segments, cache, w: int, h: int,
+                         f: int, total: int, log) -> int:
+    """串行渲染，返回命中缓存的段数。"""
+    resumed = 0
+    for seg in segments:
+        i = seg.index
+        if cache.is_done(i, segments):
+            resumed += 1
+            emit(log, f"[{i + 1}/{total}] 复用已完成分段",
+                 progress=(i + 1) / total * 0.96)
+            continue
+        _prepare_part(a, plan, seg, segments, cache, w, h, f,
+                      total, log)
+
+    return resumed
+
+
+def _prepare_part(a, plan: V2Plan, seg, segments, cache, w: int, h: int,
+                  f: int, total: int, log, on_local=None) -> bool:
+    """渲染单段并落缓存。
+
+    进度以「段内 0–1」上报：on_local(index, value, message) 由调用方决定
+    如何折算成整体进度（串行按段号加权，并行按各段最新值与，保证不倒退）。
+    """
+    i = seg.index
+
+    def local(value: float, message: str) -> None:
+        if on_local is not None:
+            on_local(i, value, message)
+        else:
+            emit(log, message, progress=(i + value) / total * 0.96)
+
+    part = cache.part_path(i, segments)
+    build_dir = cache.build_dir(i)
+    shutil.rmtree(build_dir, ignore_errors=True)
+    build_dir.mkdir(parents=True, exist_ok=True)
+    local(0.0, f"[{i + 1}/{total}] {seg.start:.1f}–{seg.end:.1f}s 建工程")
+    try:
+        sub = export_segments.slice_plan(plan, seg)
+        built = executor_build(a, sub, location=str(build_dir),
+                               name="segment", export=False)
+        if not built.ok:
+            raise ConcatError(
+                f"第 {i + 1} 段建工程校验未过：{built.issues[:3]}")
+
+        def on_part_progress(st: dict) -> None:
+            frac = st.get("fraction")
+            if isinstance(frac, (int, float)):
+                local(float(frac), f"[{i + 1}/{total}] 渲染 {frac:.0%}")
+
+        a.export(built.folder, str(part), width=w, height=h, fps=f,
+                 progress=on_part_progress)
+    except Exception as exc:
+        cache.mark_failed(i, str(exc))
+        raise
+    cache.mark_done(i, part, segments)
+    local(1.0, f"[{i + 1}/{total}] 分段完成")
+    return True
+
+
+def _render_parts_parallel(settings: Settings, plan: V2Plan, segments,
+                           cache, w: int, h: int, f: int, total: int,
+                           log, workers: int) -> int:
+    """并行渲染：每个 worker 用独立 Concat 进程，缓存与进度按段汇总。"""
+    resumed = 0
+    pending = []
+    for seg in segments:
+        if cache.is_done(seg.index, segments):
+            resumed += 1
+            emit(log, f"[{seg.index + 1}/{total}] 复用已完成分段")
+        else:
+            pending.append(seg)
+
+    if not pending:
+        emit(log, "全部分段命中缓存", progress=0.96)
+        return resumed
+
+    lock = threading.Lock()
+    # 每段的最新段内进度：命中缓存的段直接记 1.0，保证整体进度不倒退
+    fracs = {s.index: (1.0 if cache.is_done(s.index, segments) else 0.0)
+             for s in segments}
+
+    def overall() -> float:
+        return sum(fracs.values()) / total * 0.96
+
+    def on_local(index: int, value: float, message: str) -> None:
+        # 同一把锁里更新并发送，避免多线程日志乱序导致进度看起来倒退
+        with lock:
+            fracs[index] = value
+            emit(log, message, progress=overall())
+
+    def task(seg) -> int:
+        with settings.adapter() as worker_adapter:
+            _prepare_part(worker_adapter, plan, seg, segments, cache,
+                          w, h, f, total, log, on_local=on_local)
+        return seg.index
+
+    limit_workers = min(max(1, workers), len(pending))
+    emit(log, f"并行渲染 {len(pending)} 段，并发 {limit_workers}")
+    with ThreadPoolExecutor(max_workers=limit_workers,
+                            thread_name_prefix="export") as pool:
+        futures = {pool.submit(task, seg): seg for seg in pending}
+        try:
+            for fut in as_completed(futures):
+                fut.result()
+        except Exception:
+            for fut in futures:
+                fut.cancel()
+            raise
+    return resumed
 
 
 def diff(a: str | Path | dict, b: str | Path | dict,

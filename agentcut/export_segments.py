@@ -18,6 +18,7 @@ from __future__ import annotations
 import hashlib
 import json
 import shutil
+import threading
 from dataclasses import dataclass, replace
 from pathlib import Path
 
@@ -246,6 +247,8 @@ class PartCache:
         self.root = Path(folder) / CACHE_DIRNAME
         self.dir = self.root / key
         self.manifest_path = self.dir / MANIFEST
+        # 并行渲染时多个 worker 会同时写 manifest，用可重入锁串行化
+        self._lock = threading.RLock()
         self.data: dict = {"version": 1, "key": key, "segments": []}
         if self.manifest_path.is_file():
             try:
@@ -288,28 +291,31 @@ class PartCache:
             "size": p.stat().st_size, "sha256": sha.hexdigest(),
             "start": segments[index].start, "end": segments[index].end,
         }
-        segs = [e for e in self.data.get("segments", [])
-                if e.get("index") != index]
-        segs.append(entry)
-        segs.sort(key=lambda e: e["index"])
-        self.data["segments"] = segs
-        self.save()
+        with self._lock:
+            segs = [e for e in self.data.get("segments", [])
+                    if e.get("index") != index]
+            segs.append(entry)
+            segs.sort(key=lambda e: e["index"])
+            self.data["segments"] = segs
+            self.save()
 
     def mark_failed(self, index: int, error: str) -> None:
-        segs = [e for e in self.data.get("segments", [])
-                if e.get("index") != index]
-        segs.append({"index": index, "status": "failed",
-                     "error": str(error)[:400]})
-        segs.sort(key=lambda e: e["index"])
-        self.data["segments"] = segs
-        self.save()
+        with self._lock:
+            segs = [e for e in self.data.get("segments", [])
+                    if e.get("index") != index]
+            segs.append({"index": index, "status": "failed",
+                         "error": str(error)[:400]})
+            segs.sort(key=lambda e: e["index"])
+            self.data["segments"] = segs
+            self.save()
 
     def save(self) -> None:
-        self.dir.mkdir(parents=True, exist_ok=True)
-        tmp = self.manifest_path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2),
-                       encoding="utf-8")
-        tmp.replace(self.manifest_path)
+        with self._lock:
+            self.dir.mkdir(parents=True, exist_ok=True)
+            tmp = self.manifest_path.with_suffix(".tmp")
+            tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=2),
+                           encoding="utf-8")
+            tmp.replace(self.manifest_path)
 
     def clear(self) -> None:
         """成功后清掉整份缓存；失败时保留以便续传。"""
