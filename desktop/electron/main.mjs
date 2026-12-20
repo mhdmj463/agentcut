@@ -198,7 +198,11 @@ async function boot() {
   ensureWebBuild();
   createSidecar();
   await sidecar.start();
-  return waitForHealth({ port, token, timeoutMs: 30000 });
+  // CI 上首次拉起 sidecar 要过磁盘缓存与安全软件，超时给宽一些；
+  // 可用 AGENTCUT_HEALTH_TIMEOUT_MS 覆盖（毫秒）。
+  const envTimeout = Number(process.env.AGENTCUT_HEALTH_TIMEOUT_MS || 0);
+  const timeoutMs = envTimeout > 0 ? envTimeout : (isSmoke ? 120000 : 30000);
+  return waitForHealth({ port, token, timeoutMs });
 }
 
 async function relaunchSidecar() {
@@ -396,18 +400,39 @@ function buildMenu() {
 }
 
 async function runSmoke() {
+  const started = Date.now();
   try {
     const health = await boot();
     console.log("P3-1 SMOKE OK " + JSON.stringify({
       port, version: health.version, name: health.name,
-      token: `${token.slice(0, 6)}…`,
+      token: `${token.slice(0, 6)}…`, ms: Date.now() - started,
     }));
     await sidecar.stop();
     app.exit(0);
   } catch (err) {
+    // 打包态没有控制台，只走 stderr 在 CI 上可能读不到；同时打 stdout。
+    console.log("P3-1 SMOKE FAIL " + ((err && (err.stack || err.message)) || err)
+      + ` (ms=${Date.now() - started})`);
     console.error("P3-1 SMOKE FAIL", err);
+    console.log(dumpSidecarLog());
     try { await sidecar?.stop(); } catch { /* ignore */ }
     app.exit(1);
+  }
+}
+
+/** 取最近一个 sidecar 日志的尾部，失败时用来定位原因。 */
+function dumpSidecarLog(limit = 40) {
+  try {
+    const files = fs.readdirSync(logsDir)
+      .filter((name) => name.startsWith("sidecar-"))
+      .map((name) => path.join(logsDir, name))
+      .sort((a, b) => fs.statSync(b).mtimeMs - fs.statSync(a).mtimeMs);
+    if (!files.length) return "P3-1 SMOKE LOG (无 sidecar 日志)";
+    const lines = fs.readFileSync(files[0], "utf8").split(/\r?\n/);
+    return `P3-1 SMOKE LOG ${files[0]}\n`
+      + lines.slice(-limit).join("\n");
+  } catch (err) {
+    return `P3-1 SMOKE LOG (读取失败：${err})`;
   }
 }
 

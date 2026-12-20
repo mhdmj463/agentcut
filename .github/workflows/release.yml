@@ -75,8 +75,14 @@ jobs:
             --out "docs/releases/$env:VERSION.md"
 
       - name: 冒烟（打包目录）
+        shell: pwsh
         run: |
-          $exe = Get-ChildItem desktop/release/win-unpacked -Filter AgentCut.exe | Select-Object -First 1
+          $exe = Get-ChildItem desktop/release/win-unpacked -Filter AgentCut.exe |
+            Select-Object -First 1
+          if (-not $exe) {
+            Write-Output "::error title=smoke::未找到 win-unpacked/AgentCut.exe（打包产物缺失）"
+            exit 1
+          }
           $psi = New-Object System.Diagnostics.ProcessStartInfo
           $psi.FileName = $exe.FullName
           $psi.Arguments = '--smoke --no-sandbox'
@@ -85,21 +91,54 @@ jobs:
           $psi.RedirectStandardError = $true
           $psi.EnvironmentVariables['ELECTRON_DISABLE_GPU'] = '1'
           $psi.EnvironmentVariables['ELECTRON_ENABLE_LOGGING'] = '1'
-          $proc = [System.Diagnostics.Process]::Start($psi)
-          $outTask = $proc.StandardOutput.ReadToEndAsync()
-          $errTask = $proc.StandardError.ReadToEndAsync()
-          # 只等主进程，不等 Electron 的子进程树；超时直接判失败，避免挂住 job
-          if (-not $proc.WaitForExit(180000)) {
-            $proc.Kill()
-            throw "打包态 smoke 超时（180s）"
+
+          # 全新 runner 首次拉起可能被磁盘缓存/安全软件拖慢，失败重试一次。
+          # 只等 Electron 主进程，不等子进程树；超时判失败，避免挂住 job。
+          $last = $null
+          foreach ($attempt in 1..2) {
+            $sw = [System.Diagnostics.Stopwatch]::StartNew()
+            $proc = [System.Diagnostics.Process]::Start($psi)
+            $outTask = $proc.StandardOutput.ReadToEndAsync()
+            $errTask = $proc.StandardError.ReadToEndAsync()
+            $done = $proc.WaitForExit(180000)
+            $code = -1
+            if ($done) {
+              $code = $proc.ExitCode
+            } else {
+              try { $proc.Kill() } catch { }
+            }
+            $out = $outTask.Result
+            $err = $errTask.Result
+            $last = [pscustomobject]@{
+              Attempt  = $attempt
+              Exit     = $code
+              TimedOut = (-not $done)
+              Ms       = [int]$sw.ElapsedMilliseconds
+              Out      = $out
+              Err      = $err
+            }
+            Write-Output ("第 {0} 次 smoke：exit={1} 超时={2} 用时={3}ms" -f `
+              $attempt, $code, (-not $done), $last.Ms)
+            if ($done -and $code -eq 0) { break }
+            Start-Sleep -Seconds 5
           }
-          $out = $outTask.Result
-          $err = $errTask.Result
-          Set-Content -Path desktop/release/smoke.out.log -Value $out -Encoding utf8
-          Set-Content -Path desktop/release/smoke.err.log -Value $err -Encoding utf8
-          ($out -split "`n" | Select-Object -Last 30) -join "`n"
-          ($err -split "`n" | Select-Object -Last 20) -join "`n"
-          if ($proc.ExitCode -ne 0) { throw "打包态 smoke 失败：$($proc.ExitCode)" }
+
+          Set-Content -Path desktop/release/smoke.out.log -Value $last.Out -Encoding utf8
+          Set-Content -Path desktop/release/smoke.err.log -Value $last.Err -Encoding utf8
+          $tailOut = (($last.Out -split "`r?`n") | Select-Object -Last 20) -join "`n"
+          $tailErr = (($last.Err -split "`r?`n") | Select-Object -Last 20) -join "`n"
+          $tailOut
+          $tailErr
+
+          if ($last.TimedOut -or $last.Exit -ne 0) {
+            # 日志下载需要权限，把关键信息放进注解，便于直接定位原因
+            $msg = ("exit={0} timedOut={1} ms={2}`n[stdout]`n{3}`n[stderr]`n{4}" -f `
+              $last.Exit, $last.TimedOut, $last.Ms, $tailOut, $tailErr)
+            if ($msg.Length -gt 3500) { $msg = $msg.Substring($msg.Length - 3500) }
+            $msg = $msg -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+            Write-Output "::error title=打包态 smoke 失败::$msg"
+            exit 1
+          }
 
       - name: 上传 smoke 日志
         if: failure()
