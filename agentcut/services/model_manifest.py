@@ -116,8 +116,11 @@ def collect_files(folder: Path, *, limit: int = 400) -> list[dict]:
         if not file.is_file() or file.stat().st_size == 0:
             continue
         rel = file.relative_to(folder)
-        # 只跳过模型目录内部的缓存元数据；祖先路径里含 .cache 是正常的
-        if ".cache" in rel.parts or file.name.endswith(".lock"):
+        # 只跳过模型目录内部的缓存元数据；祖先路径里含 .cache 是正常的。
+        # files_metadata.json 是 fastembed 的下载索引，随下载批次/文件增减变化，
+        # 不是模型权重，纳入哈希会让清单无谓失效。
+        if (".cache" in rel.parts or file.name.endswith(".lock")
+                or file.name == "files_metadata.json"):
             continue
         out.append({
             "path": rel.as_posix(),

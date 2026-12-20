@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "kind": "agentcut_model_manifest",
-  "updatedAt": "2026-12-19",
+  "updatedAt": "2026-12-20",
   "policy": {
     "distribution": "模型不随安装包分发，由上游库在首次使用时下载到用户缓存；本清单只登记来源、许可证与本地文件校验值。",
     "license": "仅允许商用友好的许可证（MIT / Apache-2.0 / BSD / CC0 / CC-BY / MPL-2.0）；含 NonCommercial 或来源不明的模型不得进入本清单。",
@@ -55,7 +55,7 @@
         }
       ],
       "status": "verified",
-      "checkedAt": "2026-12-19T12:32:53"
+      "checkedAt": "2026-12-20T13:19:10"
     },
     {
       "id": "text-bge",
@@ -74,11 +74,6 @@
       },
       "sizeMb": 95,
       "files": [
-        {
-          "path": "files_metadata.json",
-          "bytes": 732,
-          "sha256": "8d9d1c049a8899162adb49565505f6723c51039a3fa9f77de082e550ec743782"
-        },
         {
           "path": "refs/main",
           "bytes": 40,
@@ -116,7 +111,7 @@
         }
       ],
       "status": "verified",
-      "checkedAt": "2026-12-19T12:32:53"
+      "checkedAt": "2026-12-20T13:19:10"
     },
     {
       "id": "visual-siglip2",
@@ -136,11 +131,6 @@
       "sizeMb": 1500,
       "files": [
         {
-          "path": "files_metadata.json",
-          "bytes": 891,
-          "sha256": "13b75b17b012e920e76dfd9812e3d9e005a0668e9ca6afd1704e9a8ba90cfb37"
-        },
-        {
           "path": "refs/main",
           "bytes": 40,
           "sha256": "77662c487bed0849da78d77a19bf0825820703f120a590313e88f685465638e0"
@@ -149,6 +139,11 @@
           "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/config.json",
           "bytes": 435,
           "sha256": "e43a9f7692d3819886a82cb2097048258d444f123c67d37ec825f9345b019cf2"
+        },
+        {
+          "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/onnx/text_model.onnx",
+          "bytes": 1129469657,
+          "sha256": "baf12d941beabafafb14f7b4adb38dc15be18681b964a84410ec53d9d65e6293"
         },
         {
           "path": "snapshots/dedd1e35000301332db9d8d769b3c0f9d5af72ad/onnx/vision_model.onnx",
@@ -182,7 +177,7 @@
         }
       ],
       "status": "verified",
-      "checkedAt": "2026-12-19T12:32:53"
+      "checkedAt": "2026-12-20T13:19:10"
     },
     {
       "id": "punct-ct",
@@ -236,11 +231,11 @@
         }
       ],
       "status": "verified",
-      "checkedAt": "2026-12-19T12:32:53"
+      "checkedAt": "2026-12-20T13:19:10"
     }
   ],
   "verification": {
-    "checkedAt": "2026-12-19T12:32:53",
+    "checkedAt": "2026-12-20T13:19:10",
     "summary": {
       "verified": 4,
       "unverified": 0,
