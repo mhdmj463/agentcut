@@ -46,6 +46,10 @@ def main(argv: list[str] | None = None) -> int:
     p = sub.add_parser("validate", help="校验标注完整性与取值范围")
     p.add_argument("--file", default="shots.A.jsonl")
 
+    p = sub.add_parser("reset", help="清空某一轮标注重标（默认先备份）")
+    p.add_argument("--file", default="shots.s2.jsonl")
+    p.add_argument("--no-backup", action="store_true")
+
     p = sub.add_parser("agreement", help="计算双人标注一致性（κ / ICC）")
     p.add_argument("--a", default="shots.A.jsonl")
     p.add_argument("--b", default="shots.B.jsonl")
@@ -202,6 +206,14 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"  … 其余 {len(errors) - 30} 条")
             return 1
         print("校验通过")
+        return 0
+
+    if args.cmd == "reset":
+        r = annotate.reset(args.file, backup=not args.no_backup)
+        print(f"{r['file']}  已清空 {r['records']} 条标注")
+        if r["backup"]:
+            print(f"原文件已备份到 {Path(r['backup']).name}")
+        print("重新打开 /annotate?file=" + r["file"] + " 开始标注。")
         return 0
 
     if args.cmd == "agreement":

@@ -173,12 +173,63 @@ def test_docs_and_ui() -> None:
           "两轮" in roadmap or "单人" in roadmap)
 
 
+def test_reset_round() -> None:
+    print("\n[6] 重标：清空单轮并备份")
+    folder = Path(tempfile.mkdtemp(prefix="agentcut-single-reset-"))
+    old = annotate.annotations_dir
+    annotate.annotations_dir = lambda: folder
+    try:
+        s1 = folder / "shots.s1.jsonl"
+        s2 = folder / "shots.s2.jsonl"
+        write(s1, [rec(i, saved_at="2026-12-01T09:00:00") for i in range(5)])
+        write(s2, [rec(i, saved_at="2026-12-02T09:00:00") for i in range(5)])
+        before = s1.read_text(encoding="utf-8")
+        r = annotate.reset(s2)
+        check("清零条数正确", r["records"] == 5, str(r))
+        cleared = annotate.load(s2)
+        check("标注已清空",
+              all(not (x.get("annotations") or {}) for x in cleared))
+        check("savedAt 已移除", all(not x.get("savedAt") for x in cleared))
+        check("原文件已备份", bool(r["backup"]) and Path(r["backup"]).is_file(),
+              r["backup"])
+        check("备份保留旧内容",
+              annotate.load(Path(r["backup"]))[0]["annotations"]["aesthetic"] == 3,
+              str(r["backup"]))
+        check("s1 完全不动", s1.read_text(encoding="utf-8") == before)
+        r2 = annotate.reset(s2, backup=False)
+        check("可关闭备份", r2["backup"] == "", r2["backup"])
+    finally:
+        annotate.annotations_dir = old
+
+
+def test_rubric() -> None:
+    print("\n[7] 判据锚点")
+    doc = (ROOT / "docs" / "annotation-single-annotator.md").read_text(
+        encoding="utf-8")
+    check("文档有字段判据章节", "## 3. 字段判据（锚点）" in doc)
+    check("景别有占比判据", "70%" in doc and "50–70%" in doc)
+    check("可用性有相对锚点", "usable 与 unusable" in doc)
+    check("技术分是扣分制", "失焦" in doc and "−2" in doc)
+    check("审美是本轮相对排序", "封面候选" in doc)
+    check("有漂移自检", "漂移自检" in doc)
+    check("有 reset 操作说明", "eval reset --file shots.s2.jsonl" in doc)
+    html = (ROOT / "agentcut" / "eval" / "annotate.html").read_text(
+        encoding="utf-8")
+    check("标注页有判据速查", "判据速查" in html)
+    check("速查含景别占比", "70%" in html)
+    check("速查含技术扣分", "失焦" in html)
+    cli = (ROOT / "agentcut" / "eval" / "cli.py").read_text(encoding="utf-8")
+    check("CLI 注册 reset", 'add_parser("reset"' in cli)
+
+
 def main() -> None:
     test_init_and_save()
     test_single_agreement()
     test_release_report_mode()
     test_annotation_page()
     test_docs_and_ui()
+    test_reset_round()
+    test_rubric()
     print("\n全部通过。")
 
 

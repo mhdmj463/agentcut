@@ -52,6 +52,14 @@
   .banner { padding:8px 20px; background:#1c2333; border-bottom:1px solid var(--line);
             color:#d29922; font-size:13px; display:none; }
   .banner.show { display:block; }
+  .rubric { border-bottom:1px solid var(--line); background:#161b22; font-size:12px; }
+  .rubric summary { padding:6px 20px; cursor:pointer; color:#8b949e; }
+  .rubric summary:hover { color:#e6edf3; }
+  .rubric-body { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+                 gap:10px 18px; padding:4px 20px 12px; }
+  .rubric-body h3 { margin:0 0 4px; font-size:12px; color:#58a6ff; font-weight:600; }
+  .rubric-body p { margin:0; line-height:1.5; }
+  .rubric-body .hint { display:block; margin-top:2px; }
   @media (max-width:900px) { main { grid-template-columns:1fr; } .stage { position:static; } }
 </style>
 </head>
@@ -77,6 +85,32 @@
 </header>
 
 <div class="banner" id="banner"></div>
+
+<details class="rubric">
+  <summary>判据速查（不一致时先看这里）</summary>
+  <div class="rubric-body">
+    <div>
+      <h3>景别 · 主体占画框高度</h3>
+      <p>特写 ≥70%｜近景 50–70%｜中景 25–50%｜全景 10–25%｜远景 &lt;10%</p>
+      <p class="hint">先看整段再定档；无人脸按主体判；边界值向上取档。</p>
+    </div>
+    <div>
+      <h3>可用性 · 能不能直接进成片</h3>
+      <p>usable 直接可用｜marginal 需处理（轻抖/局部过曝/略糊）｜unusable 不可修复</p>
+      <p class="hint">以同素材里第一个 usable 与 unusable 为参照做相对判断；不好看不算 marginal。</p>
+    </div>
+    <div>
+      <h3>技术 · 从 5 分扣</h3>
+      <p>失焦 −2｜大面积过暗过曝 −2｜局部过曝 −1｜噪点 −1｜抖动 −1｜花屏 −2｜&lt;720p −1｜水印压主体 −1</p>
+      <p class="hint">先列扣分项再落分，同一问题只扣一次。</p>
+    </div>
+    <div>
+      <h3>审美 · 本轮内相对排序</h3>
+      <p>5 可当封面｜4 干净｜3 普通｜2 明显失衡｜1 杂乱</p>
+      <p class="hint">先选封面候选给 5、最差给 1，其余在中间落位。</p>
+    </div>
+  </div>
+</details>
 
 <main>
   <div class="stage">

@@ -50,6 +50,9 @@ jobs:
       - name: 公开评测集
         run: python scripts/test_p5_public_eval.py
 
+      - name: 单人标注协议
+        run: python scripts/test_p5_annotation.py
+
       - name: 检索过滤
         run: python scripts/test_search_filters.py
 

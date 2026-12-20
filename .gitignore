@@ -54,3 +54,5 @@ Thumbs.db
 .p41-demo/
 .screenshots/
 NVIDIA Corporation/
+
+eval/annotations/*.bak*

@@ -553,4 +553,37 @@ P3 待确认问题见 `docs/p3-00-readiness.md` §10：Electron 版本兼容、P
 
 两批都有独立回归：`scripts/test_search_filters.py`、
 `scripts/test_export_segments.py`（后者设 `AGENTCUT_E2E=1` 会跑真实
-Concat 全链路，已验证分段导出 + 重跑全命中缓存）。
+Concat 全链路，已验证分段导出 + 重跑全命中缓存）。两组用例已加入 CI，
+run `50512594047` 15 个步骤全绿。
+
+## 单人两轮盲标：第二轮结果（2026-12-20）
+
+第二轮 `shots.s2.jsonl` 已完成 20/20，`eval validate` 通过；但
+`eval single` 的自一致性**未达标**：
+
+| 字段 | 指标 | 值 | 门槛 |
+|---|---|---|---|
+| shotSize | κ | 0.470 | ≥0.7 |
+| usability | κ | 0.314 | ≥0.7 |
+| aesthetic | ICC | 0.704 | ≥0.75 |
+| technical | ICC | 0.464 | ≥0.75 |
+
+另有两条：两轮间隔 19.9h < 24h；`release-report.json` 的 `verdict.ok`
+为 `false`，发布质量结论仍为「未通过」。
+
+逐条比对 20 个镜头的两轮差异后定位到原因是**判据缺锚点**，不是随机噪声：
+usability 6 例全在相邻档且 5 例是第二轮整体变严（标准漂移）；technical
+11 例差 1 分且方向不定（没有扣分项清单）；shotSize 多为相邻一档，但出现
+2 例「全景↔特写」跨两档。
+
+已做的修正：
+
+1. `docs/annotation-single-annotator.md` 新增「3. 字段判据（锚点）」：
+   景别按主体占画框高度分档、usability 三档相对锚点、technical 扣分表、
+   aesthetic 本轮相对排序、每 10 条漂移自检；
+2. `/annotate` 页面顶部加「判据速查」折叠面板，与文档同一份内容；
+3. 新增 `python -m agentcut eval reset --file shots.s2.jsonl`：只清空单轮
+   并自动备份，避免用 `annotators --mode single` 把 s1 基准一起覆盖。
+
+下一步：等间隔满 24h 后用 `eval reset` 清空 s2 重标，再跑
+`eval single` 与 `build_release_eval.py --reuse`；达标后才打 `v0.1.0`。

@@ -120,6 +120,24 @@ def init_single(limit: int = 20) -> dict:
     return made
 
 
+def reset(path: Path | str, backup: bool = True) -> dict:
+    """把某一轮标注清空重来。默认先备份原文件，避免误删已完成的数据。
+
+    典型场景：判据修订后需要重标第二轮，但 s1 必须保持不变（它是比较基准），
+    所以不能用 init_single（它会同时覆盖 s1 与 s2）。
+    """
+    p = path if isinstance(path, Path) else resolve(path)
+    rows = load(p)
+    bak = None
+    if backup and p.exists():
+        bak = p.with_name(
+            f"{p.name}.bak-{datetime.now().strftime('%Y%m%d-%H%M%S')}")
+        shutil.copyfile(p, bak)
+    _write(p, _blank(rows))
+    return {"file": p.name, "records": len(rows),
+            "backup": str(bak) if bak else ""}
+
+
 def is_complete(rec: dict) -> bool:
     a = rec.get("annotations") or {}
     if any(a.get(k) is None for k in REQUIRED_FIELDS):
