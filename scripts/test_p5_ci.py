@@ -60,7 +60,7 @@ def test_ci_workflow() -> None:
                    "test_ir_v2.py"):
         check(f"运行 {script}", script in text)
     check("前端构建", "npm run build" in text)
-    check("桌面单测", "node --test tests" in text)
+    check("桌面单测", "node --test" in text and "tests/*.test.mjs" in text)
     check("使用 actions/checkout@v4", "actions/checkout@v4" in text)
     check("安装依赖缓存", '"cache"' in text and "pip" in text)
 
@@ -121,7 +121,8 @@ def test_release_notes() -> None:
         check("含阈值指纹", thresholds_fingerprint()[:12] in text)
         check("beta 声明", "beta" in text)
         check("SmartScreen 说明", "仍要运行" in text)
-        check("质量结论", "质量结论" in text and "未通过" in text)
+        check("质量结论", "质量结论" in text)
+        check("主观质量标注为未校准", "未校准" in text)
         check("已知问题", "已知问题" in text)
         check("下一步", "下一步" in text)
 

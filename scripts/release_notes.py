@@ -31,7 +31,8 @@ from agentcut.eval.quality import (  # noqa: E402
 KNOWN_ISSUES = [
     "安装包未做代码签名，SmartScreen 会提示「更多信息 → 仍要运行」。",
     "首次构建需要联网下载 Concat 0.2.12（约 97 MB，AGPL-3.0）；内网可改用离线包。",
-    "公开评测集的人工标注尚未补满 20 个双人可比镜头，发布质量结论仍为未通过。",
+    "主观质量（美学/usability/technical/景别）尚无人工校准：单人两轮自一致性 "
+    "κ 0.34/0.39、ICC 0.33/0.56 未达门槛，本版只作参考，不计入发布结论。",
     "合成评测片段无声轨，基线 lowConfidenceRatio 超阈值属预期，不代表模型准确率。",
     "仅提供 Windows 10/11 x64 安装包；macOS/Linux 未验证。",
 ]
@@ -63,7 +64,8 @@ def _load_json(path: Path) -> dict:
 
 def _verdict_line(report: dict, label: str) -> list[str]:
     if not report:
-        return [f"- {label}：本机未生成报告（可运行对应评测脚本补跑）。"]
+        return [f"- {label}：报告未入库（运行 `scripts/build_release_eval.py` "
+                "生成，口径见 `docs/quality-gate-0.1.md`）。"]
     verdict = report.get("verdict") or {}
     state = "通过" if verdict.get("ok") else "未通过"
     lines = [f"- {label}：**{state}**"]
@@ -72,11 +74,29 @@ def _verdict_line(report: dict, label: str) -> list[str]:
     return lines
 
 
-def build(version: str, artifact: Path | None = None) -> str:
+def _subjective_lines(report: dict) -> list[str]:
+    """主观质量的如实声明：当前一律按参考处理，不计入发布结论。"""
+    ann = (report or {}).get("annotations") or {}
+    if not ann:
+        return ["- 主观质量：**未校准**（缺人工标注），仅作参考，不计入结论。"]
+    if ann.get("mode") == "none":
+        return ["- 主观质量：**未校准**（未提供人工标注，主观项按参考处理，"
+                "不计入结论）。"]
+    if ann.get("ok") and ann.get("gate"):
+        return ["- 主观质量：已校准（κ/ICC 达标，计入结论）。"]
+    issues = "；".join(ann.get("issues") or []) or "一致性未达标"
+    return [f"- 主观质量：**未校准**（{issues}），仅作参考，不计入结论。"]
+
+
+def build(version: str, artifact: Path | None = None,
+          sha256: str = "", size_bytes: int = 0) -> str:
     fp = thresholds_fingerprint()
     public_report = _load_json(ROOT / "eval" / "public" / "report.json")
     release_report = _load_json(
-        ROOT / ".agentcut" / "eval" / "release" / "release-report.json")
+        ROOT / "eval" / "release" / "release-report.json")
+    if not release_report:
+        release_report = _load_json(
+            ROOT / ".agentcut" / "eval" / "release" / "release-report.json")
 
     lines = [
         f"# AgentCut {version}",
@@ -105,6 +125,7 @@ def build(version: str, artifact: Path | None = None) -> str:
               f"`{fp[:12]}…`（完整值见报告）"]
     lines += _verdict_line(public_report, "公开评测集")
     lines += _verdict_line(release_report, "内部发布评测")
+    lines += _subjective_lines(public_report)
 
     lines += ["", "## 性能基线", "",
               "- 打包态冷启动（热缓存）：约 2.4 s；",
@@ -115,13 +136,19 @@ def build(version: str, artifact: Path | None = None) -> str:
     lines += [f"- {item}" for item in KNOWN_ISSUES]
 
     lines += ["", "## 校验", ""]
+    digest = sha256.strip().lower()
+    size = size_bytes
+    name = (artifact.name if artifact
+            else f"AgentCut-Setup-{version.lstrip('v')}.exe")
     if artifact and artifact.is_file():
-        lines += [
-            f"- 文件：`{artifact.name}`",
-            f"- 大小：{artifact.stat().st_size:,} 字节",
-            f"- SHA256：`{_sha256(artifact)}`",
-            "- 同目录 `SHA256SUMS.txt` 为 CI 生成的校验清单。",
-        ]
+        digest = digest or _sha256(artifact)
+        size = artifact.stat().st_size
+    if digest:
+        lines.append(f"- 文件：`{name}`")
+        if size:
+            lines.append(f"- 大小：{size:,} 字节")
+        lines.append(f"- SHA256：`{digest}`")
+        lines.append("- 同目录 `SHA256SUMS.txt` 为 CI 生成的校验清单。")
     else:
         lines.append("- 安装包哈希由 CI 在构建后写入 `SHA256SUMS.txt` 并附在 Release。")
 
@@ -138,6 +165,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="生成发布说明")
     parser.add_argument("--version", required=True, help="版本号，如 v0.1.0")
     parser.add_argument("--artifact", help="安装包路径，用于计算哈希")
+    parser.add_argument("--sha256", default="",
+                        help="安装包 SHA256（无本地安装包时直接指定）")
+    parser.add_argument("--bytes", type=int, default=0,
+                        help="安装包字节数（配合 --sha256）")
     parser.add_argument("--out", help="输出路径（默认 docs/releases/<版本>.md）")
     args = parser.parse_args()
 
@@ -145,7 +176,7 @@ def main() -> int:
     artifact = Path(args.artifact) if args.artifact else None
     out = Path(args.out) if args.out else ROOT / "docs" / "releases" / f"{version}.md"
     out.parent.mkdir(parents=True, exist_ok=True)
-    text = build(version, artifact)
+    text = build(version, artifact, sha256=args.sha256, size_bytes=args.bytes)
     out.write_text(text, encoding="utf-8")
     print(f"已写入 {out}")
     return 0
