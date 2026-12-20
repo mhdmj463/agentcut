@@ -43,7 +43,7 @@
 | 类别 | 脚本 | 说明 |
 |---|---|---|
 | 独立步骤 | `test_p5_compliance` / `test_cli_stdio` / `test_e4_shot_size` / `test_p5_readme` / `test_p5_models` / `test_p5_public_eval` / `test_p5_annotation` / `test_search_filters` / `test_export_segments` / `test_ir_v2` | 失败即中止，日志里一眼能看到是哪一项 |
-| 批量步骤「其余回归（离线全量）」 | 其余 24 个（corrections、desktop_project/shell、e2–e4、imitation×4、p2、p3×3、p4_home/jobs/packaging/quality、p5_ci、p5_community、reference、timeline×2、v2_executor） | 逐个跑完再汇总失败名单，避免一个红项遮住后面的结果 |
+| 批量步骤「其余回归（离线全量）」 | `scripts/run_ci_tests.py` 内的 24 个（corrections、desktop_project/shell、e2–e4、imitation×4、p2、p3×3、p4_home/jobs/packaging/quality、p5_ci、p5_community、reference、timeline×2、v2_executor） | 逐个跑完再汇总失败名单，失败脚本各打印尾 15 行并写进 `::error::` 注解；本地可用 `python scripts/run_ci_tests.py test_e2.py` 单跑 |
 
 批量步骤设 `AGENTCUT_SKIP_ELECTRON=1`：runner 无桌面会话，Electron
 `--smoke` 由发布工作流用真实安装包验证，常规 CI 只做静态检查。
