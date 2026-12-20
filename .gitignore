@@ -26,6 +26,8 @@ logs/
 eval/**/work/
 eval/.tmp/
 work/
+# 回归脚本写到示例目录的临时 IR（test_p1_api 等）
+examples/script/_*.json
 
 # 本地配置、密钥与日志
 .env
