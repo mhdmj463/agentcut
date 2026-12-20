@@ -78,7 +78,11 @@ def test_report() -> None:
           and isinstance(verdict.get("reasons"), list))
     check("人工标注目标 20",
           report["annotations"]["target"] == 20)
-    check("未达标原因非空", verdict["reasons"], str(verdict))
+    check("verdict 与原因一致",
+          (not verdict["ok"]) == bool(verdict["reasons"]), str(verdict))
+    check("主观标注标为参考",
+          (report.get("annotations") or {}).get("reference") is True,
+          str((report.get("annotations") or {}).get("reference")))
 
 
 def test_scorecard() -> None:

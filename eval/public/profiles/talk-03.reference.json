@@ -78,12 +78,9 @@
     "ref": null
   },
   "confidence": {
-    "structure": 0.3,
-    "pacing": 0.95,
-    "visual": 0.7,
-    "audio": 0.2,
-    "script": 0.2,
-    "styleEmbedding": 0.0
+    "pacing": 0.6,
+    "structure": 0.65,
+    "visual": 0.75
   },
   "constraints": {
     "copyright": "reference-only",

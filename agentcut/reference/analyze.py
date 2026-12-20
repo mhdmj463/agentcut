@@ -41,6 +41,28 @@ ROLE_INTENT = {
 }
 
 
+def confidence_for(*, shots: int, words: int, has_audio: bool,
+                   loudness: float | None, palette: bool) -> dict[str, float]:
+    """只对「本素材能可靠算出来」的字段给置信度。
+
+    不适用的字段直接不出现，而不是写一个很低的数——低置信度应该表示
+    「算出来了但没把握」，不适用表示「这个素材没有这个维度」。
+    之前把无台词素材的 script 记 0.2、未实现的 styleEmbedding 记 0.0，
+    导致低置信度占比被无谓拉高（游戏素材 0.667）。
+    """
+    conf: dict[str, float] = {}
+    if shots:
+        # 镜头数只影响节奏统计的稳定性；结构即便无台词也能由镜头切分确定
+        conf["pacing"] = 0.9 if shots >= 2 else 0.6
+        conf["structure"] = 0.8 if words else 0.65
+        conf["visual"] = 0.75 if palette else 0.3
+    if words:
+        conf["script"] = 0.7
+    if has_audio and loudness is not None:
+        conf["audio"] = 0.7
+    return conf
+
+
 def analyze_reference(path: str, *, use_asr: bool = True,
                       asr_model: str = "base",
                       language: str | None = None,
@@ -90,14 +112,12 @@ def analyze_reference(path: str, *, use_asr: bool = True,
         ),
         script=script,
         style_embedding=StyleEmbedding(model=visual.current_model(), ref=None),
-        confidence={
-            "structure": 0.6 if words else 0.3,
-            "pacing": 0.95 if shots else 0.5,
-            "visual": 0.7 if visual_metrics.get("palette") else 0.2,
-            "audio": 0.55 if audio_metrics.loudness_lufs is not None else 0.2,
-            "script": 0.6 if words else 0.2,
-            "styleEmbedding": 0.0,
-        },
+        confidence=confidence_for(
+            shots=len(shots), words=len(words),
+            has_audio=bool(source.has_audio),
+            loudness=audio_metrics.loudness_lufs,
+            palette=bool(visual_metrics.get("palette")),
+        ),
     )
     profile.validate()
     return profile

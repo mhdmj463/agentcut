@@ -48,8 +48,10 @@ CREATE TABLE IF NOT EXISTS shots (
   transcript      TEXT,
   embedding       BLOB,
   scene_score     REAL,
-  shot_size       TEXT,          -- E4-3 由关键帧人脸占比估计
-  face_ratio      REAL,          -- E4-3 关键帧最大人脸面积占比，用于「有人物」过滤
+  shot_size       TEXT,          -- E4-3 由主体占画框高度估计
+  shot_size_src   TEXT,          -- E4-3 判定来源：face/saliency/fallback
+  subject_ratio   REAL,          -- E4-3 主体占画框高度比（0–1）
+  face_ratio      REAL,          -- E4-3 关键帧最大人脸面积占比
   quality         REAL,          -- E4-3 清晰度 + 曝光综合分
   brightness      REAL,
   sharpness       REAL,
@@ -121,7 +123,8 @@ def connect(home_dir: Path | None = None) -> sqlite3.Connection:
 
 # E4-3 需要的镜头/素材元数据。老库用 ALTER TABLE 原地补齐，不重建。
 _SHOT_COLUMNS = {
-    "shot_size": "TEXT", "face_ratio": "REAL", "quality": "REAL",
+    "shot_size": "TEXT", "shot_size_src": "TEXT", "subject_ratio": "REAL",
+    "face_ratio": "REAL", "quality": "REAL",
     "brightness": "REAL", "sharpness": "REAL", "width": "INTEGER",
     "height": "INTEGER",
 }

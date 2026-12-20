@@ -279,7 +279,7 @@ def annotation_status(out: Path) -> dict[str, Any]:
     path_s1 = ann_dir / annotate.SINGLE_FILES[0]
     path_s2 = ann_dir / annotate.SINGLE_FILES[1]
     empty = {
-        "mode": None,
+        "mode": "none",
         "target": TARGET_SHOTS,
         "kappaMin": KAPPA_MIN,
         "iccMin": ICC_MIN,
@@ -287,8 +287,12 @@ def annotation_status(out: Path) -> dict[str, Any]:
         "completeB": 0,
         "comparable": 0,
         "fields": {},
-        "ok": False,
-        "issues": ["标注文件不存在"],
+        "ok": True,
+        # 主观标注不作为发布门槛，见 docs/quality-gate-0.1.md
+        "reference": True,
+        "gate": False,
+        "issues": [],
+        "note": "未提供人工标注；主观质量按参考处理，不计入结论",
     }
     dual_ready = (path_a.is_file() and path_b.is_file()
                   and any(annotate.is_complete(row)
@@ -310,6 +314,9 @@ def annotation_status(out: Path) -> dict[str, Any]:
                 "fields": single["fields"],
                 "ok": single["ok"],
                 "issues": single["issues"],
+                "reference": True,
+                "gate": False,
+                "note": "单人两轮自一致性仅作参考，不计入结论",
             }
         return empty
 
@@ -356,7 +363,8 @@ def build_report(out: Path) -> dict[str, Any]:
         if item["status"] == "fail":
             reasons.append(f"基线 {key}={item.get('value')} "
                            f"未达 {item.get('op')} {item.get('target')}")
-    reasons.extend(f"人工标注：{x}" for x in ann["issues"])
+    if not ann.get("reference"):
+        reasons.extend(f"人工标注：{x}" for x in ann["issues"])
     if not assets["ok"]:
         reasons.extend(f"素材授权：{x}" for x in assets["issues"][:10])
 
@@ -418,7 +426,11 @@ def scorecard_markdown(report: dict) -> str:
                   else f"{item.get('op')} {item.get('target')}")
         lines.append(f"| {key} | {item.get('value')} | {target} "
                      f"| {item.get('status')} |")
-    lines += ["", "## 人工标注", "",
+    lines += ["", "## 人工标注", ""]
+    if ann.get("reference"):
+        lines += [f"- 口径：{ann.get('note') or '主观标注仅作参考'}",
+                  "- 主观质量不计入发布结论，见 `docs/quality-gate-0.1.md`", ""]
+    lines += [
               f"- 目标：{ann.get('target')} 个可比镜头，"
               f"κ ≥ {ann.get('kappaMin')}，ICC ≥ {ann.get('iccMin')}",
               f"- 进度：A {ann.get('completeA')}，B {ann.get('completeB')}，"

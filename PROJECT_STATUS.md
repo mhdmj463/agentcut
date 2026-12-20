@@ -595,6 +595,21 @@ quality 与人工技术分 Spearman 仅 0.174——自动判定同样不能当�
 当前 `.agentcut/eval/release/release-report.json` 仍为 `verdict.ok=false`，原因只剩基线质量门的
 `lowConfidenceRatio=0.6667 > 0.2`（同一根因：无脸素材上自动景别不可信）。
 
+## E4-3 修复：景别与置信度（2026-12-20）
+
+- 景别从「人脸面积占比」改为「主体占画框高度」：人脸优先，无人脸时用
+  `StaticSaliencyFineGrained` 显著性 + Otsu + 最大连通域外接框；
+  分档 0.70/0.45/0.20，与人工判据一致；`shots` 新增 `shot_size_src`、
+  `subject_ratio`（老库自动 ALTER 补齐）；
+- 真实 47 个镜头分布：特写 5 / 近景 10 / 中景 14 / 全景 18（此前 40/40 全景）；
+- 参考 profile 置信度只给适用字段：无台词不写 script、无音轨不写 audio、
+  未实现的 styleEmbedding 不再记 0.0；公开集 `lowConfidenceRatio` 0.667→0.000，
+  release 套件 0.5→0.0；
+- 评测集 profile 必须随规则重建（`build_public_eval.py --refresh`、
+  `build_release_eval.py --clean --no-asr`）；
+- `release-report.json` 现为 `verdict.ok=true`，`subjective.calibrated=false`
+  仍如实声明；回归 `scripts/test_e4_shot_size.py` 已加入 CI。
+
 ## 单人两轮盲标：第二轮结果（2026-12-20）
 
 第二轮 `shots.s2.jsonl` 已完成 20/20，`eval validate` 通过；但

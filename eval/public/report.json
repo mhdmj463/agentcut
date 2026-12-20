@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "kind": "public_eval_report",
-  "generatedAt": "2026-12-19T23:26:48",
+  "generatedAt": "2026-12-20T17:22:04",
   "suite": {
     "version": "1.0",
     "kind": "imitation_eval_report",
@@ -34,10 +34,10 @@
         "n": 24
       },
       "lowConfidenceRatio": {
-        "mean": 0.6667,
+        "mean": 0.0,
         "ci95": [
-          0.6667,
-          0.6667
+          0.0,
+          0.0
         ],
         "n": 24
       }
@@ -56,7 +56,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -67,7 +67,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -78,7 +78,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -89,7 +89,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -100,7 +100,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -111,7 +111,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -122,7 +122,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -133,7 +133,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -144,7 +144,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -155,7 +155,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -166,7 +166,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -177,7 +177,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -188,7 +188,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -199,7 +199,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -210,7 +210,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -221,7 +221,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -232,7 +232,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -243,7 +243,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -254,7 +254,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -265,7 +265,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -276,7 +276,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -287,7 +287,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -298,7 +298,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       },
       {
@@ -309,7 +309,7 @@
           "pacingDistance": 0.0,
           "shotSizeL1": 0.0,
           "styleCosine": null,
-          "lowConfidenceRatio": 0.6667
+          "lowConfidenceRatio": 0.0
         }
       }
     ],
@@ -318,7 +318,7 @@
       "fingerprint": "4a8010c4c9f111d576391e0a08364f3e5004b13e468de6fb8c022c8a794ed381"
     },
     "gate": {
-      "ok": false,
+      "ok": true,
       "strict": false,
       "metrics": {
         "reference.roleRecall": {
@@ -350,11 +350,11 @@
           "pass": true
         },
         "reference.lowConfidenceRatio": {
-          "value": 0.6667,
+          "value": 0.0,
           "target": 0.2,
           "op": "max",
-          "status": "fail",
-          "pass": false
+          "status": "pass",
+          "pass": true
         },
         "imitation.structureAlignment": {
           "value": null,
@@ -447,7 +447,7 @@
     }
   },
   "annotations": {
-    "mode": null,
+    "mode": "none",
     "target": 20,
     "kappaMin": 0.6,
     "iccMin": 0.7,
@@ -455,20 +455,18 @@
     "completeB": 0,
     "comparable": 0,
     "fields": {},
-    "ok": false,
-    "issues": [
-      "标注文件不存在"
-    ]
+    "ok": true,
+    "reference": true,
+    "gate": false,
+    "issues": [],
+    "note": "未提供人工标注；主观质量按参考处理，不计入结论"
   },
   "thresholds": {
     "version": "2026.12-p4.5",
     "fingerprint": "4a8010c4c9f111d576391e0a08364f3e5004b13e468de6fb8c022c8a794ed381"
   },
   "verdict": {
-    "ok": false,
-    "reasons": [
-      "基线 reference.lowConfidenceRatio=0.6667 未达 max 0.2",
-      "人工标注：标注文件不存在"
-    ]
+    "ok": true,
+    "reasons": []
   }
 }
