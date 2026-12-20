@@ -41,6 +41,9 @@ jobs:
       - name: 合规与许可
         run: python scripts/test_p5_compliance.py
 
+      - name: CLI 输出编码
+        run: python scripts/test_cli_stdio.py
+
       - name: E4-3 景别与置信度
         run: python scripts/test_e4_shot_size.py
 

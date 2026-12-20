@@ -881,7 +881,26 @@ def cmd_serve(args) -> int:
     return 0
 
 
+def _utf8_stdio() -> None:
+    """把标准输出/错误切到 UTF-8。
+
+    冻结后的 sidecar（PyInstaller）不认 PYTHONIOENCODING，非中文 Windows
+    上 stdout 是 cp1252，打印中文会抛 UnicodeEncodeError 直接崩掉；
+    统一改成 UTF-8 + backslashreplace，任何 locale 下都能启动。
+    """
+    for name in ("stdout", "stderr"):
+        stream = getattr(sys, name, None)
+        if stream is None:
+            continue
+        try:
+            stream.reconfigure(encoding="utf-8",
+                               errors="backslashreplace")
+        except (AttributeError, ValueError, OSError):
+            pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_stdio()
     parser = argparse.ArgumentParser(prog="agentcut", description="Agent 驱动的剪辑工具")
     parser.add_argument("--concat", help="concat 可执行文件路径")
     parser.add_argument("--home", help="素材库 home 目录（默认工作区下 .agentcut）")

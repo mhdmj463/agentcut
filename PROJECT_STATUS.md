@@ -641,3 +641,33 @@ usability 6 例全在相邻档且 5 例是第二轮整体变严（标准漂移�
 
 下一步：等间隔满 24h 后用 `eval reset` 清空 s2 重标，再跑
 `eval single` 与 `build_release_eval.py --reuse`；达标后才打 `v0.1.0`。
+
+## 打包态启动修复：非中文 locale 崩溃
+
+release 工作流在「冒烟（打包目录）」连续失败，加上注解后拿到真实原因：
+
+```
+File "agentcut\cli.py", line 878, in cmd_serve
+File "encodings\cp1252.py", line 19, in encode
+UnicodeEncodeError: 'charmap' codec can't encode characters in position 9-10
+```
+
+PyInstaller 冻结出的 sidecar **不认** `PYTHONIOENCODING` / `PYTHONUTF8`
+（本地实测：无论设成什么，冻结 exe 仍按系统 ANSI 代码页输出；同一份源码
+用 `python -m agentcut` 则遵守）。于是 cp1252 的 Windows runner 上，
+`cmd_serve` 打印中文启动横幅直接崩；sidecar 一死，Electron 弹模态错误框，
+CI 无人点击，进程挂到 180s 超时。
+
+修正：
+
+1. `agentcut/cli.py` 新增 `_utf8_stdio()`，`main()` 入口把 stdout/stderr
+   切到 UTF-8 + `backslashreplace`，冻结与源码两条路行为一致；
+2. `desktop/electron/main.mjs`：`--smoke` / `--smoke-window` 下 sidecar
+   异常退出不再弹框，改为打印日志尾部并以退出码 1 结束；
+3. 新增 `scripts/test_cli_stdio.py` 并进 CI：用 ASCII 环境复现，断言没有
+   `UnicodeEncodeError` 且输出可按 UTF-8 解码（已确认去掉修复后该测试失败）；
+4. release 工作流的冒烟步骤失败重试一次、健康检查放宽到 120s，失败时把
+   stdout/stderr 尾部写进 `::error::` 注解，日志不可下载时也能定位。
+
+影响面不只是 CI：此前非中文 Windows（英文/欧洲系统）用户装完同样打不开。
+

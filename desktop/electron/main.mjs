@@ -111,6 +111,13 @@ function createSidecar() {
     logFile: path.join(logsDir, `sidecar-${stamp()}.log`),
     onExit: (code, signal) => {
       if (quitting) return;
+      if (isSmoke || isSmokeWindow) {
+        // CI 上没有桌面会话，弹框会永久阻塞；直接以失败退出。
+        console.log(`P3-1 SMOKE SIDECAR EXIT code=${code} signal=${signal}`);
+        console.log(dumpSidecarLog());
+        app.exit(1);
+        return;
+      }
       dialog.showErrorBox(
         "AgentCut 服务已退出",
         `sidecar 异常退出（code=${code}, signal=${signal}）。\n` +
