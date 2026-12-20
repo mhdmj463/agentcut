@@ -79,26 +79,24 @@ jobs:
           $exe = Get-ChildItem desktop/release/win-unpacked -Filter AgentCut.exe | Select-Object -First 1
           $env:ELECTRON_DISABLE_GPU = "1"
           $env:ELECTRON_ENABLE_LOGGING = "1"
-          $log = "desktop/release/smoke.log"
-          & $exe.FullName --smoke --no-sandbox *> $log
-          $code = $LASTEXITCODE
-          Get-Content $log -Tail 60
-          if ($code -ne 0) {
-            # 无桌面会话的 runner 上偶发首次启动失败，退一步用软件渲染重试一次
-            "首次 smoke 失败（$code），用软件渲染重试"
-            & $exe.FullName --smoke --no-sandbox --disable-gpu --in-process-gpu `
-              --disable-software-rasterizer *>> $log
-            $code = $LASTEXITCODE
-            Get-Content $log -Tail 60
-          }
-          if ($code -ne 0) { throw "打包态 smoke 失败：$code" }
+          $out = "desktop/release/smoke.out.log"
+          $err = "desktop/release/smoke.err.log"
+          # AgentCut.exe 是 GUI 子系统程序，必须用 Start-Process -Wait 才拿得到退出码
+          $p = Start-Process -FilePath $exe.FullName `
+            -ArgumentList '--smoke', '--no-sandbox' `
+            -PassThru -Wait -RedirectStandardOutput $out -RedirectStandardError $err
+          Get-Content $out -Tail 40 -ErrorAction SilentlyContinue
+          Get-Content $err -Tail 40 -ErrorAction SilentlyContinue
+          if ($p.ExitCode -ne 0) { throw "打包态 smoke 失败：$($p.ExitCode)" }
 
       - name: 上传 smoke 日志
         if: failure()
         uses: actions/upload-artifact@v4
         with:
           name: smoke-log
-          path: desktop/release/smoke.log
+          path: |
+            desktop/release/smoke.out.log
+            desktop/release/smoke.err.log
           if-no-files-found: ignore
 
       - name: 发布 Release
