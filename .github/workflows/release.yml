@@ -77,17 +77,29 @@ jobs:
       - name: 冒烟（打包目录）
         run: |
           $exe = Get-ChildItem desktop/release/win-unpacked -Filter AgentCut.exe | Select-Object -First 1
-          $env:ELECTRON_DISABLE_GPU = "1"
-          $env:ELECTRON_ENABLE_LOGGING = "1"
-          $out = "desktop/release/smoke.out.log"
-          $err = "desktop/release/smoke.err.log"
-          # AgentCut.exe 是 GUI 子系统程序，必须用 Start-Process -Wait 才拿得到退出码
-          $p = Start-Process -FilePath $exe.FullName `
-            -ArgumentList '--smoke', '--no-sandbox' `
-            -PassThru -Wait -RedirectStandardOutput $out -RedirectStandardError $err
-          Get-Content $out -Tail 40 -ErrorAction SilentlyContinue
-          Get-Content $err -Tail 40 -ErrorAction SilentlyContinue
-          if ($p.ExitCode -ne 0) { throw "打包态 smoke 失败：$($p.ExitCode)" }
+          $psi = New-Object System.Diagnostics.ProcessStartInfo
+          $psi.FileName = $exe.FullName
+          $psi.Arguments = '--smoke --no-sandbox'
+          $psi.UseShellExecute = $false
+          $psi.RedirectStandardOutput = $true
+          $psi.RedirectStandardError = $true
+          $psi.EnvironmentVariables['ELECTRON_DISABLE_GPU'] = '1'
+          $psi.EnvironmentVariables['ELECTRON_ENABLE_LOGGING'] = '1'
+          $proc = [System.Diagnostics.Process]::Start($psi)
+          $outTask = $proc.StandardOutput.ReadToEndAsync()
+          $errTask = $proc.StandardError.ReadToEndAsync()
+          # 只等主进程，不等 Electron 的子进程树；超时直接判失败，避免挂住 job
+          if (-not $proc.WaitForExit(180000)) {
+            $proc.Kill()
+            throw "打包态 smoke 超时（180s）"
+          }
+          $out = $outTask.Result
+          $err = $errTask.Result
+          Set-Content -Path desktop/release/smoke.out.log -Value $out -Encoding utf8
+          Set-Content -Path desktop/release/smoke.err.log -Value $err -Encoding utf8
+          ($out -split "`n" | Select-Object -Last 30) -join "`n"
+          ($err -split "`n" | Select-Object -Last 20) -join "`n"
+          if ($proc.ExitCode -ne 0) { throw "打包态 smoke 失败：$($proc.ExitCode)" }
 
       - name: 上传 smoke 日志
         if: failure()
