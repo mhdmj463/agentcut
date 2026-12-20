@@ -138,14 +138,13 @@ def test_slice() -> None:
 
 
 def test_guards() -> None:
-    print("\n[4] 保守回退")
+    print("\n[4] 保守回退与转场")
     ok, _ = export_segments.can_segment(V2Plan.from_dict(ir_doc([(0, 0, 10)])))
     check("普通 IR 允许分段", ok)
     for field, value, label in (
         ("keyframes", {"opacity": []}, "关键帧"),
         ("speed_curve", [{"at": 1.0, "speed": 2.0}], "变速曲线"),
         ("freeze_frames", [{"at": 1.0, "duration": 1.0}], "冻结帧"),
-        ("transition_in", {"kind": "fade", "duration": 0.5}, "转场"),
     ):
         plan = V2Plan.from_dict(ir_doc([(0, 0, 10)]))
         setattr(plan.clips[0], field, value)
@@ -155,6 +154,41 @@ def test_guards() -> None:
     plan.overrides = [{"clip": "c0"}]
     ok, why = export_segments.can_segment(plan)
     check("overrides 回退整段", not ok and "overrides" in why, why)
+
+    # 转场不再触发回退，而是让切点避开转场区间
+    plan = V2Plan.from_dict(ir_doc([(0, 0, 10)]))
+    plan.clips[0].transition_out = {"type": "fade", "duration": 1.5}
+    ok, why = export_segments.can_segment(plan)
+    check("有转场仍允许分段", ok, why)
+
+
+def test_transition_cut() -> None:
+    print("\n[4b] 切点避开转场")
+    plan = V2Plan.from_dict(ir_doc([(0, 0, 20)]))
+    # 出场转场落在 8.0–9.0，目标切点 8.5 应被推到 9.0
+    plan.clips[0].transition_out = {"type": "fade", "duration": 1.0}
+    windows = export_segments._transition_windows(plan)
+    check("转场区间计算正确", windows == [(19.0, 20.0)],
+          str(windows))
+    plan2 = V2Plan.from_dict(ir_doc([(0, 0, 9), (9, 9, 20)]))
+    plan2.clips[0].transition_out = {"type": "fade", "duration": 1.0}
+    segs = export_segments.plan_segments(plan2, 8.5)
+    check("切点被推到转场之后", abs(segs[0].end - 9.0) < 1e-6,
+          str([s.end for s in segs]))
+    check("不切进转场内部",
+          all(not (8.0 < s.end < 9.0) for s in segs[:-1]),
+          str([s.end for s in segs]))
+
+    # 切点若落在片段中间，被切掉一侧的转场应清零（避免半截转场）
+    plan3 = V2Plan.from_dict(ir_doc([(0, 0, 20)]))
+    plan3.clips[0].transition_in = {"type": "fade", "duration": 2.0}
+    sub = export_segments.slice_plan(plan3, export_segments.Segment(0, 5.0, 15.0))
+    check("切头后入场转场清零", sub.clips[0].transition_in is None,
+          str(sub.clips[0].transition_in))
+    sub2 = export_segments.slice_plan(plan3, export_segments.Segment(0, 0.0, 15.0))
+    check("完整保留的转场不动",
+          sub2.clips[0].transition_in == {"type": "fade", "duration": 2.0},
+          str(sub2.clips[0].transition_in))
 
 
 def test_cache() -> None:
@@ -434,6 +468,7 @@ def main() -> None:
     test_title_guard()
     test_slice()
     test_guards()
+    test_transition_cut()
     test_cache()
     test_concat()
     test_parallel()
@@ -444,3 +479,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

@@ -4,12 +4,13 @@
 也没有「这一段已经渲完」的记录。这里把时间线按安全切点切成若干段，逐段
 导出并落盘缓存，最后无损拼接成片：
 
-  · 切点优先落在镜头边界，并避开跨切点的标题/字幕，避免语义被切开；
+  · 切点优先落在镜头边界，并避开跨切点的标题/字幕，以及转场占用区间，
+    避免语义或转场效果被切开；
   · 每段产物与「IR 哈希 + 切段方案 + 编码参数」绑定，IR 没变就复用，
     失败后重试只补没完成的段（失败可续）；
   · 拼接用 PyAV 的 concat 解复用器做流拷贝，不二次编码，画质无损。
 
-保守回退：IR 里出现变速曲线、关键帧、转场、冻结帧或 overrides 时不分段，
+保守回退：IR 里出现变速曲线、关键帧、冻结帧或 overrides 时不分段，
 直接整段导出——这些特性一改就牵动整段语义，宁可慢也不要切错。
 """
 
@@ -42,7 +43,11 @@ class Segment:
 
 
 def can_segment(plan: V2Plan) -> tuple[bool, str]:
-    """判断这份 IR 能不能安全切段。返回 (可否, 原因)。"""
+    """判断这份 IR 能不能安全切段。返回 (可否, 原因)。
+
+    转场本身允许分段：切点会被推离转场区间（见 `_safe_cut`），
+    转场完整留在某一段内，段与段之间仍是硬切。
+    """
     if plan.overrides:
         return False, "IR 含 overrides，按整段导出"
     for i, c in enumerate(plan.clips):
@@ -52,24 +57,46 @@ def can_segment(plan: V2Plan) -> tuple[bool, str]:
             return False, f"片段 {c.id or i} 有关键帧，按整段导出"
         if c.freeze_frames:
             return False, f"片段 {c.id or i} 有冻结帧，按整段导出"
-        if c.transition_in or c.transition_out:
-            return False, f"片段 {c.id or i} 有转场，按整段导出"
     return True, ""
 
 
+def _transition_windows(plan: V2Plan) -> list[tuple[float, float]]:
+    """所有转场占用的时间区间：入场贴着片段头，出场贴着片段尾。"""
+    windows: list[tuple[float, float]] = []
+    for c in plan.clips:
+        pairs = ((c.transition_in, c.tl_in, 1),
+                 (c.transition_out, c.tl_out, -1))
+        for trans, edge, direction in pairs:
+            if not trans:
+                continue
+            try:
+                dur = float(trans.get("duration") or 0.0)
+            except (TypeError, ValueError):
+                continue
+            if dur <= 0:
+                continue
+            if direction > 0:
+                windows.append((edge, edge + dur))
+            else:
+                windows.append((edge - dur, edge))
+    return windows
+
+
 def _safe_cut(plan: V2Plan, lo: float, target: float, total: float) -> float:
-    """在 (lo, target] 里选一个不切断标题/字幕的切点，优先镜头边界。"""
+    """在 (lo, target] 里选一个不切断标题/字幕/转场的切点，优先镜头边界。"""
     bounds = [c.tl_in for c in plan.clips] + [c.tl_out for c in plan.clips]
     candidates = [b for b in bounds if lo + MIN_SEGMENT <= b <= target + EPS]
     cut = max(candidates) if candidates else target
 
-    # 切点落在标题/字幕内部时往后推，直到不跨界（最多推 8 次防止死循环）
+    # 切点落在标题/字幕/转场内部时往后推，直到不跨界（最多 8 次防止死循环）
     items = [*plan.titles, *plan.captions]
+    windows = _transition_windows(plan)
     for _ in range(8):
-        straddle = [it.tl_out for it in items if it.tl_in < cut < it.tl_out]
-        if not straddle:
+        pushes = [it.tl_out for it in items if it.tl_in < cut < it.tl_out]
+        pushes += [end for start, end in windows if start < cut < end]
+        if not pushes:
             break
-        cut = min(max(straddle), total)
+        cut = min(max(pushes), total)
     return min(max(cut, lo + MIN_SEGMENT), total)
 
 
