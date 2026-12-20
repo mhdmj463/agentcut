@@ -14,7 +14,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `.github/workflows/ci.yml` | push/PR：合规、README、模型清单、公开评测、IR v2、前端构建、桌面单测 |
+| `.github/workflows/ci.yml` | push/PR：合规、README、模型清单、公开评测、IR v2、前端构建、桌面单测、其余回归（离线全量 24 个脚本） |
 | `.github/workflows/release.yml` | tag `v*`：sidecar → 前端 → NSIS → SHA256SUMS → 发布说明 → 打包态 smoke → draft Release |
 | `.gitignore` | 运行数据、构建产物、模型权重、密钥与日志不入库 |
 | `scripts/release_notes.py` | 从仓库真实数据生成发布说明（阈值指纹、评测结论、安装包哈希） |
@@ -28,12 +28,40 @@
 - runner：`windows-latest`（项目只支持 Windows，sidecar/Electron 均在 Windows 验证）；
 - 触发：`push` 到 main、`pull_request`、手动 `workflow_dispatch`；
 - 并发组按 ref 取消旧任务，避免排队浪费；
-- 步骤顺序：安装依赖（pip 缓存 + Node 24）→ 五个 P5 回归 → IR v2 →
-  `npm ci && npm run build` → `node --test tests`。
+- 步骤顺序：安装依赖（pip 缓存 + Node 24）→ 合规/编码/README/模型清单/
+  公开评测/标注/检索/导出/IR v2 → `npm ci && npm run build` →
+  `node --test tests` → 「其余回归（离线全量）」。
 
 刻意**不**在常规 CI 跑 NSIS 安装/卸载（`test_p4_release.py`），因为需要
 真实安装与卸载、耗时且对 runner 有副作用；这部分放在发布工作流与本地
 验收中。
+
+### 3.1.1 CI 覆盖范围
+
+`scripts/test_*.py` 共 39 个，CI 分两类覆盖：
+
+| 类别 | 脚本 | 说明 |
+|---|---|---|
+| 独立步骤 | `test_p5_compliance` / `test_cli_stdio` / `test_e4_shot_size` / `test_p5_readme` / `test_p5_models` / `test_p5_public_eval` / `test_p5_annotation` / `test_search_filters` / `test_export_segments` / `test_ir_v2` | 失败即中止，日志里一眼能看到是哪一项 |
+| 批量步骤「其余回归（离线全量）」 | 其余 24 个（corrections、desktop_project/shell、e2–e4、imitation×4、p2、p3×3、p4_home/jobs/packaging/quality、p5_ci、p5_community、reference、timeline×2、v2_executor） | 逐个跑完再汇总失败名单，避免一个红项遮住后面的结果 |
+
+批量步骤设 `AGENTCUT_SKIP_ELECTRON=1`：runner 无桌面会话，Electron
+`--smoke` 由发布工作流用真实安装包验证，常规 CI 只做静态检查。
+
+**刻意排除**（脚本本身有跳过分支，但跳过等于没测，不如写明原因）：
+
+| 脚本 | 原因 | 本地已验证 |
+|---|---|---|
+| `test_e1.py` / `test_p0.py` / `test_p1_api.py` | 真实调用 Concat 引擎构图与导出，CI 未安装该引擎 | 是 |
+| `test_p4_release.py` | 需要安装包 + 静默安装/卸载，对 runner 有副作用 | 否（安装退出码非 0） |
+| `test_p4_models.py` | 需要模型缓存；无缓存时会走下载，耗时且依赖网络 | 是 |
+
+`test_p1_api.py` 在本地暴露过一个真问题：素材库登记的路径经 junction
+（本例 `C:\Users\moyu\.trae-cn` → `E:\AITools\.trae-cn`）解析后与登记
+字符串不一致，预览接口 `/api/media/stream` 误判 403。已在
+`allowed_media()` 里对「原始路径 + 解析路径」两套形态比对根目录与
+`media` 表，未登记文件仍返回 403。
+
 
 ### 3.2 发布（release.yml）
 

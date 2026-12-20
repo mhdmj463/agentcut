@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from ..library import cards as cards_mod
@@ -183,24 +184,49 @@ def cards(settings: Settings, refresh: bool = False, log=print) -> dict:
     }
 
 
+def _norm_path(value: str | Path) -> str:
+    """绝对化 + 大小写归一，用于 Windows 上的路径比较。"""
+    return os.path.normcase(os.path.abspath(str(value)))
+
+
+def _under(child: str, parent: str) -> bool:
+    return child == parent or child.startswith(parent + os.sep)
+
+
 def allowed_media(path: str | Path, settings: Settings) -> bool:
     """只允许读取素材库已登记的文件，或素材库/导出目录内的文件。
 
     预览接口不接受任意本地路径，避免把服务变成文件读取器。
+
+    同一文件可能有两套字符串：登记时用的是用户给的路径，而 `resolve()`
+    会跟随 junction / 符号链接（例如把 `~/.trae-cn` 链到其他盘）。因此
+    原始路径与解析后的路径都要与「根目录 + media 表」比一遍，否则已登记
+    的素材会被误判成 403。
     """
     from . import project as project_service
 
-    p = Path(path).resolve()
+    raw = os.path.abspath(str(path))
+    resolved = str(Path(raw).resolve())
+    variants = {raw, resolved, _norm_path(raw), _norm_path(resolved)}
+
     home = settings.library_home()
-    roots = [home.resolve(), Path(settings.location).resolve()]
+    root_paths = [Path(home), Path(settings.location)]
     # 导入工程时登记过的素材根目录（media-roots.json）。
-    roots += [r.resolve() for r in project_service.load_media_roots(home)]
-    if any(p.is_relative_to(r) for r in roots):
-        return True
-    conn = libdb.connect(settings.library_home())
+    root_paths += list(project_service.load_media_roots(home))
+    for root in root_paths:
+        for base in {str(root), str(Path(root).resolve())}:
+            parent = _norm_path(base)
+            if any(_under(v, parent) for v in (_norm_path(raw),
+                                               _norm_path(resolved))):
+                return True
+
+    conn = libdb.connect(home)
     try:
-        row = conn.execute(
-            "SELECT 1 FROM media WHERE path = ?", (str(p),)).fetchone()
-        return row is not None
+        for value in variants:
+            row = conn.execute(
+                "SELECT 1 FROM media WHERE path = ?", (value,)).fetchone()
+            if row is not None:
+                return True
+        return False
     finally:
         conn.close()

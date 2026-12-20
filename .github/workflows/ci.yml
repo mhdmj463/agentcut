@@ -80,6 +80,53 @@ jobs:
           npm ci
           node --test "tests/*.test.mjs"
 
+      # 其余回归脚本默认不跑，靠人工记得手跑；这里统一跑一遍。
+      # 排除项见 docs/p5-05-ci-release.md「CI 覆盖范围」：
+      #   test_e1 / test_p0 / test_p1_api 需要真实 Concat 引擎，
+      #   test_p4_release 需要安装包与管理员权限，
+      #   test_p4_models 需要模型缓存（无缓存时会下载，不适合 CI）。
+      - name: 其余回归（离线全量）
+        env:
+          AGENTCUT_SKIP_ELECTRON: "1"
+        run: |
+          $tests = @(
+            "test_corrections.py",
+            "test_desktop_project.py",
+            "test_desktop_shell.py",
+            "test_e2.py",
+            "test_e3.py",
+            "test_e4.py",
+            "test_imitation.py",
+            "test_imitation_auto.py",
+            "test_imitation_eval.py",
+            "test_imitation_map.py",
+            "test_p2.py",
+            "test_p3_e2e_export.py",
+            "test_p3_export.py",
+            "test_p3_recovery.py",
+            "test_p4_home.py",
+            "test_p4_jobs.py",
+            "test_p4_packaging.py",
+            "test_p4_quality.py",
+            "test_p5_ci.py",
+            "test_p5_community.py",
+            "test_reference.py",
+            "test_timeline_edit.py",
+            "test_timeline_history.py",
+            "test_v2_executor.py"
+          )
+          $failed = @()
+          foreach ($t in $tests) {
+            Write-Output ("---- {0} ----" -f $t)
+            python "scripts/$t"
+            if ($LASTEXITCODE -ne 0) { $failed += $t }
+          }
+          if ($failed.Count -gt 0) {
+            Write-Output ("::error title=regression failed::" + ($failed -join ", "))
+            exit 1
+          }
+          Write-Output ("all {0} scripts passed" -f $tests.Count)
+
       - name: 产物摘要
         if: always()
         run: |

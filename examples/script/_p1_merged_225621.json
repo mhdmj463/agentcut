@@ -1,0 +1,368 @@
+{
+  "version": "0.1",
+  "project": {
+    "name": "talk44-e4v7",
+    "fps": 30,
+    "width": 720,
+    "height": 1280
+  },
+  "media": [
+    {
+      "id": "m1",
+      "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\2ab073fc-7694-48ba-a48d-fb9526a4842c_7ccb6597-1f9f-41e3-bb72-2054bf60a8b1_未剪辑口播素材44 #剪辑 #剪辑教程 #剪辑素材 #口播剪辑.mp4"
+    },
+    {
+      "id": "m2",
+      "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4"
+    },
+    {
+      "id": "m3",
+      "path": "C:\\Users\\moyu\\Documents\\Trae-CN\\temp_20261126_01\\.agentcut\\lecture-test\\lecture.mp4"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "v1",
+      "kind": "video"
+    }
+  ],
+  "clips": [
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 29.017,
+      "srcOut": 35.017,
+      "tlIn": 0.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 1,
+        "text": "大家有没有发现一个问题，身边越来越多的年轻人把维生素和助眠软糖当作了日常的必需品",
+        "shotId": 107,
+        "shotSize": "近景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.45 视觉0.11 时长1.00 景别0.60 画质0.73 多样1.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 66.117,
+      "srcOut": 72.117,
+      "tlIn": 6.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 2,
+        "text": "2025年的数据显示百分之六十二点六的年轻人更加关注健康了",
+        "shotId": 84,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.33 时长1.00 景别0.60 画质0.63 多样1.00 画幅0.20 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 52.35,
+      "srcOut": 58.35,
+      "tlIn": 12.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 3,
+        "text": "我也是从熬夜和乌企的朋克养生进化到现在的月，圆身心，但健康消费特别容易踩坑",
+        "shotId": 83,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.37 时长1.00 景别0.60 画质0.62 多样1.00 画幅0.20 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 91.433,
+      "srcOut": 97.433,
+      "tlIn": 18.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 4,
+        "text": "我之前跟风买的网红代餐花了几千块，根本坚持不起来",
+        "shotId": 88,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.30 时长1.00 景别0.60 画质0.60 多样1.00 画幅0.20 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m3",
+      "track": "v1",
+      "srcIn": 11.75,
+      "srcOut": 17.75,
+      "tlIn": 24.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 5,
+        "text": "现在我们摸索出一套低成本的方案，早上喝一杯加了茶头的咖啡既能，提神吸入不慌",
+        "shotId": 72,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.46 时长1.00 景别0.60 画质0.24 多样1.00 画幅0.20 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m3",
+      "track": "v1",
+      "srcIn": 6.833,
+      "srcOut": 11.733,
+      "tlIn": 30.0,
+      "speed": 1.0,
+      "origin": {
+        "unit": 6,
+        "text": "这是38.5%的年轻人都在用的职场回血招晚上用几十块的香薰机配助眠精油，跟着冥想爱普，做十分钟的放松",
+        "shotId": 71,
+        "shotSize": "全景",
+        "scene": null,
+        "degraded": "镜头偏短，单元由 6.0s 缩为 4.9s",
+        "reason": "镜头偏短，单元由 6.0s 缩为 4.9s"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 0.0,
+      "srcOut": 3.5,
+      "tlIn": 34.9,
+      "speed": 1.0,
+      "origin": {
+        "unit": 7,
+        "text": "比几百块的助眠套装用多了",
+        "shotId": 105,
+        "shotSize": "近景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样0.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 58.033,
+      "srcOut": 64.033,
+      "tlIn": 38.4,
+      "speed": 1.0,
+      "origin": {
+        "unit": 8,
+        "text": "上周我还加入了我们公寓楼的养生，打卡群和邻居拼单买泡脚片既能，互相监督，又能省钱年轻的健康早就不是硬熬了",
+        "shotId": 105,
+        "shotSize": "近景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样0.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m1",
+      "track": "v1",
+      "srcIn": 3.5,
+      "srcOut": 9.5,
+      "tlIn": 44.4,
+      "speed": 1.0,
+      "origin": {
+        "unit": 9,
+        "text": "我们要的是轻肯赶和状态，赶不用追求贵的选对，适合自己的轻量方式，是既能调理，身体又能给情绪充电，这种踏实感才是真的养生",
+        "shotId": 105,
+        "shotSize": "近景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义1.00 时长1.00 景别0.60 画质0.73 多样0.00 画幅1.00 授权0.50"
+      },
+      "locked": false
+    },
+    {
+      "media": "m2",
+      "track": "v1",
+      "srcIn": 102.383,
+      "srcOut": 104.283,
+      "tlIn": 50.4,
+      "speed": 1.0,
+      "origin": {
+        "unit": 10,
+        "text": "你们觉得呢",
+        "shotId": 90,
+        "shotSize": "中景",
+        "scene": null,
+        "degraded": null,
+        "reason": "语义0.34 时长1.00 景别1.00 画质0.64 多样1.00 画幅0.20 授权0.50"
+      },
+      "locked": false
+    }
+  ],
+  "captions": [
+    {
+      "text": "年轻人都在用",
+      "tlIn": 0.0,
+      "tlOut": 1.063
+    },
+    {
+      "text": "的职场回血招",
+      "tlIn": 1.083,
+      "tlOut": 2.723
+    },
+    {
+      "text": "晚上用几十块的",
+      "tlIn": 3.423,
+      "tlOut": 4.723
+    },
+    {
+      "text": "香薰机配助眠精",
+      "tlIn": 4.743,
+      "tlOut": 6.0
+    },
+    {
+      "text": "我们先把最基本",
+      "tlIn": 24.0,
+      "tlOut": 25.41
+    },
+    {
+      "text": "的概念说清楚",
+      "tlIn": 25.43,
+      "tlOut": 26.53
+    },
+    {
+      "text": "那个，人工智能这两",
+      "tlIn": 30.007,
+      "tlOut": 31.907
+    },
+    {
+      "text": "年发展的非常快",
+      "tlIn": 31.927,
+      "tlOut": 33.267
+    },
+    {
+      "text": "大家有没有发现一个",
+      "tlIn": 34.9,
+      "tlOut": 35.96
+    },
+    {
+      "text": "问题，身边越来越多",
+      "tlIn": 35.98,
+      "tlOut": 37.2
+    },
+    {
+      "text": "的年轻人把维生素",
+      "tlIn": 37.22,
+      "tlOut": 38.4
+    },
+    {
+      "text": "又能给情绪充电，这",
+      "tlIn": 38.4,
+      "tlOut": 40.207
+    },
+    {
+      "text": "种踏实感才是真的养",
+      "tlIn": 40.227,
+      "tlOut": 41.907
+    },
+    {
+      "text": "生，你们觉得呢",
+      "tlIn": 41.927,
+      "tlOut": 43.467
+    },
+    {
+      "text": "和助眠软糖当作",
+      "tlIn": 44.46,
+      "tlOut": 45.78
+    },
+    {
+      "text": "了日常的必需品",
+      "tlIn": 45.8,
+      "tlOut": 46.7
+    },
+    {
+      "text": "20 25年的数据",
+      "tlIn": 47.04,
+      "tlOut": 48.06
+    },
+    {
+      "text": "显示百分之六十二",
+      "tlIn": 48.08,
+      "tlOut": 49.32
+    },
+    {
+      "text": "点六的年轻人更加",
+      "tlIn": 49.34,
+      "tlOut": 50.4
+    }
+  ],
+  "captionStyle": {
+    "offsetY": 0.33,
+    "style": {
+      "fontFamily": "Hanken Grotesk",
+      "fontSize": 0.055,
+      "fontWeight": 700,
+      "color": "#FFFFFF",
+      "align": "center",
+      "lineHeight": 1.2,
+      "strokeWidth": 0.012,
+      "strokeColor": "#000000",
+      "shadow": true,
+      "paddingX": 0.02,
+      "paddingY": 0.01,
+      "radius": 0.01
+    }
+  },
+  "diff": {
+    "version": "0.1",
+    "kind": "diff",
+    "changes": [
+      {
+        "kind": "trim",
+        "key": "unit:2",
+        "unitId": 2,
+        "text": "2025年的数据显示百分之六十二点六的年轻人更加关注健康了",
+        "before": {
+          "media": "m2",
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "srcIn": 66.117,
+          "srcOut": 72.117,
+          "tlIn": 6.0,
+          "speed": 1.0,
+          "duration": 6.0
+        },
+        "after": {
+          "media": "m2",
+          "path": "C:\\Users\\moyu\\.trae-cn\\attachments\\1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "basename": "1e4c3e22-a662-4e04-9588-a9b85930721b_大佬是怎样练成的—王阳明篇 #王阳明 #知行合一 #普通人的ai发布会 #vibe知识大赏.mp4",
+          "srcIn": 66.117,
+          "srcOut": 71.617,
+          "tlIn": 6.0,
+          "speed": 1.0,
+          "duration": 5.5
+        },
+        "reason": "入出点从 [66.117..72.117] 调到 [66.117..71.617]；依据：语义0.33 时长1.00 景别0.60 画质0.63 多样1.00 画幅0.20 授权0.50",
+        "id": 1,
+        "decision": "reject"
+      }
+    ],
+    "shifted": 0,
+    "summary": {
+      "changes": 1,
+      "byKind": {
+        "trim": 1
+      },
+      "shiftedOnly": 0
+    }
+  }
+}
