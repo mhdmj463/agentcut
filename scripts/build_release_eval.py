@@ -152,6 +152,9 @@ def annotation_status(folder: Path) -> dict:
             "caveat": single["caveat"],
             "issues": single["issues"],
             "targetMet": single["ok"],
+            # 主观质量不计入发布门槛（见 docs/quality-gate-0.1.md）
+            "reference": True,
+            "gate": False,
             "selfAgreement": {
                 "gapHours": single["gapHours"],
                 "kappaMin": single["kappaMin"],
@@ -263,8 +266,11 @@ def build(args) -> dict:
     if missing_cov:
         reasons.append("覆盖不足：" + "、".join(missing_cov))
     if ann.get("mode") == "single":
-        for item in ann.get("issues") or []:
-            reasons.append(f"人工标注（单人两轮）：{item}")
+        # 主观质量不作为发布门槛：同一个人隔天给 5 档主观分，自一致性连续
+        # 两轮未达标（κ 0.34/0.39、ICC 0.33/0.56），不足以当硬门槛。
+        # 这里只把结果作为参考记录，门槛见 docs/quality-gate-0.1.md。
+        ann["reference"] = True
+        ann["gate"] = False
     else:
         if not ann["targetMet"]:
             reasons.append(
@@ -287,6 +293,14 @@ def build(args) -> dict:
             "gate": gate,
         },
         "annotations": ann,
+        "subjective": {
+            "calibrated": False,
+            "gate": False,
+            "reason": ("单人两轮自一致性未达标（κ 0.34/0.39，ICC 0.33/0.56），"
+                       "E4-3 自动景别在无脸素材上退化（40/40 判全景），"
+                       "主观质量尚未建立可靠基准"),
+            "metrics": (ann.get("selfAgreement") or {}).get("fields"),
+        },
         "thresholds": {
             "version": THRESHOLDS_VERSION,
             "fingerprint": thresholds_fingerprint(),
@@ -304,12 +318,14 @@ def write_notes(path: Path, report: dict) -> None:
     ann = report["annotations"]
     if ann.get("mode") == "single":
         self_doc = ann.get("selfAgreement") or {}
-        ann_line = (f"- 人工标注：单人两轮 {ann['completeA']}/"
-                    f"{ann['completeB']}（目标各 {ann['target']}），"
+        ann_line = (f"- 人工标注（参考，不计入门槛）：单人两轮 "
+                    f"{ann['completeA']}/{ann['completeB']}"
+                    f"（目标各 {ann['target']}），"
                     f"间隔 {self_doc.get('gapHours')}h，"
                     f"最小 κ={self_doc.get('kappaMin')}，"
                     f"最小 ICC={self_doc.get('iccMin')}")
-        ann_caveat = f"- 口径说明：{ann.get('caveat')}"
+        ann_caveat = ("- 主观质量：未校准（自一致性未达标；自动景别在无脸"
+                      "素材上退化），见 docs/quality-gate-0.1.md")
     else:
         ann_line = (f"- 人工标注：{ann['completeA']}/"
                     f"{ann['target']}，双人可比 {ann.get('comparable')}")

@@ -139,6 +139,8 @@ def test_release_report_mode() -> None:
     check("mode=single", info["mode"] == "single", str(info.get("mode")))
     check("caveat 透传", "不等同于双人" in (info.get("caveat") or ""))
     check("targetMet 为真", info["targetMet"] is True, str(info["issues"]))
+    check("单人标注标记为参考", info.get("reference") is True, str(info.get("reference")))
+    check("单人不计入发布门槛", info.get("gate") is False, str(info.get("gate")))
     check("自一致性字段齐全",
           ((info.get("selfAgreement") or {}).get("gapHours") or 0) >= 24,
           str(info.get("selfAgreement")))
