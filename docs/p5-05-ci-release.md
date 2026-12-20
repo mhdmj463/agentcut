@@ -14,7 +14,7 @@
 
 | 文件 | 内容 |
 |---|---|
-| `.github/workflows/ci.yml` | push/PR：合规、README、模型清单、公开评测、IR v2、前端构建、桌面单测、其余回归（离线全量 24 个脚本） |
+| `.github/workflows/ci.yml` | push/PR：合规、README、模型清单、公开评测、IR v2、前端构建、桌面单测、其余回归（离线全量 22 个脚本） |
 | `.github/workflows/release.yml` | tag `v*`：sidecar → 前端 → NSIS → SHA256SUMS → 发布说明 → 打包态 smoke → draft Release |
 | `.gitignore` | 运行数据、构建产物、模型权重、密钥与日志不入库 |
 | `scripts/release_notes.py` | 从仓库真实数据生成发布说明（阈值指纹、评测结论、安装包哈希） |
@@ -43,7 +43,7 @@
 | 类别 | 脚本 | 说明 |
 |---|---|---|
 | 独立步骤 | `test_p5_compliance` / `test_cli_stdio` / `test_e4_shot_size` / `test_p5_readme` / `test_p5_models` / `test_p5_public_eval` / `test_p5_annotation` / `test_search_filters` / `test_export_segments` / `test_ir_v2` | 失败即中止，日志里一眼能看到是哪一项 |
-| 批量步骤「其余回归（离线全量）」 | `scripts/run_ci_tests.py` 内的 24 个（corrections、desktop_project/shell、e2–e4、imitation×4、p2、p3×3、p4_home/jobs/packaging/quality、p5_ci、p5_community、reference、timeline×2、v2_executor） | 逐个跑完再汇总失败名单，失败脚本各打印尾 15 行并写进 `::error::` 注解；本地可用 `python scripts/run_ci_tests.py test_e2.py` 单跑 |
+| 批量步骤「其余回归（离线全量）」 | `scripts/run_ci_tests.py` 内的 22 个（corrections、desktop_project/shell、e2/e3、imitation×4、p2、p3×3、p4_home/jobs/packaging、p5_ci、p5_community、reference、timeline×2、v2_executor） | 逐个跑完再汇总失败名单，失败脚本各打印尾 15 行并写进 `::error::` 注解；本地可用 `python scripts/run_ci_tests.py test_e2.py` 单跑 |
 
 批量步骤设 `AGENTCUT_SKIP_ELECTRON=1`：runner 无桌面会话，Electron
 `--smoke` 由发布工作流用真实安装包验证，常规 CI 只做静态检查。
@@ -53,6 +53,8 @@
 | 脚本 | 原因 | 本地已验证 |
 |---|---|---|
 | `test_e1.py` / `test_p0.py` / `test_p1_api.py` | 真实调用 Concat 引擎构图与导出，CI 未安装该引擎 | 是 |
+| `test_e4.py` | 需要已索引的本地素材库（素材不入库），CI 会以「素材库为空」失败 | 是 |
+| `test_p4_quality.py` | 需要 `.agentcut/eval/release/release-report.json`，属本地评测产物 | 是 |
 | `test_p4_release.py` | 需要安装包 + 静默安装/卸载，对 runner 有副作用 | 否（安装退出码非 0） |
 | `test_p4_models.py` | 需要模型缓存；无缓存时会走下载，耗时且依赖网络 | 是 |
 

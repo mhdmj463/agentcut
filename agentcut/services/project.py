@@ -247,6 +247,9 @@ def new_project(parent: str | Path, name: str = "未命名项目",
     """在 parent 下创建 `<name>.agentcut/`，同名自动加序号。"""
     base = Path(parent).expanduser()
     base.mkdir(parents=True, exist_ok=True)
+    # 统一成规范路径（展开 8.3 短名与 junction）：否则同一个工程会以
+    # `RUNNER~1` / `runneradmin` 两种字符串出现在接口返回与最近项目里。
+    base = base.resolve()
     safe = _safe_name(name)
     package = _unique_package(base, safe)
 
@@ -405,6 +408,7 @@ def save_as(package: str | Path, target_dir: str | Path,
 
     dest_parent = Path(target_dir).expanduser()
     dest_parent.mkdir(parents=True, exist_ok=True)
+    dest_parent = dest_parent.resolve()
     new_name = _safe_name(name or project.get("name") or _package_name(src))
     dest = _unique_package(dest_parent, new_name)
     dest.mkdir(parents=True)
@@ -569,6 +573,9 @@ def recover_project(package: str | Path, snapshot: str | None = None,
 
     parent = Path(target_dir).expanduser() if target_dir else src.parent
     parent.mkdir(parents=True, exist_ok=True)
+    # 与 new_project 一致：父目录先规范化，返回值与最近项目里才不会出现
+    # `RUNNER~1` / `runneradmin` 两种写法。
+    parent = parent.resolve()
     dest = _unique_package(parent, f"{_package_name(src)}-recovered")
 
     old_project = _load_json(src / PROJECT_FILE, "project.json")

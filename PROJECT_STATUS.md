@@ -676,13 +676,14 @@ CI 无人点击，进程挂到 180s 超时。
 `scripts/test_*.py` 共 39 个脚本，原来只有 10 个在 CI 跑，其余靠人记得
 手跑。本地先全量批跑（37/39 通过，单脚本 240s 超时），再做两件事：
 
-1. `ci.yml` 新增「其余回归（离线全量）」步骤：一次跑 24 个脚本，逐个跑完
-   再汇总失败名单（不再一个红项遮住后面结果），并设
-   `AGENTCUT_SKIP_ELECTRON=1`——runner 无桌面会话，Electron 冒烟交给发布
-   工作流的打包态验证。排除 `test_e1/p0/p1_api`（需真实 Concat）、
-   `test_p4_release`（需安装包与管理员权限）、`test_p4_models`（需模型
-   缓存，否则联网下载），原因与替换跑法写进
-   `docs/p5-05-ci-release.md` 3.1.1；
+1. `ci.yml` 新增「其余回归（离线全量）」步骤，由 `scripts/run_ci_tests.py`
+   统一跑 22 个脚本，逐个跑完再汇总失败名单（不再一个红项遮住后面结果），
+   失败脚本各打印尾 15 行并写进 `::error::` 注解，便于在日志不可下载时
+   定位；步骤设 `AGENTCUT_SKIP_ELECTRON=1`——runner 无桌面会话，Electron
+   冒烟交给发布工作流的打包态验证。排除 `test_e1/p0/p1_api`（需真实
+   Concat）、`test_e4`（需已索引素材库）、`test_p4_quality`（需本地评测
+   报告）、`test_p4_release`（需安装包与管理员权限）、`test_p4_models`
+   （需模型缓存），原因与单跑方式写进 `docs/p5-05-ci-release.md` 3.1.1；
 2. 批跑暴露两个红项：
    - `test_p1_api` 的「媒体支持 Range 403」是真 bug，不是环境问题：
      素材库登记的是用户给的路径，而 `Path.resolve()` 会跟随 junction
@@ -690,7 +691,13 @@ CI 无人点击，进程挂到 180s 超时。
      `allowed_media()` 比对失败 → 已登记素材被拒。改为「原始路径 + 解析
      路径」两套形态同时比对根目录与 `media` 表；未登记文件仍返回 403；
    - `test_p5_ci` 长期红着也没人发现（断言发布说明必须含「未通过」、
-     `node --test tests` 字符串写错），随发布说明修正一并更新。
+     `node --test tests` 字符串写错），随发布说明修正一并更新；
+   - CI 首跑又暴露一类路径问题：runner 的 `TEMP` 是 8.3 短名
+     （`C:\Users\RUNNER~1\...`），`new_project` / `save_as` /
+     `recover_project` 返回未规范化的父目录路径，而 `touch_recent`
+     存的是 `resolve()` 后的长名，`test_desktop_project`、
+     `test_p3_recovery`、`test_p4_home` 三处「最近项目」断言因此失败。
+     已在三个入口统一 `resolve()` 父目录，接口返回与最近项目写法一致。
 
 `test_p4_release` 的静默安装退出码在本机非 0（未做安装验收），保留为
 发布前手工项，不进 CI。

@@ -25,7 +25,6 @@ TESTS = [
     "test_desktop_shell.py",
     "test_e2.py",
     "test_e3.py",
-    "test_e4.py",
     "test_imitation.py",
     "test_imitation_auto.py",
     "test_imitation_eval.py",
@@ -37,7 +36,6 @@ TESTS = [
     "test_p4_home.py",
     "test_p4_jobs.py",
     "test_p4_packaging.py",
-    "test_p4_quality.py",
     "test_p5_ci.py",
     "test_p5_community.py",
     "test_reference.py",
@@ -49,8 +47,10 @@ TESTS = [
 # 不在常规 CI 跑的脚本与原因（本地/发布前手跑）
 EXCLUDED = {
     "test_e1.py": "真实调用 Concat 引擎",
+    "test_e4.py": "需要已索引的本地素材库（素材不入库）",
     "test_p0.py": "真实调用 Concat 导出",
     "test_p1_api.py": "真实调用 Concat 生成代理片",
+    "test_p4_quality.py": "需要 .agentcut/eval/release 报告（本地评测产物）",
     "test_p4_release.py": "需要安装包与管理员权限（静默安装/卸载）",
     "test_p4_models.py": "需要模型缓存，否则联网下载",
 }
