@@ -24,7 +24,7 @@ jobs:
       # tag 触发取 tag 名；手动触发取输入的版本号
       VERSION: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - uses: actions/setup-python@v5
         with:
