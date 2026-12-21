@@ -341,7 +341,8 @@ def test_api(tmp: Path) -> None:
 
         status, recent = http(base + "/api/project/recent")
         check("最近项目含新项目",
-              status == 200 and any(i["package"] == pkg
+              status == 200 and any(Path(i["package"]).resolve()
+                                    == Path(pkg).resolve()
                                     for i in recent["items"]))
 
         status, recovered = http(base + "/api/project/recover", "POST",

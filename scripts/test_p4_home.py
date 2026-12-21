@@ -204,7 +204,8 @@ def test_flow(tmp: Path) -> None:
         check("默认父目录导入", status == 200, str(status))
         default_pkg = Path(defaulted["package"])
         check("默认落在 home/projects",
-              default_pkg.parent == home / "projects", str(default_pkg.parent))
+              default_pkg.parent.resolve() == (home / "projects").resolve(),
+              str(default_pkg.parent))
         check("同名自动加序号",
               defaulted["timeline"]["project"]["name"] in ("Concat 演示",),
               defaulted["timeline"]["project"]["name"])

@@ -174,7 +174,8 @@ def test_flow(tmp: Path) -> None:
 
         status, recent = http(base + "/api/project/recent")
         check("最近项目包含恢复包",
-              any(i["package"] == dest for i in recent["items"]), str(recent))
+              any(Path(i["package"]).resolve() == Path(dest).resolve()
+                  for i in recent["items"]), str(recent))
 
         bad = base + "/api/media/stream?path=" + urllib.parse.quote(
             "../../Windows/win.ini")
