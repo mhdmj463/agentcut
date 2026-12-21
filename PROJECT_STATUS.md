@@ -697,7 +697,9 @@ CI 无人点击，进程挂到 180s 超时。
      `recover_project` 返回未规范化的父目录路径，而 `touch_recent`
      存的是 `resolve()` 后的长名，`test_desktop_project`、
      `test_p3_recovery`、`test_p4_home` 三处「最近项目」断言因此失败。
-     已在三个入口统一 `resolve()` 父目录，接口返回与最近项目写法一致。
+     已在三个入口统一 `resolve()` 父目录，接口返回与最近项目写法一致；
+     相关断言（`test_desktop_project`、`test_p3_recovery`、`test_p4_home`）
+     也改为按解析后路径比较，避免换个临时目录写法就红。
 
 `test_p4_release` 的静默安装退出码在本机非 0（未做安装验收），保留为
 发布前手工项，不进 CI。
