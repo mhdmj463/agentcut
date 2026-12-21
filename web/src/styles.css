@@ -667,6 +667,17 @@ code,
   padding: 12px 0;
 }
 
+.code-block {
+  margin: 12px 0 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #d7dce5;
+  font-size: 12px;
+  overflow-x: auto;
+}
+
 .error-box {
   margin: 12px 0 0;
   padding: 12px;

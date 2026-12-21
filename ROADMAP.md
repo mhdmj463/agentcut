@@ -19,7 +19,10 @@
   （真实 47 镜头：特写 5 / 近景 10 / 中景 14 / 全景 18）；
   参考 profile 置信度只给适用字段，`lowConfidenceRatio` 0.667 → 0.000；
 - 检索结构化过滤：按景别 / 素材（场景）/ 是否有人物过滤，见
-  `docs/feature-search-filters.md`。
+  `docs/feature-search-filters.md`；
+- 新增「AI 出片」向导页：按「我有口播视频 / 我有口播稿 / 我有参考片」三条入口，
+  把 `cut` 流水线接到界面（分析 → 确认 → 生成 → 进时间线），见
+  `docs/ai-cut-wizard.md`。
 
 ## 计划（0.2）
 

@@ -5,6 +5,7 @@ import { desktop } from "./desktop";
 import { useApp } from "./store";
 import { EditorView } from "./views/EditorView";
 import { HomeView } from "./views/HomeView";
+import { AutoView } from "./views/AutoView";
 import { ModelsView } from "./views/ModelsView";
 import { TasksView } from "./views/TasksView";
 
@@ -75,6 +76,7 @@ export default function App() {
   return (
     <Layout health={health}>
       {view === "home" && <HomeView />}
+      {view === "auto" && <AutoView />}
       {view === "editor" && <EditorView />}
       {view === "tasks" && <TasksView />}
       {view === "models" && <ModelsView />}

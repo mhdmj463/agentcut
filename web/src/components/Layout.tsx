@@ -4,6 +4,7 @@ import type { ViewKey } from "../store";
 
 const NAV: { key: ViewKey; label: string; code: string; hint: string }[] = [
   { key: "home", label: "项目主页", code: "HOME", hint: "新建/打开/最近项目" },
+  { key: "auto", label: "AI 出片", code: "AI", hint: "口播视频/脚本/参考片" },
   { key: "editor", label: "编辑器", code: "EDIT", hint: "素材/脚本/时间线/导出" },
   { key: "tasks", label: "任务中心", code: "JOB", hint: "进度/日志/取消" },
   { key: "models", label: "模型管理", code: "MOD", hint: "本机组件状态" },
@@ -11,6 +12,7 @@ const NAV: { key: ViewKey; label: string; code: string; hint: string }[] = [
 
 const TITLES: Record<ViewKey, { title: string; sub: string }> = {
   home: { title: "项目主页", sub: "新建、打开或继续最近的项目" },
+  auto: { title: "AI 出片", sub: "口播粗剪 / 按稿拼片 / 参考片拆解" },
   editor: { title: "编辑器", sub: "素材 → 脚本 → 时间线 → 导出" },
   tasks: { title: "任务中心", sub: "后台任务进度、日志与取消" },
   models: { title: "模型管理", sub: "本机模型、素材库与 Concat 状态" },

@@ -10,7 +10,10 @@ import type {
 } from "./types";
 
 /** P4-1：导航收敛为四页，原有四块能力收进「编辑器」内部标签。 */
-export type ViewKey = "home" | "editor" | "tasks" | "models";
+export type ViewKey = "home" | "auto" | "editor" | "tasks" | "models";
+
+/** AI 出片向导的三条入口。 */
+export type AutoMode = "voice" | "script" | "reference";
 
 export type EditorTab = "library" | "script" | "timeline" | "export";
 
@@ -19,6 +22,9 @@ interface AppStore {
   setView: (v: ViewKey) => void;
   editorTab: EditorTab;
   setEditorTab: (v: EditorTab) => void;
+  /** 主页卡片选中的 AI 出片入口。 */
+  autoMode: AutoMode;
+  setAutoMode: (v: AutoMode) => void;
   /** 主页打开/导入后交给编辑器应用的项目结果。 */
   pendingProject: ProjectOpenResult | null;
   setPendingProject: (v: ProjectOpenResult | null) => void;
@@ -47,6 +53,7 @@ const Ctx = createContext<AppStore | null>(null);
 export function AppProvider({ children }: { children: ReactNode }) {
   const [view, setView] = useState<ViewKey>("home");
   const [editorTab, setEditorTab] = useState<EditorTab>("timeline");
+  const [autoMode, setAutoMode] = useState<AutoMode>("voice");
   const [pendingProject, setPendingProject] = useState<ProjectOpenResult | null>(
     null,
   );
@@ -71,6 +78,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setView,
       editorTab,
       setEditorTab,
+      autoMode,
+      setAutoMode,
       pendingProject,
       setPendingProject,
       scriptText,
@@ -95,6 +104,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     [
       view,
       editorTab,
+      autoMode,
       pendingProject,
       scriptText,
       scriptDoc,

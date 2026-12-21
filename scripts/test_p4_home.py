@@ -86,7 +86,14 @@ def test_frontend_static() -> None:
     api = (WEB / "src" / "api.ts").read_text(encoding="utf-8")
     app = (WEB / "src" / "App.tsx").read_text(encoding="utf-8")
 
-    check("四页导航", '"home" | "editor" | "tasks" | "models"' in store)
+    check("四页导航",
+          '"home" | "auto" | "editor" | "tasks" | "models"' in store)
+    check("导航含 AI 出片",
+          "AI 出片" in layout
+          and "AutoView" in (WEB / "src" / "App.tsx").read_text(encoding="utf-8"))
+    check("出片向导三条入口",
+          all(x in (WEB / "src" / "views" / "AutoView.tsx").read_text(encoding="utf-8")
+              for x in ("cutAnalyze", "cutRun", "我有参考片")))
     check("编辑器内部标签", "EditorTab" in store and "setEditorTab" in store)
     check("导航含项目主页/编辑器",
           "项目主页" in layout and "编辑器" in layout)

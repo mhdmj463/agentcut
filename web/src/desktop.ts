@@ -5,7 +5,13 @@
  * preload 只暴露白名单方法（见 desktop/electron/preload.cjs）。
  */
 
-export type FolderDialogMode = "open" | "newParent" | "saveAsParent" | "importSource";
+export type FolderDialogMode =
+  | "open"
+  | "newParent"
+  | "saveAsParent"
+  | "importSource"
+  /** 选单个素材文件（AI 出片的口播视频），走 openFile 而不是 openDirectory。 */
+  | "mediaFile";
 
 export interface DesktopBridge {
   token?: string;

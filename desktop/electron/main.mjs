@@ -259,12 +259,22 @@ function bindIpc() {
       newParent: "选择新项目存放位置",
       saveAsParent: "选择另存位置",
       importSource: "选择 Concat 工程目录（含 project.ir.json）",
+      mediaFile: "选择口播视频",
     };
     if (!titles[kind]) return null;
+    const isFile = kind === "mediaFile";
     const result = await dialog.showOpenDialog(mainWindow, {
       title: titles[kind],
-      buttonLabel: kind === "open" ? "打开" : "选择",
-      properties: ["openDirectory", "createDirectory"],
+      buttonLabel: kind === "open" || isFile ? "打开" : "选择",
+      properties: isFile ? ["openFile"] : ["openDirectory", "createDirectory"],
+      ...(isFile
+        ? {
+            filters: [
+              { name: "视频", extensions: ["mp4", "mov", "mkv", "webm", "m4v", "avi"] },
+              { name: "全部文件", extensions: ["*"] },
+            ],
+          }
+        : {}),
     });
     if (result.canceled || !result.filePaths.length) return null;
     return result.filePaths[0];

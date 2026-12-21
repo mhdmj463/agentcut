@@ -170,6 +170,35 @@ export const api = {
   reindexLibrary: () => post<JobSnapshot>("/library/reindex"),
   scanMusic: (body: { dir?: string; refresh?: boolean }) =>
     post<JobSnapshot>("/music/scan", body),
+  /** AI 出片：口播粗剪第一步（只分析，不改文件）。 */
+  cutAnalyze: (body: {
+    media: string;
+    style?: string;
+    asrModel?: string;
+    asrLang?: string | null;
+    minSilence?: number | null;
+    fillers?: boolean;
+    repetition?: boolean;
+    keep?: string[];
+    captions?: boolean;
+  }) => post<JobSnapshot>("/cut/analyze", body),
+  /** AI 出片：按分析结果生成工程并导出。 */
+  cutRun: (body: {
+    media: string;
+    style?: string;
+    asrModel?: string;
+    asrLang?: string | null;
+    minSilence?: number | null;
+    fillers?: boolean;
+    repetition?: boolean;
+    keep?: string[];
+    captions?: boolean;
+    name?: string;
+    location?: string;
+    export?: boolean;
+    maxRemove?: number;
+    force?: boolean;
+  }) => post<JobSnapshot>("/cut/run", body),
   exportProject: (body: {
     folder: string;
     output?: string;

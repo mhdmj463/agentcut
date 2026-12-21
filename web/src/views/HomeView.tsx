@@ -25,7 +25,7 @@ function formatWhen(value: string | null | undefined): string {
 }
 
 export function HomeView() {
-  const { setPendingProject, setEditorTab, setView, notify } = useApp();
+  const { setPendingProject, setEditorTab, setView, setAutoMode, notify } = useApp();
   const [items, setItems] = useState<RecentCard[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -191,6 +191,41 @@ export function HomeView() {
       </section>
 
       {error && <pre className="error-box">{error}</pre>}
+
+      {/* 新手多半不是从「新建项目」开始的，而是手上有素材/稿子/参考片。 */}
+      <section className="panel">
+        <div className="panel-head">
+          <div>
+            <h2>AI 出片</h2>
+            <p>选一条最接近你现在情况的入口，流水线会给出可继续精修的时间线</p>
+          </div>
+        </div>
+        <div className="project-grid">
+          {[
+            { mode: "voice" as const, title: "我有口播视频", desc: "转写 → 删口误与停顿 → 字幕 → 初剪" },
+            { mode: "script" as const, title: "我有口播稿", desc: "按稿子从素材库里挑画面拼片" },
+            { mode: "reference" as const, title: "我有参考片", desc: "拆结构节奏，再套到自己的素材上" },
+          ].map((card) => (
+            <article className="project-card" key={card.mode}>
+              <div className="project-card-head">
+                <strong>{card.title}</strong>
+              </div>
+              <p className="field-hint">{card.desc}</p>
+              <div className="actions">
+                <button
+                  className="btn primary small"
+                  onClick={() => {
+                    setAutoMode(card.mode);
+                    setView("auto");
+                  }}
+                >
+                  开始
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="panel">
         <div className="panel-head">
