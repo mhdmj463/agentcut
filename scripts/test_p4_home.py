@@ -177,7 +177,8 @@ def test_flow(tmp: Path) -> None:
         })
         check("导入成功", status == 200, str(status))
         pkg = Path(imported["package"])
-        check("落在指定父目录", pkg.parent == loc, str(pkg.parent))
+        check("落在指定父目录", pkg.parent.resolve() == Path(loc).resolve(),
+              str(pkg.parent))
         check("包名使用指定名称", pkg.name == "导入演示.agentcut", pkg.name)
         check("时间线可编辑", len(imported["timeline"]["clips"]) == 1)
         media_path = imported["timeline"]["media"][0]["path"]
