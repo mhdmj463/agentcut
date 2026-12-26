@@ -17,7 +17,7 @@
     "dist:dir": "npm run build:sidecar && electron-builder --win dir"
   },
   "devDependencies": {
-    "electron": "^45.6.1",
+    "electron": "^45.8.2",
     "electron-builder": "^26.0.12"
   },
   "build": {
